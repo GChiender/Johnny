@@ -116,13 +116,29 @@ class Protocol(Local):
         self.assertEqual(self.w.get(task)["status"], "ready")
 
     def test_reference_paths_resolved_for_execution_only(self):
+        # 不要求测试机支持 Windows 的短文件名，同一目录还可通过 .. 访问。
+        self.project = self.other.parent / ".." / self.project.parent.name / self.project.name
+        self.w = self.open(self.project)
         task = self.submit("设计手机端界面")
         def inspect(project, prompt):
             self.assertIn("johnny-ui-ux", prompt)
             self.assertIn("contrast.py", prompt)
-            self.assertEqual(project, self.project)
+            self.assertTrue(project.samefile(self.project))
+            self.assertEqual(project, self.project.resolve(strict=True))
             return output()
         self.assertEqual(self.b.execute(self.w, task, inspect)["status"], "done")
+
+    def test_project_alias_uses_same_store_but_distinct_sibling_is_isolated(self):
+        task = self.submit("核对论文页码")
+        self.w.remember("笔记", "带页码")
+        alt = self.open(self.other.parent / ".." / self.project.parent.name / self.project.name)
+        self.assertTrue(alt.project.samefile(self.project))
+        self.assertEqual(alt.get(task)["goal"], "核对论文页码")
+        self.assertEqual(alt.notes(), ["带页码"])
+        sibling = self.open(self.other)
+        self.assertEqual(sibling.notes(), [])
+        with self.assertRaises(KeyError):
+            sibling.get(task)
 
 
     def test_non_subscription_login_blocks_before_sending(self):

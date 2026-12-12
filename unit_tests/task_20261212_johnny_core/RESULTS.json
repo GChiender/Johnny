@@ -201,6 +201,50 @@
         "skipped": 0
       },
       "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-12T17:23:24.163036Z",
+      "run_id": "662d1f38bef2482da8bea1295065d53e",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 61,
+      "pass_rate": 0.9836065573770492,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 1,
+        "passed": 60,
+        "run": 61,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_bridge.Protocol.test_reference_paths_resolved_for_execution_only",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-12T17:24:34.779320Z",
+      "run_id": "e7940d9aa7744b08a9007f68bcf018a9",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 61,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 61,
+        "run": 61,
+        "skipped": 0
+      },
+      "nonpassing": []
     }
   ]
 }

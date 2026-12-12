@@ -14,11 +14,13 @@ node --check johnny/web/app.js
 
 | 任务 | 行为计划 | 首轮 RED 通过 / 执行 | 末轮 GREEN 通过 / 执行 | 失败 / 错误 / 跳过 | 完整轮次 |
 | --- | --- | --- | --- | --- | --- |
-| 通用技能、任务和执行 | [计划](../unit_tests/task_20261212_johnny_core/test_plan.json) | 0 / 2 | 60 / 60 | 0 / 0 / 0 | [记录](../unit_tests/task_20261212_johnny_core/RESULTS.json) |
+| 通用技能、任务和执行 | [计划](../unit_tests/task_20261212_johnny_core/test_plan.json) | 0 / 2 | 61 / 61 | 0 / 0 / 0 | [记录](../unit_tests/task_20261212_johnny_core/RESULTS.json) |
 | 个人工作台 | [计划](../unit_tests/task_20261212_johnny_desk/test_plan.json) | 2 / 7 | 41 / 41 | 0 / 0 / 0 | [记录](../unit_tests/task_20261212_johnny_desk/RESULTS.json) |
 | 科研技能和实验室 | [计划](../unit_tests/task_20261213_johnny_lab/test_plan.json) | 1 / 14 | 113 / 113 | 0 / 0 / 0 | [记录](../unit_tests/task_20261213_johnny_lab/RESULTS.json) |
 
-最后一轮合计 **214 / 214，通过率 100%**。分母为实际执行的测试方法，不累加历史轮次、子断言和后面的独立验证。未测量代码行覆盖率。
+最后一轮合计 **215 / 215，通过率 100%**。分母为实际执行的测试方法，不累加历史轮次、子断言和后面的独立验证。未测量代码行覆盖率。
+
+[第一轮远程检查](https://github.com/GChiender/Johnny/actions/runs/49002847637)的 Ubuntu 任务通过，Windows 为 213 / 214。Windows 临时目录同时存在长、短两种路径写法。测试原来直接比较字符串形式，现要求执行目录与原始目录指向同一位置，且使用规范路径。新增测试同时验证别名共享任务和偏好、同名不同目录保持隔离。
 
 三个首次 RED 分别复现了通用技能无法发现、时间建议缺失和科研意图选错技能。后续针对异常回执、并发提交、项目接续及样例转草稿增加反例。`RESULTS.json` 从各轮执行报告提取时间、计数、失败用例和退出状态。`expected_red` 仅在满足目标失败条件时为真。曾有两轮含测试错误，不计为合格 RED，修正后重新运行，历史均保留。包含本机路径的原始日志不公开。
 
