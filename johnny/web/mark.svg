@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="152" height="144" viewBox="0 0 152 144" fill="none">
+  <defs>
+    <linearGradient id="shell" x1="23" y1="32" x2="115" y2="124" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a5e7ff"/><stop offset=".3" stop-color="#758aff"/><stop offset=".67" stop-color="#3a4eeb"/><stop offset="1" stop-color="#20299d"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="62" y1="46" x2="88" y2="96" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#334582"/><stop offset=".7" stop-color="#101b42"/><stop offset="1" stop-color="#142250"/>
+    </linearGradient>
+    <radialGradient id="light"><stop stop-color="white"/><stop offset="1" stop-color="#a5ffff"/></radialGradient>
+    <radialGradient id="shadow"><stop stop-color="#5566c9" stop-opacity=".24"/><stop offset="1" stop-color="#677dee" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="74" cy="129" rx="52" ry="10" fill="url(#shadow)"/>
+  <g transform="rotate(-8 74 69)">
+    <path d="M56 35 49 19" stroke="#4057d9" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="48" cy="17" r="7" fill="url(#shell)"/><circle cx="46" cy="14" r="2.5" fill="#cff5ff"/>
+    <rect x="11" y="53" width="36" height="39" rx="17" fill="#3245c0"/>
+    <rect x="106" y="52" width="35" height="39" rx="17" fill="#3d4ac1"/>
+    <rect x="19" y="27" width="113" height="87" rx="41" fill="url(#shell)"/>
+    <path d="M32 51Q47 23 100 34" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+    <rect x="35" y="43" width="89" height="55" rx="27" fill="url(#glass)" stroke="#869bff" stroke-width="2.5"/>
+    <path d="M43 65q12-24 48-15" stroke="#cdf" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+    <rect x="60" y="60" width="12" height="22" rx="6" fill="url(#light)"/>
+    <rect x="94" y="60" width="12" height="22" rx="6" fill="url(#light)"/>
+    <path d="M80 82q4 4 8 0" stroke="#b3eaff" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M62 106q13 3 26 0" stroke="#94c6ff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <path d="m125 12 2.8 8.2L136 23l-8.2 2.8L125 34l-2.8-8.2L114 23l8.2-2.8Z" fill="#5571ea"/>
+</svg>

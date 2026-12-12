@@ -1,0 +1,29 @@
+{
+  "hypothesis": "相同视觉输入下，随机裁剪能改善留出场景上的成功率。",
+  "metric": "success",
+  "direction": "max",
+  "baseline": "base",
+  "ablations": [
+    "crop",
+    "noise"
+  ],
+  "seeds": [
+    1,
+    3,
+    9
+  ],
+  "splits": {
+    "train": [
+      "site-a",
+      "site-b"
+    ],
+    "validation": [
+      "site-c"
+    ],
+    "test": [
+      "site-d"
+    ]
+  },
+  "minutes_per_run": 25,
+  "budget_minutes": 225
+}

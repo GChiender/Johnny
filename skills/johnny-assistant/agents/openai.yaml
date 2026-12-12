@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · 个人助手"
+  short_description: "把目标、已有进展、待你决定的事项和下一步串成一条可核查的记录。"
+  default_prompt: "用 $johnny-assistant 理清我今天要做的事，先推进能独立完成的部分。"

@@ -1,0 +1,40 @@
+name: Johnny CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: "${{ matrix.os }} · Python ${{ matrix.python }}"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: windows-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: 校验所有技能和网页脚本
+        run: |
+          python -B -X utf8 -m johnny check
+          node --check johnny/web/app.js
+      - name: 运行单元测试
+        run: python -B -X utf8 -m unittest discover -s unit_tests -t .
+      - name: 本地 HTTP、进程并发和模拟回执
+        run: python -B -X utf8 -m unit_tests.task_20261212_johnny_desk.check_local
+      - name: 在干净目录安装并运行独立科研脚本
+        run: python -B -X utf8 -m unit_tests.task_20261213_johnny_lab.check_install

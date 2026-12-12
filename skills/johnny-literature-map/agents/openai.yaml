@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · 文献证据图谱"
+  short_description: "按数据集、划分、指标、单位和评测协议整理能够公平比较的证据。"
+  default_prompt: "用 $johnny-literature-map 比较这些论文，分开能横向比较的结果和需要重跑的实验。"

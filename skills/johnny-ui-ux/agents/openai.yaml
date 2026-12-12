@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · 界面与交互"
+  short_description: "从产品任务推导布局和视觉语言，检查键盘、触摸、配色和异常恢复。"
+  default_prompt: "用 $johnny-ui-ux 检查这个数据看板在手机和桌面上的读数与键盘操作。"

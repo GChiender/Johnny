@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · 技能工坊"
+  short_description: "把已验证的工作方法写成可按需加载、可跨项目验证的独立技能。"
+  default_prompt: "用 $johnny-skill-forge 把每次复核版本的步骤做成可复用技能，并给出误触发反例。"

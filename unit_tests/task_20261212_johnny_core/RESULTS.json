@@ -1,0 +1,206 @@
+{
+  "task": "task_20261212_johnny_core",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261212_johnny_core -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-12T15:27:02.030623Z",
+      "run_id": "8ef7d17724df48ec901ccb031c67ef14",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 2,
+      "pass_rate": 0.0,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 2,
+        "passed": 0,
+        "run": 2,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_catalog.Distribution.test_host_discovers_complete_pack",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_catalog.Distribution.test_missing_project_does_not_require_reading_private_files",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-12T15:40:26.086797Z",
+      "run_id": "577be5e0de754f71bb49ea786949771c",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 53,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 53,
+        "run": 53,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:47:04.100402Z",
+      "run_id": "bdca885eb2c3424db7df4c8d9362b082",
+      "phase": "red",
+      "expected_red": false,
+      "approved": false,
+      "executed": 60,
+      "pass_rate": 0.8833333333333333,
+      "exitcode": 1,
+      "gate_exitcode": 1,
+      "counts": {
+        "errors": 3,
+        "failed": 4,
+        "passed": 53,
+        "run": 60,
+        "skipped": 0,
+        "subtest_errors": 3
+      },
+      "nonpassing": [
+        {
+          "test": "test_bridge.Protocol.test_bridge_rejects_top_level_failure_followed_by_success",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_bridge.Protocol.test_duplicate_keys_are_not_valid_results",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_bridge.Protocol.test_isolated_command_uses_stdin_not_user_switches",
+          "result": "error",
+          "assertion_failures": 0
+        },
+        {
+          "test": "test_bridge.Protocol.test_non_subscription_login_blocks_before_sending",
+          "result": "error",
+          "assertion_failures": 0
+        },
+        {
+          "test": "test_bridge.Protocol.test_nonzero_status_blocks_despite_text",
+          "result": "error",
+          "assertion_failures": 0
+        },
+        {
+          "test": "test_bridge.Protocol.test_untrusted_response_must_be_encodable",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_catalog.ProjectIntent.test_positive_goal_after_unpunctuated_negative",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:47:52.171127Z",
+      "run_id": "b101c69da09a45de8981ae5a07956c9e",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 60,
+      "pass_rate": 0.8833333333333333,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 7,
+        "passed": 53,
+        "run": 60,
+        "skipped": 0,
+        "subtest_failures": 3
+      },
+      "nonpassing": [
+        {
+          "test": "test_bridge.Protocol.test_bridge_rejects_top_level_failure_followed_by_success",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_bridge.Protocol.test_duplicate_keys_are_not_valid_results",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_bridge.Protocol.test_isolated_command_uses_stdin_not_user_switches",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_bridge.Protocol.test_non_subscription_login_blocks_before_sending",
+          "result": "failed",
+          "assertion_failures": 3
+        },
+        {
+          "test": "test_bridge.Protocol.test_nonzero_status_blocks_despite_text",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_bridge.Protocol.test_untrusted_response_must_be_encodable",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_catalog.ProjectIntent.test_positive_goal_after_unpunctuated_negative",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:49:19.656000Z",
+      "run_id": "5b8d87620f744887902f29ff150a34b1",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 60,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 60,
+        "run": 60,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-12T17:11:12.289086Z",
+      "run_id": "ab1286cfd7c247e2b601fb1275fd20c5",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 60,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 60,
+        "run": 60,
+        "skipped": 0
+      },
+      "nonpassing": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# 本地运行和调试数据
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+.env*
+.venv/
+output/
+.playwright-cli/
+unit_tests/*/evidence/
+*.log
+.DS_Store
+Thumbs.db

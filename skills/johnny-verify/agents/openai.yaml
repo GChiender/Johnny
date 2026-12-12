@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · 独立验收"
+  short_description: "把交付要求对应到可复查证据，区分单元、集成、界面和真实运行。"
+  default_prompt: "用 $johnny-verify 检查这个版本可否交付，先找能推翻完成声明的反例。"

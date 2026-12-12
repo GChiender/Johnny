@@ -1,0 +1,49 @@
+{
+  "notice": "虚构题录，仅演示去重和协议差异。",
+  "records": [
+    {
+      "id": "2301.10001v1",
+      "task": "合成分类",
+      "dataset": "Toy-1",
+      "split": "holdout",
+      "metric": "accuracy",
+      "unit": "%",
+      "protocol": "uniform-v1",
+      "value": 71,
+      "status": "included"
+    },
+    {
+      "id": "2301.10001v2",
+      "task": "合成分类",
+      "dataset": "Toy-1",
+      "split": "holdout",
+      "metric": "accuracy",
+      "unit": "%",
+      "protocol": "uniform-v1",
+      "value": 72,
+      "status": "included"
+    },
+    {
+      "id": "2301.10002",
+      "task": "合成分类",
+      "dataset": "Toy-1",
+      "split": "holdout",
+      "metric": "accuracy",
+      "unit": "%",
+      "protocol": "uniform-v1",
+      "value": 74,
+      "status": "included"
+    },
+    {
+      "id": "2301.10003",
+      "task": "合成分类",
+      "dataset": "Toy-1",
+      "split": "validation",
+      "metric": "accuracy",
+      "unit": "%",
+      "protocol": "uniform-v1",
+      "value": 91,
+      "status": "included"
+    }
+  ]
+}

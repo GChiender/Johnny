@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · 故障诊断"
+  short_description: "把偶发故障缩成最小复现，沿输入、状态和输出逐段排除原因。"
+  default_prompt: "用 $johnny-debug 排查第一次正常、第二次重复写入的原因。"

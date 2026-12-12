@@ -1,0 +1,36 @@
+{
+  "goal": "查阅工单并准备归档，提交动作逐次复核",
+  "max_steps": 5,
+  "budget_s": 60,
+  "states": [
+    "ready",
+    "waiting",
+    "done",
+    "failed",
+    "unknown"
+  ],
+  "tools": [
+    {
+      "name": "lookup",
+      "effect": "read",
+      "approval": "none",
+      "input": "ticket_id",
+      "output": "status",
+      "timeout_s": 4,
+      "retries": 1,
+      "unknown": "stop"
+    },
+    {
+      "name": "archive",
+      "effect": "external",
+      "approval": "per-action",
+      "input": "approved_record",
+      "output": "status",
+      "timeout_s": 4,
+      "retries": 0,
+      "unknown": "reconcile",
+      "idempotency": "request_id",
+      "receipt": "operation_id"
+    }
+  ]
+}

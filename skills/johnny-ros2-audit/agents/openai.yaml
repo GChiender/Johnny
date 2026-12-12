@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · ROS 2 接口审查"
+  short_description: "按数据方向检查 ROS 2 话题、可靠性、持久性以及坐标树的可达性。"
+  default_prompt: "用 $johnny-ros2-audit 检查这份 ROS 2 接口清单，找出会让订阅收不到数据的配置。"

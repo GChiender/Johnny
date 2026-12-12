@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · Agent 评测"
+  short_description: "用外部结果校验智能体，区分偶尔成功、一致成功、违规和样本不足。"
+  default_prompt: "用 $johnny-agent-eval 比较两版 Agent 在重复试验中的可靠性，列出错误和违规。"

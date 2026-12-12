@@ -1,0 +1,25 @@
+{
+  "id": "arXiv:2303.04137v5",
+  "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+  "access": "full",
+  "claims": [
+    {
+      "kind": "method",
+      "claim": "方法生成动作序列，采用滚动时域控制。",
+      "locator": "第 3 页，方法说明",
+      "evidence": "检查预测范围和实际执行范围的区别。"
+    },
+    {
+      "kind": "result",
+      "claim": "仿真 Push-T 使用目标区域覆盖率。",
+      "locator": "第 7 页，实验评估段",
+      "evidence": "该项不宜与其他任务的成功率合并排名。"
+    },
+    {
+      "kind": "limitation",
+      "claim": "部分任务的实际初始化次数与主表概述不同。",
+      "locator": "第 7 页，表 1 说明与页脚注释",
+      "evidence": "复核时针对 robomimic 记录 22 次初始化，保留原文更正。"
+    }
+  ]
+}

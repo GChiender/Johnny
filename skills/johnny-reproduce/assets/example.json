@@ -1,0 +1,27 @@
+{
+  "metric": "latency",
+  "direction": "min",
+  "tolerance": 1,
+  "seeds": [
+    3,
+    5
+  ],
+  "split": "holdout",
+  "unit": "ms",
+  "rows": [
+    {
+      "seed": 3,
+      "reference": 5,
+      "candidate": 8,
+      "unit": "ms",
+      "split": "holdout"
+    },
+    {
+      "seed": 5,
+      "reference": 9,
+      "candidate": 6,
+      "unit": "ms",
+      "split": "holdout"
+    }
+  ]
+}

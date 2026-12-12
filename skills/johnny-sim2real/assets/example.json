@@ -1,0 +1,45 @@
+{
+  "conditions": [
+    "occlusion",
+    "lighting"
+  ],
+  "seeds": [
+    1,
+    2
+  ],
+  "max_latency_ms": 20,
+  "pairs": [
+    {
+      "condition": "occlusion",
+      "seed": 1,
+      "baseline": true,
+      "candidate": false,
+      "incident": false,
+      "latency_ms": 15
+    },
+    {
+      "condition": "occlusion",
+      "seed": 2,
+      "baseline": true,
+      "candidate": true,
+      "incident": false,
+      "latency_ms": 15
+    },
+    {
+      "condition": "lighting",
+      "seed": 1,
+      "baseline": false,
+      "candidate": true,
+      "incident": false,
+      "latency_ms": 15
+    },
+    {
+      "condition": "lighting",
+      "seed": 2,
+      "baseline": true,
+      "candidate": true,
+      "incident": false,
+      "latency_ms": 15
+    }
+  ]
+}

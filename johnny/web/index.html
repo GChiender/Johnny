@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Johnny · 个人助手</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <aside>
+    <a class="logo" href="/" aria-label="Johnny 首页"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M21 8v10a6 6 0 0 1-12 0" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="10" r="2.5" fill="#b0f5e8"/></svg>Johnny</a>
+    <nav aria-label="主导航">
+      <button data-view="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>新任务</button>
+      <button data-view="list"><svg viewBox="0 0 24 24"><path d="m3 7 2 2 4-5M12 7h9M12 17h9M3 16l2 2 4-5"/></svg>任务<span id="count"></span></button>
+      <button data-view="memory"><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1-2-2ZM5 18a2 2 0 0 1 2-2h12M9 7h6M9 11h3"/></svg>项目记忆</button>
+      <button data-view="skills"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M17 3v7M14 6.5h7"/></svg>技能库</button>
+      <button data-view="lab"><svg viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L4 18q-1 3 2 3h12q3 0 2-3L14 9V3M7 14h10"/></svg>实验室</button>
+    </nav>
+    <div class="rail"><h2>最近的任务</h2><div id="recent"></div></div>
+    <div class="privacy">记录保存在本机<br>项目间独立存放</div>
+  </aside>
+  <main>
+    <header>
+      <div class="location"><svg viewBox="0 0 24 24"><path d="M3 6q0-2 2-2h5l3 3h6q2 0 2 2v9q0 2-2 2H5q-2 0-2-2ZM3 10h18"/></svg><strong id="project">正在打开项目</strong></div>
+      <span id="mode" class="mode">正在连接</span>
+    </header>
+    <div id="offline" role="alert" hidden>暂时连接不到本机服务，已保留当前输入。正在重连。</div>
+    <section id="home">
+      <div class="hero">
+        <img src="/mark.svg" alt="">
+        <div><p id="date"></p><h1 id="greeting">今天想做点什么？</h1></div>
+      </div>
+      <form id="compose">
+        <label for="goal" class="sr">任务描述</label>
+        <textarea id="goal" required maxlength="4000" placeholder="说说要做的事，比如明天上午 9 点提醒我准备组会…" rows="3"></textarea>
+        <div class="composebar">
+          <button id="time" type="button" aria-expanded="false" aria-controls="schedule"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M7 3v4M17 3v4"/></svg>截止时间</button>
+          <div class="submitters">
+            <button type="submit" class="primary" id="save">保存任务</button>
+            <button type="submit" class="primary" id="ask" hidden>交给 Codex<svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+          </div>
+        </div>
+        <div id="schedule" hidden><label for="due">本地时间</label><input type="datetime-local" id="due"><button id="clearTime" type="button">清除</button></div>
+      </form>
+      <p id="helper" class="subtle">先保存在本机，不会自动调用模型。</p>
+      <div id="preview" hidden></div>
+      <div id="examples">
+        <h2>从一个例子开始</h2>
+        <div class="examples">
+          <button>明天 9 点提醒我开组会</button>
+          <button>精读论文，挑选复现实验</button>
+          <button>评审机器人 Agent 的异常处理</button>
+          <button>今天先做什么？</button>
+        </div>
+      </div>
+      <div id="focus" hidden><div class="sectionhead"><h2>接下来</h2><button id="all">全部任务</button></div><div id="priority"></div></div>
+    </section>
+    <section id="list" hidden>
+      <h1>任务</h1>
+      <p class="subtle">页面开启时会显示到期提醒。点开任务可补充信息、查看进度或手动完成。</p>
+      <div class="filters" aria-label="按状态筛选">
+        <button data-filter="open" aria-pressed="true">进行中</button><button data-filter="attention" aria-pressed="false">需关注</button><button data-filter="closed" aria-pressed="false">已结束</button>
+      </div>
+      <div id="jobs"></div>
+    </section>
+    <section id="memory" hidden>
+      <h1>项目记忆</h1>
+      <p class="subtle">同一主题的新偏好会替换旧值。模型自评须在三个不同任务中重复，才会增加一条检查。每次最多带入最近八条有效记录。</p>
+      <form id="remember"><label>主题<input id="topic" placeholder="例如，简报格式" maxlength="40" required></label><label>你希望我怎么做<input id="preference" placeholder="先说结论，再列证据" maxlength="240" required></label><button class="primary">保存偏好</button></form>
+      <div id="lessons"></div>
+    </section>
+    <section id="skills" hidden>
+      <h1>技能库</h1>
+      <p class="subtle">个人助手和自我改进随任务加载。选择一项专项技能，可以把它加入新任务。</p>
+      <input type="search" id="query" aria-label="查找技能" placeholder="搜索技能名或工作方法">
+      <div id="library"></div>
+    </section>
+    <section id="lab" hidden>
+      <h1>实验室</h1>
+      <p class="subtle">用随附样例试算，或粘贴自己的脱敏 JSON。数据只在本机处理，不写入项目记忆。</p>
+      <div class="labtools">
+        <label for="labtool">选择工具</label>
+        <select id="labtool"></select>
+        <button id="resetLab">还原样例</button>
+      </div>
+      <p id="labhint"></p>
+      <div id="bench">
+        <div class="inputblock">
+          <label for="labinput">输入数据</label>
+          <textarea id="labinput" spellcheck="false" wrap="off" rows="16"></textarea>
+          <button class="primary" id="calculate">重新计算</button>
+        </div>
+        <div id="labreport">
+          <h2 id="labtitle">分析结果</h2>
+          <div id="readout" aria-live="polite"></div>
+          <button id="draft" hidden>用摘要起草任务</button>
+          <details id="jsonReport"><summary>查看完整结果</summary><pre id="laboutput"></pre></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="detail" aria-labelledby="subject">
+    <div class="dialoghead"><span id="status"></span><button id="close" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <h2 id="subject"></h2><p id="deadline"></p><div id="tags"></div>
+    <div id="activity"></div><div id="actions"></div>
+    <form id="reply"><label for="follow">补充说明</label><div><input id="follow" maxlength="4000" required placeholder="补充要求或回答待决问题"><button>添加</button></div></form>
+    <p class="subtle" id="execution"></p>
+    <p role="alert" id="dialogError"></p>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>请启用 JavaScript，或使用 python -m johnny --help。</noscript>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · Agent 搭建规范"
+  short_description: "把智能体的工具、状态、权限、预算和异常恢复写成可验证的工程契约。"
+  default_prompt: "用 $johnny-agent-architect 给团队制定 Agent 搭建规范，画清读写权限与回执不明时的恢复流程。"

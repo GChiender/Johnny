@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · 机器人 Agent"
+  short_description: "从观测到提议再到独立验证，离线复核机器人任务中的陈旧数据和中断。"
+  default_prompt: "用 $johnny-robot-agent 在仿真记录中检查机器人 Agent 收到过期观测后是否仍宣称完成。"

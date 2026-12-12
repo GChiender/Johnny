@@ -1,0 +1,203 @@
+{
+  "johnny-assistant": {
+    "title": "个人助手",
+    "keywords": [],
+    "step": "核对目标、时间和可用信息，先做不依赖决定的部分。"
+  },
+  "johnny-plan": {
+    "title": "方案与拆解",
+    "keywords": [
+      "规划",
+      "方案",
+      "计划",
+      "需求梳理",
+      "路线图",
+      "架构设计",
+      "拆解",
+      "分阶段",
+      "迁移",
+      "roadmap",
+      "plan",
+      "design a system",
+      "tradeoff"
+    ],
+    "step": "写明最终验收动作、关键假设和最小可撤销步骤。"
+  },
+  "johnny-build": {
+    "title": "工程实现",
+    "keywords": [
+      "实现",
+      "开发",
+      "修复代码",
+      "重构",
+      "脚本",
+      "后端",
+      "接口",
+      "编写代码",
+      "写代码",
+      "功能开发",
+      "集成",
+      "build",
+      "refactor",
+      "implement",
+      "api",
+      "python",
+      "typescript"
+    ],
+    "step": "找出一条真实调用链，先让新行为断言失败，再改最小切片。"
+  },
+  "johnny-debug": {
+    "title": "故障诊断",
+    "keywords": [
+      "排查",
+      "调试",
+      "报错",
+      "崩溃",
+      "偶发",
+      "失效",
+      "超时",
+      "故障",
+      "根因",
+      "异常",
+      "debug",
+      "bug",
+      "crash",
+      "timeout",
+      "flaky",
+      "traceback"
+    ],
+    "step": "固定输入与失败观测，找出第一处偏离预期的边界。"
+  },
+  "johnny-verify": {
+    "title": "独立验收",
+    "keywords": [
+      "验收",
+      "验证",
+      "评审",
+      "审查",
+      "测试",
+      "回归",
+      "复核",
+      "交付检查",
+      "质量检查",
+      "verify",
+      "review",
+      "audit",
+      "regression",
+      "test",
+      "tests"
+    ],
+    "step": "逐项给出通过证据、反例和未验证环境。"
+  },
+  "johnny-ui-ux": {
+    "title": "界面与交互",
+    "keywords": [
+      "界面",
+      "移动端",
+      "手机端",
+      "设计系统",
+      "页面",
+      "前端",
+      "看板",
+      "仪表盘",
+      "网站",
+      "网页",
+      "配色",
+      "排版",
+      "交互",
+      "按钮",
+      "无障碍",
+      "视觉设计",
+      "ui",
+      "ux",
+      "dashboard",
+      "mobile",
+      "responsive",
+      "typography",
+      "layout",
+      "accessibility"
+    ],
+    "step": "选定首要操作与信息层级，覆盖空白、加载、失败和恢复。"
+  },
+  "johnny-research": {
+    "title": "证据调研",
+    "keywords": [
+      "调研",
+      "调查",
+      "资料",
+      "竞品",
+      "核查",
+      "搜索",
+      "搜集",
+      "对比",
+      "出处",
+      "来源",
+      "查一下",
+      "查找",
+      "research",
+      "compare",
+      "fact check",
+      "sources"
+    ],
+    "step": "寻找能改变结论的一手证据，记录时间、版本与不一致。"
+  },
+  "johnny-brief": {
+    "title": "日程与简报",
+    "keywords": [
+      "简报",
+      "总结",
+      "汇总",
+      "周报",
+      "日报",
+      "纪要",
+      "邮件",
+      "起草",
+      "草稿",
+      "行程",
+      "日程",
+      "待办",
+      "会议",
+      "跟进",
+      "写信",
+      "早报",
+      "brief",
+      "email",
+      "agenda",
+      "summary",
+      "summarize",
+      "draft",
+      "minutes"
+    ],
+    "step": "按读者和截止时间整理决定、来源、责任人与待确认项。"
+  },
+  "johnny-skill-forge": {
+    "title": "技能工坊",
+    "keywords": [
+      "编写技能",
+      "写成技能",
+      "写成一个新的",
+      "创建技能",
+      "新技能",
+      "技能工坊",
+      "技能开发",
+      "找技能",
+      "skill",
+      "skills",
+      "skill.md"
+    ],
+    "step": "对照两个不同项目和一个误触发反例，验证新技能的适用边界。"
+  },
+  "johnny-self-improving": {
+    "title": "自我改进",
+    "keywords": [
+      "反馈",
+      "纠正",
+      "记住",
+      "自我改进",
+      "复盘",
+      "self-improving",
+      "self improvement"
+    ],
+    "step": "区分明确纠正与自评，注明适用项目和如何撤销。"
+  }
+}

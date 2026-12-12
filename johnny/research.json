@@ -1,0 +1,210 @@
+{
+  "johnny-paper-reader": {
+    "title": "论文精读",
+    "keywords": [
+      "精读",
+      "读论文",
+      "论文精读",
+      "这篇论文",
+      "论文解读",
+      "论文中",
+      "论文里的",
+      "看论文",
+      "解读论文",
+      "读这篇",
+      "arxiv",
+      "read the paper",
+      "read this paper",
+      "paper review",
+      "paper reading",
+      "loss function",
+      "研究论文"
+    ],
+    "step": "先确认版本与可读范围，再把关键结论追到原文和评测条件。",
+    "specialist": true
+  },
+  "johnny-literature-map": {
+    "title": "文献证据图谱",
+    "keywords": [
+      "文献综述",
+      "文献矩阵",
+      "文献比较",
+      "多篇论文",
+      "论文对比",
+      "比较论文",
+      "研究脉络",
+      "系统综述",
+      "文献图谱",
+      "literature review",
+      "systematic review",
+      "compare papers",
+      "survey papers"
+    ],
+    "step": "按底层工作去重，按任务、数据划分、指标和协议分组。",
+    "specialist": true
+  },
+  "johnny-frontier-radar": {
+    "title": "前沿追踪",
+    "keywords": [
+      "前沿追踪",
+      "前沿雷达",
+      "新论文",
+      "最新论文",
+      "本周论文",
+      "论文速递",
+      "每周论文",
+      "研究动态",
+      "论文追踪",
+      "paper digest",
+      "new papers",
+      "research radar",
+      "latest papers"
+    ],
+    "step": "固定检索窗口和已读集合，区分新增工作与版本修订。",
+    "specialist": true
+  },
+  "johnny-experiment": {
+    "title": "可证伪实验",
+    "keywords": [
+      "消融",
+      "实验设计",
+      "设计实验",
+      "对照实验",
+      "研究假设",
+      "实验方案",
+      "数据泄漏",
+      "ablation",
+      "experiment design",
+      "experimental design",
+      "data leakage"
+    ],
+    "step": "先写失败判据和数据隔离单位，核算全组配对实验的预算。",
+    "specialist": true
+  },
+  "johnny-reproduce": {
+    "title": "论文复现",
+    "keywords": [
+      "复现",
+      "复刻实验",
+      "重复实验",
+      "重现实验",
+      "reproduce",
+      "reproduction",
+      "reproducibility",
+      "paired seeds"
+    ],
+    "step": "冻结代码、数据和评价协议，逐个种子核对误差与缺测。",
+    "specialist": true
+  },
+  "johnny-agent-architect": {
+    "title": "Agent 搭建规范",
+    "keywords": [
+      "agent 搭建",
+      "agent搭建",
+      "agent 架构",
+      "agent架构",
+      "智能体架构",
+      "构建智能体",
+      "搭建智能体",
+      "设计智能体",
+      "搭建一个 agent",
+      "开发 agent",
+      "工具契约",
+      "agent 规范",
+      "工具调用规范",
+      "agent architecture",
+      "agent design",
+      "build an agent",
+      "agent framework",
+      "tool contract"
+    ],
+    "step": "先定工具输入输出、许可、预算、未知状态和人工接管点。",
+    "specialist": true
+  },
+  "johnny-agent-eval": {
+    "title": "Agent 评测",
+    "keywords": [
+      "agent 评测",
+      "agent评测",
+      "智能体评测",
+      "agent 测试",
+      "评测工具调用",
+      "多轮成功率",
+      "轨迹评估",
+      "智能体评估",
+      "pass@k",
+      "pass^k",
+      "agent eval",
+      "agent evaluation",
+      "evaluate an agent",
+      "agent benchmark"
+    ],
+    "step": "用环境终态评分，分别统计首次可行性、重复可靠性和违规。",
+    "specialist": true
+  },
+  "johnny-robot-agent": {
+    "title": "机器人 Agent",
+    "keywords": [
+      "机器人 agent",
+      "机器人agent",
+      "巡检机器人",
+      "服务机器人",
+      "机器人任务",
+      "具身智能体",
+      "机器人智能体",
+      "机器人决策",
+      "机器人规划",
+      "过期观测",
+      "机器人回放",
+      "机器人控制",
+      "robot agent",
+      "robotic agent",
+      "robotics agent",
+      "embodied agent",
+      "vla",
+      "robot planning"
+    ],
+    "step": "先核对观测时钟、坐标和有效期，离线回放决策与中断。",
+    "specialist": true
+  },
+  "johnny-ros2-audit": {
+    "title": "ROS 2 接口审查",
+    "keywords": [
+      "ros2",
+      "ros 2",
+      "tf2",
+      "qos",
+      "tf 树",
+      "tf树",
+      "坐标树",
+      "rosbag",
+      "rclpy",
+      "rclcpp",
+      "rviz",
+      "消息兼容",
+      "topic compatibility"
+    ],
+    "step": "检查发布与订阅的类型和 QoS，再核对 TF 唯一父节点与根可达性。",
+    "specialist": true
+  },
+  "johnny-sim2real": {
+    "title": "仿真迁移复核",
+    "keywords": [
+      "sim2real",
+      "sim-to-real",
+      "仿真迁移",
+      "仿真到实机",
+      "仿真转实机",
+      "域随机化",
+      "扰动回放",
+      "扰动实验",
+      "仿真对比",
+      "迁移评估",
+      "实机前",
+      "domain randomization",
+      "simulation transfer"
+    ],
+    "step": "配对比较同一场景与随机种子，单列异常、延迟与最差条件。",
+    "specialist": true
+  }
+}

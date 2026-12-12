@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · 工程实现"
+  short_description: "按项目的原有工具链做测试先行的实现，保留兼容性和恢复路径。"
+  default_prompt: "用 $johnny-build 为现有导入功能增加去重能力，先证明重复问题。"

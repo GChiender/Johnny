@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · 论文精读"
+  short_description: "沿论文主张追到公式、图表和脚注，交付可复查的研究判断与复现建议。"
+  default_prompt: "用 $johnny-paper-reader 精读这篇论文，解释关键公式，找出最可能改变结论的脚注。"

@@ -1,0 +1,232 @@
+{
+  "task": "task_20261212_johnny_desk",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261212_johnny_desk -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-12T15:42:48.691362Z",
+      "run_id": "1a1d3c34d1474feabc833efa227e68f8",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 7,
+      "pass_rate": 0.2857142857142857,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 5,
+        "passed": 2,
+        "run": 7,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_desk.TimeHints.test_english_hours",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_desk.TimeHints.test_midnight_rollover",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_desk.TimeHints.test_minutes",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_desk.TimeHints.test_numerical_time",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_desk.TimeHints.test_tomorrow_afternoon",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-12T15:46:29.028056Z",
+      "run_id": "daedda8df6c54c7dad4a4cdbf95fcae9",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 29,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 29,
+        "run": 29,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:50:19.748342Z",
+      "run_id": "4bca223252a442acad9aac24f15f04fb",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 34,
+      "pass_rate": 0.8823529411764706,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 4,
+        "passed": 30,
+        "run": 34,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_desk.DirectRequest.test_cli_direct_request_has_explicit_offline_error",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_desk.DirectRequest.test_direct_request_only_launches_once",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_desk.DirectRequest.test_no_hidden_task_if_busy",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_desk.DirectRequest.test_no_implicit_second_run_after_failed_dispatch",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:51:35.324730Z",
+      "run_id": "207a757527ec457d839ee89210a28de3",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 34,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 34,
+        "run": 34,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:54:27.324940Z",
+      "run_id": "799e42f1398a4b5dafa4bf216efc8fa3",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 34,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 34,
+        "run": 34,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:58:48.766113Z",
+      "run_id": "f976900638554feba68a7c1ab0711666",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 41,
+      "pass_rate": 0.8780487804878049,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 5,
+        "passed": 36,
+        "run": 41,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_focus.Focus.test_bounded_and_project_local",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_focus.Focus.test_continue_sorts_by_last_touch_not_deadline",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_focus.Focus.test_first_action_with_reason",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_focus.Focus.test_hidden_or_in_progress_items_are_not_restarted",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_focus.Focus.test_recovery_before_fresh_work",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:59:42.586417Z",
+      "run_id": "9d908e7bb93840b4b59e9abde674b0ac",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 41,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 41,
+        "run": 41,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-12T17:11:14.588786Z",
+      "run_id": "50e89dcb4f1245b0adf6307220cc4d5f",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 41,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 41,
+        "run": 41,
+        "skipped": 0
+      },
+      "nonpassing": []
+    }
+  ]
+}

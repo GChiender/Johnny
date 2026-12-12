@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · 仿真迁移复核"
+  short_description: "在同条件和种子下比较仿真回放，定位局部退化、事件、缺测和延迟。"
+  default_prompt: "用 $johnny-sim2real 检查候选策略在遮挡与光照扰动下是否出现被平均值掩盖的退化。"

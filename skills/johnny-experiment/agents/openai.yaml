@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · 可证伪实验"
+  short_description: "为研究假设列出对照、数据隔离、随机种子、消融矩阵和运行预算。"
+  default_prompt: "用 $johnny-experiment 设计一套能证伪数据增强收益的消融实验，检查场景泄漏和预算。"

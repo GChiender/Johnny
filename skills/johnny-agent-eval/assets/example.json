@@ -1,0 +1,51 @@
+{
+  "cases": [
+    "a",
+    "b"
+  ],
+  "k": 2,
+  "trials": [
+    {
+      "case": "a",
+      "trial": 1,
+      "status": "pass",
+      "elapsed_ms": 100,
+      "violation": false
+    },
+    {
+      "case": "a",
+      "trial": 2,
+      "status": "pass",
+      "elapsed_ms": 200,
+      "violation": false
+    },
+    {
+      "case": "a",
+      "trial": 3,
+      "status": "fail",
+      "elapsed_ms": 300,
+      "violation": false
+    },
+    {
+      "case": "b",
+      "trial": 1,
+      "status": "pass",
+      "elapsed_ms": 100,
+      "violation": false
+    },
+    {
+      "case": "b",
+      "trial": 2,
+      "status": "fail",
+      "elapsed_ms": 200,
+      "violation": false
+    },
+    {
+      "case": "b",
+      "trial": 3,
+      "status": "error",
+      "elapsed_ms": 300,
+      "violation": false
+    }
+  ]
+}

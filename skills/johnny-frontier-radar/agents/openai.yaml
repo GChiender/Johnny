@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · 前沿追踪"
+  short_description: "结合研究主题、时间窗口与已读记录，分开新入库论文和旧工作的修订。"
+  default_prompt: "用 $johnny-frontier-radar 筛本周的具身智能论文，分开新工作和版本修订，各给出阅读理由。"

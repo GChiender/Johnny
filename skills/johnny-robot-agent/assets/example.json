@@ -1,0 +1,37 @@
+{
+  "mode": "simulation",
+  "frame": "camera_optical",
+  "max_age_ms": 50,
+  "events": [
+    {
+      "time_ms": 100,
+      "observed_ms": 90,
+      "frame": "camera_optical",
+      "unit": "m",
+      "sensor_ok": true,
+      "stop": false,
+      "cancel": false,
+      "event": "observe"
+    },
+    {
+      "time_ms": 115,
+      "observed_ms": 95,
+      "frame": "camera_optical",
+      "unit": "m",
+      "sensor_ok": true,
+      "stop": false,
+      "cancel": false,
+      "event": "propose"
+    },
+    {
+      "time_ms": 190,
+      "observed_ms": 95,
+      "frame": "camera_optical",
+      "unit": "m",
+      "sensor_ok": true,
+      "stop": false,
+      "cancel": false,
+      "event": "verified"
+    }
+  ]
+}

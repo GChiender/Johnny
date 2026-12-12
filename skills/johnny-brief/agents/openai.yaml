@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · 日程与简报"
+  short_description: "为不同读者整理会议、日程和简报，保留决定、责任人和未决事项。"
+  default_prompt: "用 $johnny-brief 把会议记录压成给团队的一页简报，只起草不发送。"

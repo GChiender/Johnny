@@ -1,0 +1,380 @@
+{
+  "task": "task_20261213_johnny_lab",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261213_johnny_lab -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-12T16:09:58.619546Z",
+      "run_id": "cc43c7d2c9d04167becdbec093eb09de",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 14,
+      "pass_rate": 0.07142857142857142,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 13,
+        "passed": 1,
+        "run": 14,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_lab_routes.Specialists.test_agent_eval",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_architecture",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_arxiv_id",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_experiment_design",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_interfaces",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_literature_map",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_local_pack",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_mixed_request_is_focused",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_radar",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_reproducibility",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_robot",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_single_paper",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_transfer",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:28:28.174900Z",
+      "run_id": "e414fdeb03424dff974f7304cb71db6d",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 93,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 93,
+        "run": 93,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:32:54.677658Z",
+      "run_id": "0040308151874f41a68a88cf06a1ee56",
+      "phase": "red",
+      "expected_red": false,
+      "approved": false,
+      "executed": 100,
+      "pass_rate": 0.95,
+      "exitcode": 1,
+      "gate_exitcode": 1,
+      "counts": {
+        "errors": 1,
+        "failed": 4,
+        "passed": 95,
+        "run": 100,
+        "skipped": 0,
+        "subtest_failures": 10
+      },
+      "nonpassing": [
+        {
+          "test": "test_lab_cli.Offline.test_fixture_named_like_credentials_is_refused_before_read",
+          "result": "failed",
+          "assertion_failures": 10
+        },
+        {
+          "test": "test_lab_cli.Offline.test_workbench_can_edit_demo_data_without_model",
+          "result": "error",
+          "assertion_failures": 0
+        },
+        {
+          "test": "test_papers.RevisionOrder.test_later_version_cannot_hide_conflicting_old_rows",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_robot.NewEvidence.test_old_observations_cannot_replace_new_ones",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_robot.NewEvidence.test_verified_must_be_newer_than_proposal",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:33:58.296542Z",
+      "run_id": "5416a84011ae42c7a0452c7d4325677b",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 101,
+      "pass_rate": 0.9405940594059405,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 6,
+        "passed": 95,
+        "run": 101,
+        "skipped": 0,
+        "subtest_failures": 10
+      },
+      "nonpassing": [
+        {
+          "test": "test_lab_cli.Offline.test_fixture_named_like_credentials_is_refused_before_read",
+          "result": "failed",
+          "assertion_failures": 10
+        },
+        {
+          "test": "test_lab_cli.Offline.test_workbench_can_edit_demo_data_without_model",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_papers.RevisionOrder.test_later_version_cannot_hide_conflicting_old_rows",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_robot.NewEvidence.test_old_observations_cannot_replace_new_ones",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_robot.NewEvidence.test_preproposal_image_is_not_proof",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_robot.NewEvidence.test_verified_must_be_newer_than_proposal",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:34:28.032423Z",
+      "run_id": "45377520aa2d4de3a72ca19d3e97ecdb",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 101,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 101,
+        "run": 101,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:42:47.835440Z",
+      "run_id": "1a60b19a72114eaa9bc71ccf38bda694",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 108,
+      "pass_rate": 0.9351851851851852,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 7,
+        "passed": 101,
+        "run": 108,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_lab_routes.Specialists.test_chinese_exclusions_and_abbrev",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_compact_english_robotics",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_followup_reroutes_with_user_text_not_old_model_output",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_intent_overlapping_without_english_substrings",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_more_than_three_candidates_preserves_alternatives",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_researcher_job_in_natural_chinese",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lab_routes.Specialists.test_terms_need_not_be_adjacent",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:43:31.985338Z",
+      "run_id": "e945ce575ebd48cc9f4cba50df5749e2",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 108,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 108,
+        "run": 108,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:58:49.759694Z",
+      "run_id": "1eebaa3324c543e4ac08ced7eb38dfaa",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 113,
+      "pass_rate": 0.9646017699115044,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 4,
+        "passed": 109,
+        "run": 113,
+        "skipped": 0,
+        "subtest_failures": 10
+      },
+      "nonpassing": [
+        {
+          "test": "test_handoff.Handoff.test_all_demos_can_be_previewed_without_saving",
+          "result": "failed",
+          "assertion_failures": 10
+        },
+        {
+          "test": "test_handoff.Handoff.test_include_measured_summary_not_raw_input",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_handoff.Handoff.test_recalculate_edited_result",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_handoff.Handoff.test_robot_handoff_is_simulation_only",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-12T16:59:43.626410Z",
+      "run_id": "5b5e63ec65eb4aa483f715d5c89f3f5f",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 113,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 113,
+        "run": 113,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-12T17:11:15.917321Z",
+      "run_id": "8e5413d356374af59e120a2f7f353452",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 113,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 113,
+        "run": 113,
+        "skipped": 0
+      },
+      "nonpassing": []
+    }
+  ]
+}

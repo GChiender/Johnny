@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · 自我改进"
+  short_description: "按项目区分明确偏好和重复遗漏，让下一次执行带上经过验证的检查项。"
+  default_prompt: "用 $johnny-self-improving 复盘刚才的工作，把重复错误整理成可撤销的检查。"

@@ -1,0 +1,39 @@
+{
+  "root": "map",
+  "required": [
+    "map",
+    "odom",
+    "base_link",
+    "camera_optical"
+  ],
+  "transforms": [
+    [
+      "map",
+      "odom"
+    ],
+    [
+      "odom",
+      "base_link"
+    ],
+    [
+      "base_link",
+      "camera_optical"
+    ]
+  ],
+  "publishers": [
+    {
+      "topic": "/camera",
+      "type": "sensor_msgs/msg/Image",
+      "reliability": "best_effort",
+      "durability": "volatile"
+    }
+  ],
+  "subscribers": [
+    {
+      "topic": "/camera",
+      "type": "sensor_msgs/msg/Image",
+      "reliability": "reliable",
+      "durability": "volatile"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Johnny · 论文复现"
+  short_description: "对齐数据、代码和环境，再逐个随机种子比较复现值与参考值的差异。"
+  default_prompt: "用 $johnny-reproduce 检查这批配对实验是否落在事先声明的复现容差内。"
