@@ -1,0 +1,248 @@
+{
+  "task": "task_20261226_johnny_inquiry",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261226_johnny_inquiry -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-26T03:02:39.927367Z",
+      "run_id": "7b8cec9a1f5447fca66fc0209c8a1579",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 36,
+      "pass_rate": 0.0,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 36,
+        "passed": 0,
+        "run": 36,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_compare.Measurements.test_computes_deficit_with_time_unit_change",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_compare.Measurements.test_conflicting_values_not_silently_averaged",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_compare.Measurements.test_decimal_equal_at_boundary",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_compare.Measurements.test_fact_can_supply_limit_but_changed_version_invalidates_it",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_compare.Measurements.test_incompatible_units_declined",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_compare.Measurements.test_minimum_frequency",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_compare.Measurements.test_no_arithmetic_from_answer_or_quoted_source",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_compare.Measurements.test_no_comparison_across_subjects",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_compare.Measurements.test_no_unanchored_arithmetic_or_single_data",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_compare.Measurements.test_percentage_points_not_relative_percentage",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_compare.Measurements.test_same_values_expressed_in_different_units",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_compare.Measurements.test_three_way_conflict_blocks_apparent_success",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_investigate.Inquiry.test_bilingual_concepts_and_disagreement",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_investigate.Inquiry.test_empty_and_unrelated_do_not_invent_answer",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_investigate.Inquiry.test_exact_project_fact_with_origin",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_investigate.Inquiry.test_fact_is_not_used_if_only_one_of_multiple_matches",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_investigate.Inquiry.test_lead_not_its_own_evidence_and_instructions_not_followed",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_investigate.Inquiry.test_multihop_bridge_to_independent_evidence",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_investigate.Inquiry.test_no_cross_queries_that_use_paper_text_as_intent",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_investigate.Inquiry.test_no_discovering_todos_in_fenced_code",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_investigate.Inquiry.test_no_unbounded_traversal",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_investigate.Inquiry.test_old_job_receipt_is_only_a_lead",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_investigate.Inquiry.test_questions_are_found_without_an_assigned_task",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_investigate.Inquiry.test_read_only_scan_has_bounded_results",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_investigate.Inquiry.test_recent_expiry_does_not_answer_old_probe",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_library.Library.test_concurrent_edit_only_one_replaces",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_library.Library.test_document_count_and_replacement_at_capacity",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_library.Library.test_explicit_save_does_not_show_text_in_status",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_library.Library.test_idempotent_normalized_document",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_library.Library.test_invalid_payloads",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_library.Library.test_no_injection_into_public_or_local_prompt",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_library.Library.test_project_isolation",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_library.Library.test_reading_never_writes_library",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_library.Library.test_replacement_compare_and_swap",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_library.Library.test_same_content_with_different_name_not_independent_evidence",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_library.Library.test_total_size_bound",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "73bf78c98bffb06cee5795b16327103f1497009eaa0c0536d75d531be081880f"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:04:08.469810Z",
+      "run_id": "c448682dca5f4c48a3cd5657c443a0a7",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 36,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 36,
+        "run": 36,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "1514f3bbe328d00755d0acc74b4e9448b0c30f4bb694467537cb1943a3896aea"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:51:01.886526Z",
+      "run_id": "d5b591910ae84241af62459ce481ca64",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 36,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 36,
+        "run": 36,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "0abd38c40f910f14efc09d48d0447574f97623641f04f980600dc9a54d5b0432"
+    }
+  ]
+}

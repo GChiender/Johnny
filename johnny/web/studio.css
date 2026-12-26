@@ -1,0 +1,132 @@
+/* 研究、记忆与复核共享同一套来源样式。 */
+#studio,#memory {width:min(1040px,100% - 88px);margin-top:clamp(22px,4vh,54px);overflow-wrap:anywhere}
+#memory {max-width:840px}
+#newFindings {background:var(--blue);color:white;min-width:21px;padding:1px 5px;border-radius:16px;font-size:12px;margin-left:auto}
+#highlight {text-align:left;margin:20px 0}
+.focusCard,.finding {--accent:var(--blue);--wash:#f3f5ff}
+.good {--accent:var(--teal);--wash:#edf8f4}
+.warn {--accent:var(--warn);--wash:#fff5eb}
+.focusCard {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;text-align:left;width:100%;padding:17px 20px;border-radius:15px;background:var(--wash);overflow-wrap:anywhere}
+.focusCard span,.focusCard strong {grid-column:1}
+.focusCard b {grid-column:2;grid-row:1/4;align-self:center}
+.focusCard span,.focusCard b {font-size:13px;color:var(--accent)}
+.focusCard span:last-of-type {color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.focusCard strong {font-size:16px}
+.focusCard:hover {background:var(--wash);box-shadow:0 0 0 1px var(--accent);color:inherit}
+.studioTop,.lineHead,.shelfRow,.rowControls,.subnav,.storyMeta,.smallCheck,.atTime,.pulseLine,.inlineInput {display:flex;align-items:center}
+.studioTop,.lineHead,.shelfRow {justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rowControls,.storyMeta,.pulseLine {gap:8px;flex-wrap:wrap;min-width:0}
+.pulseLine {margin-top:5px;font-size:13px;color:var(--muted)}
+#pulseLamp {width:8px;height:8px;border-radius:50%;background:#178461;box-shadow:0 0 0 3px #e7f6f1;margin:0 2px}
+#pulseLamp.paused {background:#79869e;box-shadow:none}
+#pulseLamp.issue {background:var(--red);box-shadow:none}
+.ghost {background:white;border:1px solid #cdd5e6;color:var(--blue);font-weight:550}
+.subnav {margin:22px 0 26px;gap:22px;border-bottom:1px solid var(--line)}
+.subnav button {border-radius:0;color:var(--muted);padding:10px 1px 12px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.subnav button[aria-pressed=true] {color:var(--blue);border-color:currentColor;font-weight:650}
+.lineHead {min-height:38px;margin:24px 0 8px}
+.lineHead:first-child {margin-top:0}
+.smallCheck,.atTime {font-size:14px;color:var(--muted);gap:8px;cursor:pointer}
+.smallCheck input {width:17px;min-width:17px;height:17px;min-height:0;margin:0;accent-color:var(--blue)}
+.caption,.localNote p,.sidePanel>p {font-size:14px;line-height:1.75;color:var(--muted);margin:7px 0 12px}
+#studio small,#memory small {display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.findGrid {display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,30%);gap:clamp(22px,3vw,48px);align-items:start}
+.findGrid>* {min-width:0}
+.quietBox {background:var(--pale);margin-block:12px;border-radius:14px;padding:24px;color:var(--muted)}
+.sidePanel {border-radius:18px;padding:22px;background:#f5f7fc}
+#watchForm .primary {width:100%;margin-top:9px}
+.sidePanel textarea,.writeForm textarea {display:block;font-size:15px;min-height:76px;border:1px solid #c9d2e1;border-radius:10px;padding:10px 12px;color:var(--ink)}
+.sidePanel textarea:focus-visible,.writeForm textarea:focus-visible {outline:3px solid #5467ec!important}
+.watchRow,.localNote {border-top:1px solid #dbe2ee;padding-top:16px;margin-top:18px}
+.localNote b {font-size:14px}
+.localNote p {margin-bottom:0}
+.quietAction {color:var(--blue);padding:6px 3px;font-size:14px;min-height:38px;justify-content:start;text-align:left}
+.danger {color:var(--red)}
+.finding,.factRecord {position:relative;border-radius:16px;background:white;border:1px solid var(--line);padding:20px 22px;margin:12px 0 18px;box-shadow:0 3px 8px #1b326705;overflow-wrap:anywhere}
+.finding h3 {font-size:18px;line-height:1.55;font-weight:650;margin:13px 0 6px}
+.storyMeta {font-size:13px;color:var(--muted);gap:10px}
+.storyMeta b {background:var(--wash);color:var(--accent);font-weight:650;border-radius:6px;padding:3px 8px}
+.storyMeta time,.accessLabel {margin-left:auto}
+.storyMeta strong {font-size:16px;color:var(--ink)}
+.answerText,.factRecord>p,.watchRow p {font-size:15px;line-height:1.75;white-space:pre-wrap}
+.evidence {margin-top:12px}
+.evidence summary,.editor summary {cursor:pointer;font-size:14px;font-weight:550;color:var(--blue);padding:9px 0;min-height:40px}
+.evidence summary:hover,.editor summary:hover {text-decoration:underline;text-underline-offset:4px}
+.citeRow {padding:10px 14px;background:#f6f8fc;border-left:3px solid #c6d0ea;border-radius:0 10px 10px 0;margin:10px 0}
+.citeRow b {color:#394969;font-size:13px}
+.citeRow p {font-size:14px;white-space:pre-wrap;margin-top:6px}
+.nextStep {margin:14px 0 8px;padding:12px 14px;color:var(--accent);background:var(--wash);border-radius:10px;font-size:14px}
+.feedbackBar {border-top:1px solid var(--line);margin:12px 0 -9px;padding-top:7px;justify-content:flex-end;gap:3px}
+.feedbackBar button,.shelfRow button,.factRecord .rowControls button {padding:6px 11px;min-height:38px;font-size:14px}
+.feedbackBar button:first-child {color:var(--blue);margin-right:auto}
+.feedbackBar small {margin-right:auto}
+.editor {border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin:20px 0}
+.writeForm {display:grid;grid-template-columns:minmax(0,1fr);gap:15px;margin:14px 0 18px;font-size:14px}
+.writeForm label:not(.smallCheck) {display:grid;gap:6px;min-width:0;font-weight:550}
+.writeForm input:not([type=checkbox]),.writeForm select,.writeForm textarea {width:100%;font-weight:400;font-size:15px}
+.writeForm select {min-height:44px;min-width:0;padding:8px 10px;border:1px solid #c9d2e1;border-radius:10px;color:var(--ink);font:inherit;background:white}
+.inlineInput {gap:10px;margin:15px 0 10px}
+.inlineInput input {flex:1;min-width:0}
+.shelfRow {padding:14px 0;border-bottom:1px solid var(--line)}
+.shelfRow>div:first-child {flex:1 0 min(100%,195px);min-width:0}
+#remembered:not(:empty),#investigation:not(:empty) {margin:22px 0}
+.atTime {max-width:100%;flex-wrap:wrap}
+.atTime input {max-width:100%}
+.factRecord>p {margin:8px 0}
+.factRecord .rowControls {margin:9px 0 -7px;gap:5px}
+.recordHistory .factRecord {padding:14px;background:var(--pale);margin:12px 0;border:0}
+.comparison {background:#f6f8fc;padding:16px;border-radius:12px;margin:15px 0;font-size:14px}
+.metricLine {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}
+.metricLine strong {font-size:clamp(17px,2vw,24px);font-weight:600}
+.metricLine span:last-child {color:var(--accent)}
+#pairData {font:14px/1.6 Consolas,monospace;white-space:pre}
+#studyReport,#pairPreview {scroll-margin-top:24px}
+#demoBar {display:flex;gap:9px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#f3f6ff;color:#3b4c7b;padding:8px 3.5%;font-size:14px}
+#demoBar b {color:#293fb7;margin-right:10px}
+#demoBar button {color:#2d42bd;font-size:14px;font-weight:550;min-height:36px;padding:5px 8px}
+#demoBar button:hover {background:#e1e7ff}
+.demoTry {border-top:1px solid var(--line);padding:16px 0 6px;margin-top:8px}
+@media(max-width:460px) {
+  #demoBar .rowControls {width:100%;justify-content:space-between;gap:0}
+  #demoBar button {font-size:13px;padding-inline:2px}
+}
+@media(max-width:1030px) {
+  .findGrid {grid-template-columns:1fr}
+  .sidePanel {max-width:100%}
+}
+@media(max-width:840px) {
+  #studio,#memory {width:calc(100% - 48px)}
+  nav button {flex:none}
+  #newFindings {font-size:11px;min-width:17px;padding-inline:3px}
+  .writeForm input:not([type=checkbox]),.writeForm textarea,.sidePanel textarea {font-size:16px}
+}
+@media(max-width:560px) {
+  #studio,#memory {width:calc(100% - 36px);margin-top:20px}
+  .subnav {gap:16px;margin:16px 0 18px}
+  .subnav button {font-size:14px}
+  .finding,.factRecord,.sidePanel {padding:16px}
+  .finding h3 {font-size:17px}
+  .focusCard {grid-template-columns:minmax(0,1fr);gap:5px;padding:14px}
+  .focusCard b {grid-area:auto}
+  .storyMeta time,.accessLabel {margin-left:0}
+  .inlineInput .primary,.studioTop button {padding-inline:12px}
+  .studioTop {gap:16px}
+  .editor {padding-inline:14px}
+  .comparison {padding:12px}
+  .metricLine {gap:5px}
+}
+@media(max-width:350px) {
+  .subnav {gap:10px;justify-content:space-between}
+  .subnav button {font-size:13px}
+  .rowControls {gap:5px}
+  .finding,.factRecord {padding:13px}
+}
+@media(max-width:435px) {
+  nav {gap:1px}
+  nav button {font-size:13px;padding-inline:4px;gap:2px}
+  #count {display:none}
+}
+@media(max-width:369px) {
+  nav button {font-size:12px;padding-inline:3px}
+  #newFindings {width:7px;min-width:7px;height:7px;overflow:hidden;font-size:0}
+}

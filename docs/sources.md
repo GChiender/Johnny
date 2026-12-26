@@ -1,6 +1,6 @@
 # 研究来源和改写思路
 
-调研日期为 2026 年 12 月 12 日至 13 日。用 [Find Skills](https://skills.sh/vercel-labs/skills/find-skills) 检索同类项目，再回到技能正文、仓库说明、论文和官方文档。安装量仅用于筛选候选。这里记录哪些原则影响了实现，以及如何独立验证。
+第一轮调研在 2026 年 12 月 12 日至 13 日进行。用 [Find Skills](https://skills.sh/vercel-labs/skills/find-skills) 检索同类项目，再回到技能正文、仓库说明、论文和官方文档。安装量仅用于筛选候选。这里记录哪些原则影响了实现，以及如何独立验证。
 
 ```sh
 npx skills find superpowers
@@ -13,6 +13,19 @@ npx skills find "robotics testing"
 ```
 
 这些检索需要联网和 Node.js，运行 Johnny 不需要它们。外部技能不随包分发，用户无需安装这些项目。Johnny 的中文指令、软件实现、样例与验证场景独立编写。外部链接中的内容适用各自的许可。
+
+## v0.3 的持续研究
+
+本轮于 2026 年 12 月 26 日查阅。以下资料用于设计取舍。实现和测试示例由 Johnny 项目独立编写，没有移植论文模型或复用其基准成绩。
+
+| 参考 | 影响的设计 | 保留的限制 |
+| --- | --- | --- |
+| [OpenAI · Getting started with your dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) | 从一次委托延续到材料变化后的回访。用户可以修正记忆、静音一条发现或暂停项目检查。 | 只在本机进程运行时工作。未接云电脑、跨应用授权与主动外发。 |
+| [LongMemEval](https://arxiv.org/abs/2410.10813) | 分别测试多轮提取、时间回看、事实更新、无依据时不作答。 | 使用项目自身的可复现实例，未运行 LongMemEval 数据集。 |
+| [Generative Agents](https://arxiv.org/abs/2304.03442) | 观察、回忆、归纳，再用新材料验证。两次相关工作遇到相同澄清时，先查现有证据能否补齐。 | 使用可追踪的任务事件与检索规则，不模拟人格。 |
+| [Reflexion](https://arxiv.org/abs/2303.11366) | 把反馈转成有条件的后续改进，区分模型自评、用户标注与后续实际检验。 | 更新项目索引与检查项，不修改模型权重。 |
+
+[Wall-Following Robot Navigation Data](https://archive.ics.uci.edu/dataset/194/wall%2Bfollowing%2Brobot%2Bnavigation%2Bdata) 由 A. Freire、M. Veloso 和 G. Barreto 于 2009 年提供给 UCI Machine Learning Repository，源数据 [DOI 10.24432/C57C8W](https://doi.org/10.24432/C57C8W)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。Johnny 的[复算示例](testing.md#公开机器人观测)重新定义了传感器估计目标、条件与时间分组，只公布汇总指标和变换代码。原始数据未纳入仓库，数据的许可独立于程序的 MIT 许可。
 
 ## 个人助手与通用技能
 

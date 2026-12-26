@@ -10,7 +10,19 @@ from .catalog import files
 
 
 def known():
-    return json.loads(Path(__file__).with_name("v0.1.0.json").read_text(encoding="utf-8"))
+    # 只信任随发行包明确列出的清单，同一技能可以从多个原版直接升级。
+    versions = {}
+    for manifest in ("v0.1.0.json", "v0.2.0.json"):
+        snapshots = json.loads(Path(__file__).with_name(manifest).read_text(encoding="utf-8"))
+        for name, fingerprint in snapshots.items():
+            versions.setdefault(name, set()).add(fingerprint)
+    return versions
+
+
+def _matches(prior, current):
+    if isinstance(prior, (set, frozenset)):
+        return current in prior
+    return current == prior
 
 
 def digest(content):
@@ -90,7 +102,7 @@ def manage(catalog, dest=None, *, upgrade=False, preview=False):
             current = None
         if current == digest(content):
             report["unchanged"].append(name)
-        elif current and legacy.get(name) == current:
+        elif current and _matches(legacy.get(name), current):
             report["upgraded"].append(name)
             todo[name] = content, current
         else:

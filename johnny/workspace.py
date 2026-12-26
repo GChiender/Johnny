@@ -10,7 +10,7 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import history, learning
+from . import adapt, history, inquiry, learning, patterns, pulse, recall, trials
 from .catalog import ASSIST, LEARN, Catalog, clean, project_root
 from .protocol import CHECKS, validate
 
@@ -79,7 +79,15 @@ class Workspace:
         digest = hashlib.sha256(os.fsencode(os.path.normcase(str(self.project)))).hexdigest()
         self.path = folder / (digest + ".sqlite3")
         with self.conn() as db:
-            db.executescript(SCHEMA + learning.SCHEMA)
+            # executescript 会在执行脚本前提交已有事务，须在脚本内部显式包住全部 DDL。
+            schema = (SCHEMA + learning.SCHEMA + recall.SCHEMA + adapt.SCHEMA +
+                      trials.SCHEMA + inquiry.SCHEMA + patterns.SCHEMA + pulse.SCHEMA)
+            db.executescript("BEGIN IMMEDIATE;\n" + schema + "\nCOMMIT;")
+        self.memory = recall.Memory(self)
+        self.adapt = adapt.Adapt(self)
+        self.trials = trials.Trials(self)
+        self.library = inquiry.Library(self)
+        self.pulse = pulse.Pulse(self)
 
     @contextmanager
     def conn(self, write=False):
@@ -278,6 +286,8 @@ class Workspace:
         db.execute("UPDATE jobs SET status=?, updated=?, lease=NULL, answer=?, question=?, evidence=? WHERE id=?",
                    (status, self.clock(), answer, question, json.dumps(evidence, ensure_ascii=False), task))
         seq = self._event(db, task, status, "\n".join(x for x in (answer, question) if x))
+        if status == "waiting":
+            db.execute("INSERT INTO clarifications(seq,size) VALUES (?,?)", (seq,len(question)))
         if evidence:
             db.execute(
                 "INSERT INTO event_sources(seq,evidence) VALUES(?,?)",

@@ -5,7 +5,7 @@ import re
 import unicodedata
 from datetime import datetime, timezone
 
-from .catalog import SOURCE_DELIMITER, clean
+from .catalog import SOURCE_DELIMITER, clean, split_evidence
 from .reading import _safe
 
 TITLES = {
@@ -53,10 +53,10 @@ def preserve_latest(db, row):
 
 
 def card(row):
-    request, marker, material = row["goal"].partition(SOURCE_DELIMITER)
+    request, marker, material = split_evidence(row["goal"])
     headline = request.split("\n", 1)[0]
     source = re.match(r"^[ABC] · ([^\n]{1,120})\n{1,2}第 \d+ 页，第 \d+ 行", material)
-    if marker and source:
+    if marker == SOURCE_DELIMITER and source:
         subject = source[1]
         section = (
             "文献对比"

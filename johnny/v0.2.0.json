@@ -1,0 +1,22 @@
+{
+  "johnny-agent-architect": "cb79dd498eef0a45893bec0a03a9189075aa05d10a5092a6e73aa96be996931e",
+  "johnny-agent-eval": "b13c9d58897d277f29b6b2c3af92267981c2647f873651c41543a526fdefa423",
+  "johnny-assistant": "4a147fcd9b6fbd938229cbf2955a29b711a92aadf3d0ce02e0bc3a4ad05b90d1",
+  "johnny-brief": "7e241d41e8ebe5ddcf5466887f6acb5fc298274a048b7ae03ac1aa8aa823272c",
+  "johnny-build": "59c28dc30c27f2caffbb9e4175fb53fb1dad032148642e4c9009a93b39a0ae6f",
+  "johnny-debug": "13475f2a7728895b4ce46011510bb74ed13715e858a211d45fa8a01bf4ab8ad7",
+  "johnny-experiment": "5a8d1921bfc910b813d044a60fb6f61e456b08301a157e10dcfec8d53b9a89ba",
+  "johnny-frontier-radar": "acde9ae05290cbf675cc78bd2f9c8814c0d45cc943d9c256ecfb7ffa95d80360",
+  "johnny-literature-map": "9bba4b3e3fdb4a2d52ec468305835686a167751c35c1842ec870c600c9231273",
+  "johnny-paper-reader": "a0878291cfa5004a6f2d6b3e4bf1b57852105cc67bcff315dfa97096514e6566",
+  "johnny-plan": "8de87609466c20360e121ac4154d7b278f46232cf778d578a00e4857dff81e1c",
+  "johnny-reproduce": "528c4d20620d9a83b903038b200813068c94ffbde9add3535df25e1c8840188b",
+  "johnny-research": "4c4ddb4fbb020c8006885896acd72c8adb26cd7b179becd5f7e2ae3c423069da",
+  "johnny-robot-agent": "eff8749022231179c5d15bc4b6b6181ef50bf022c48b3b6e49197b397d9e3eac",
+  "johnny-ros2-audit": "721189665141ad3fb95f362cfa1e481d93bbec77a4f2e8232d55f92dcbf9e6d7",
+  "johnny-self-improving": "3fbeb8b3861b624ea78329c60391b18d71245d2e3be99e82175d56231515ef44",
+  "johnny-sim2real": "7493e8db2604a6446632be6065b0f74a16f780a63ec4b0b3af519222134799a5",
+  "johnny-skill-forge": "c6283a73d617f5c59b07dc75c879dff9edafe1c5464e3adf9cae617a04b6e9bf",
+  "johnny-ui-ux": "abc5139ef86b96e18329436f910d36ef85bf999d79302ffda807bf6b6ee00884",
+  "johnny-verify": "3001eb4e9d70ed6a87273782dd76721b3b6c1a069b4ab15eb1cc935f3f4a34db"
+}

@@ -1,0 +1,359 @@
+{
+  "task": "task_20261226_johnny_discovery",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261226_johnny_discovery -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-26T02:57:08.738941Z",
+      "run_id": "34bdd0e8926a4a8bb190bd557ea4f7ae",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 33,
+      "pass_rate": 0.0,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 33,
+        "passed": 0,
+        "run": 33,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_inputs.Constraints.test_desk_extra_fields_and_empty_body",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_inputs.Constraints.test_duplicate_cell_cannot_increase_support",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_inputs.Constraints.test_identical_block_cannot_cross_the_partition",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_inputs.Constraints.test_invalid_cells",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_inputs.Constraints.test_invalid_fields",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_inputs.Constraints.test_missing_attributes",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_inputs.Constraints.test_prevent_partitioning_explosion",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_inputs.Constraints.test_reject_single_option_and_non_equivalent_columns",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_inputs.Constraints.test_single_phase_test_only_is_invalid",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_an_exploratory_win_without_fresh_observations_is_not_a_fix",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_analysis_is_read_only",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_can_discover_interaction_when_main_effects_are_misleading",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_deterministic_shuffled_rows_keys_and_tie_breaking",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_discovers_split_without_nomination_and_validates",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_equal_block_weight_even_when_counts_differ_by_orders_of_magnitude",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_goal_direction_minimize",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_hazardous_hypothesis_not_tested_in_held_out_data",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_holdout_blocked_at_one_row_revokes_selected_rule",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_holdout_cannot_influence_choice_including_an_oracle_alternative",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_inapplicable_blocked_candidate_cannot_taint_the_baseline",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_max_loss_inclusive_and_min_gain_inclusive",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_no_gain_keeps_original",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_one_group_with_many_cells_is_not_independent_support",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_only_unconditional_change_when_supported",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_per_cell_count_within_block",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_positive_but_below_target_rejected",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_red_flag_is_disclosed_without_global_promotion",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_single_holdout_loss_trumps_large_mean",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_stop_if_original_is_blocked",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_title_and_factors_not_hardcoded",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_training_id_changes_with_threshold",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_underpowered_subgroup_even_with_sufficient_total_holdout",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_select.Selection.test_unseen_condition_uses_baseline_instead_of_extrapolating",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "087ab062a0fc61322b462a4b36853752cb27e17ae0ebe21de4f2e12be19299e9"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T02:58:05.088487Z",
+      "run_id": "60db6c45d180450bbf06be3ee9f834f0",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 33,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 33,
+        "run": 33,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "97892b9293b1971963373e81449bd0efd726b08f5ba39c1935b774889921e0cd"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T02:59:26.577856Z",
+      "run_id": "ff0550de8bac487f9665d36d3d56e57e",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 50,
+      "pass_rate": 0.66,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 17,
+        "passed": 33,
+        "run": 50,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_trials.Review.test_blocked_new_observations_withdraw_previous_rule",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_concurrent_workers_one_commit",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_failed_worker_keeps_pending",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_fresh_failed_batch_cannot_hide_in_historic_mean",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_idempotent_normalized_submission_even_after_completion",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_no_chosen_problem_submission_survives_restart",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_no_replay_while_new_data_pending",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_nonmatching_factor_falls_back",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_post_adoption_regression_revokes_future_replay",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_prohibit_reusing_existing_group_or_adjusting_exploration",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_project_isolation_and_no_private_rows_in_app_state",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_removal_cancels_pending_and_cascades",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_removed_before_commit_never_reappears",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_replay_shape_and_unapproved_policy",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_same_exploration_cannot_reset_failed_validation",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_submission_fields_and_untrusted_ids",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_trials.Review.test_supplement_never_retrains",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "6af81eb581e3687a13100824908809a1604dd7890373500503575b282ab71400"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:00:11.313919Z",
+      "run_id": "ede990410fac4232951247e9f31cdd7e",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 50,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 50,
+        "run": 50,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "9a8b42af9c82d28e95ab79cab94957ff24008b3df39c00d163b1d00edcd984da"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:50:59.478462Z",
+      "run_id": "6b6d888a04c145afbc99263523a45195",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 50,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 50,
+        "run": 50,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "7d70743c93b57528a8f9f813f244094055c21c54bf87fea409f912d01a8449d5"
+    }
+  ]
+}

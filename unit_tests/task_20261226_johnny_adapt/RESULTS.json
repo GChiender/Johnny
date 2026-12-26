@@ -1,0 +1,259 @@
+{
+  "task": "task_20261226_johnny_adapt",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261226_johnny_adapt -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-26T02:52:06.094917Z",
+      "run_id": "cfa636a377b540b0a64acb65819ece83",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 27,
+      "pass_rate": 0.0,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 27,
+        "passed": 0,
+        "run": 27,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_learning.Learning.test_already_correct_result_without_improvement_does_not_promote",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_asof_does_not_apply_current_rules",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_candidate_cannot_confirm_itself",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_denies_two_live_destinations_in_one_question",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_direct_topic_and_alias_outrank_adaptation",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_erase_removes_learned_raw_examples",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_expired_entry_and_labels_not_used",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_forward_only_candidate_then_new_query",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_generalizes_to_english_names_and_casefold",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_new_revision_does_not_inherit_learned_name",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_only_the_actual_helpful_cue_gets_credit",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_opposing_label_automatically_suspends_and_can_be_undone",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_persist_and_isolate",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_replacing_a_training_example_cannot_reuse_the_old_proof",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_skill_memory_and_project_fact_are_unchanged",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_training_undo_does_not_reassign_held_out_role_to_the_past",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_learning.Learning.test_withdraw_proof",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_safety.Controls.test_cli_manual_feedback_and_withdrawal",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_safety.Controls.test_common_words_cannot_become_a_rule",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_safety.Controls.test_duplicate_concurrent_teaching",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_safety.Controls.test_http_action_rejects_additional_fields",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_safety.Controls.test_hypothesis_cannot_send_a_hidden_alias_to_model",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_safety.Controls.test_no_secret_email_prompt_or_paper_commands",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_safety.Controls.test_relabel_requires_retract",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_safety.Controls.test_repeated_queries_including_spacing_case_and_punctuation_get_one_vote",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_safety.Controls.test_stale_or_missing_version",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_safety.Controls.test_unlearning_is_version_bound",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "630f2fa3a843de3987b3a97b7e356b71b7275a79c76a9b4c0b4b651ddc7ead07"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T02:52:56.039901Z",
+      "run_id": "30c7f66be95548e3b6ebf38a47512456",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 27,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 27,
+        "run": 27,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "bcd4b30c2bd8dbc1a1c01f2cbba261430f187bf9b05923ce31e2d942a8efc20b"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T02:53:13.764128Z",
+      "run_id": "fd231f5fcb084174b684a47c0076ebb5",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 31,
+      "pass_rate": 0.9032258064516129,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 3,
+        "passed": 28,
+        "run": 31,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_safety.Controls.test_exact_matching_when_one_cue_embedded_in_a_chinese_category",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_safety.Controls.test_expired_sample_does_not_reserve_query_forever",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_safety.Controls.test_replaying_future_label_after_clock_rollback_cannot_learn",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "3c8e2b790bcc9d0d255b48d9b5943adefc382b3d9a93b81714ead0446a4210bc"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T02:53:27.338395Z",
+      "run_id": "7e5f1a4762f249b3a080f5f4a38b2eb5",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 31,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 31,
+        "run": 31,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "7b517361b2b938368c79aaca5a270eeec01cb8e861322fc648b0e77fcee99f4c"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:50:57.281347Z",
+      "run_id": "803818e20d324dbe88903c6ea4c1b3ac",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 31,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 31,
+        "run": 31,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "32a413712afea4529c4a0f45ec3fceb3e9385ca47bc34367699d3896ef46340a"
+    }
+  ]
+}

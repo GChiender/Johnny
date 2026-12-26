@@ -8,8 +8,13 @@
   <link rel="icon" href="/mark.svg">
   <link rel="stylesheet" href="/app.css">
   <link rel="stylesheet" href="/reading.css">
+  <link rel="stylesheet" href="/studio.css">
   <script defer src="/clock.js"></script>
+  <script defer src="/insights.js"></script>
   <script defer src="/app.js"></script>
+  <script defer src="/studio.js"></script>
+  <script defer src="/facts.js"></script>
+  <script defer src="/trials.js"></script>
   <script defer src="/reading.js"></script>
 </head>
 <body>
@@ -17,6 +22,7 @@
     <a class="logo" href="/" aria-label="Johnny 首页"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="currentColor"/><path d="M21 8v10a6 6 0 0 1-12 0" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="10" r="2.5" fill="#b0f5e8"/></svg>Johnny</a>
     <nav aria-label="主导航">
       <button data-view="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>新任务</button>
+      <button data-view="studio" aria-label="主动研究"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5L16 8z"/></svg><span><span class="wideLabel">主动</span>研究</span><span id="newFindings" hidden></span></button>
       <button data-view="list"><svg viewBox="0 0 24 24"><path d="m3 7 2 2 4-5M12 7h9M12 17h9M3 16l2 2 4-5"/></svg>任务<span id="count"></span></button>
       <button data-view="reading" aria-label="论文研读"><svg viewBox="0 0 24 24"><path d="M12 6C8 3 5 4 2 4v15c3-1 6-1 10 1 4-2 7-2 10-1V4c-3 0-6-1-10 2Zm0 0v14"/></svg><span><span class="wideLabel">论文</span>研读</span></button>
       <button data-view="memory"><svg viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1-2-2ZM5 18a2 2 0 0 1 2-2h12M9 7h6M9 11h3"/></svg>项目记忆</button>
@@ -32,6 +38,14 @@
       <span id="mode" class="mode">正在连接</span>
     </header>
     <div id="offline" role="alert" hidden>暂时连接不到本机服务，已保留当前输入。正在重连。</div>
+    <div id="demoBar" hidden>
+      <div><b>合成演示</b><span>退出服务后清除临时记录</span></div>
+      <div class="rowControls">
+        <button id="demoResearch">看主动发现</button>
+        <button id="demoMemory">回想“小鲸”</button>
+        <button id="demoReview">复验方案</button>
+      </div>
+    </div>
     <section id="home">
       <div class="hero">
         <img src="/mark.svg" alt="">
@@ -54,6 +68,7 @@
       </form>
       <p id="helper" class="subtle">先保存在本机，不会自动调用模型。</p>
       <div id="preview" hidden></div>
+      <div id="highlight" hidden></div>
       <div id="examples">
         <h2>从一个例子开始</h2>
         <div class="examples">
@@ -64,6 +79,70 @@
         </div>
       </div>
       <div id="focus" hidden><div class="sectionhead"><h2>接下来</h2><button id="all">全部任务</button></div><div id="priority"></div></div>
+    </section>
+    <section id="studio" hidden>
+      <div class="studioTop">
+        <div><h1>主动研究</h1><div class="pulseLine"><span id="pulseLamp"></span><span role="status" id="pulseState">正在连接</span></div></div>
+        <div class="rowControls"><button id="togglePulse" class="ghost">暂停</button><button id="pulseNow" class="primary">检查一次</button></div>
+      </div>
+      <div class="subnav" aria-label="研究视图">
+        <button data-pane="findingsPane" aria-pressed="true">发现</button>
+        <button data-pane="sourcePane" aria-pressed="false">资料库</button>
+        <button data-pane="trialPane" aria-pressed="false">实验复核</button>
+      </div>
+      <div id="findingsPane">
+        <div class="findGrid">
+          <div class="flow">
+            <div class="lineHead"><h2 id="findingsCount">项目动态</h2><label class="smallCheck"><input id="hiddenFindings" type="checkbox">含已隐藏</label></div>
+            <p class="warning" id="partialResults" hidden></p>
+            <div id="findingList"></div>
+          </div>
+          <div class="sidePanel">
+            <h2>持续关注</h2>
+            <p>有新材料时重新查证。问题可以先留在这里。</p>
+            <form id="watchForm">
+              <label class="sr" for="watchInput">持续关注的问题</label>
+              <textarea id="watchInput" required rows="2" maxlength="240" placeholder="例如，遮挡会影响抓取成功率吗？"></textarea>
+              <button class="primary">开始关注</button>
+            </form>
+            <div id="watchList"></div>
+            <div class="localNote"><b>只在当前项目内</b><p>服务运行时自动检查，无需打开网页。不联网、不调用模型，也不替你执行任务。</p></div>
+          </div>
+        </div>
+      </div>
+      <div id="sourcePane" hidden>
+        <div class="lineHead"><h2>在项目里查证</h2><button id="goReader" class="ghost">导入 PDF 或文稿</button></div>
+        <form id="investigateForm" class="inlineInput">
+          <label class="sr" for="askLibrary">调查问题</label><input id="askLibrary" autocomplete="off" maxlength="240" placeholder="输入问题、设备编号或指标" required>
+          <button class="primary">查证</button>
+        </form>
+        <div id="investigation"></div>
+        <details class="editor" id="sourceWriter"><summary>加入一段文字</summary>
+          <form id="sourceForm" class="writeForm">
+            <label>资料名<input required id="sourceTitle" maxlength="120" autocomplete="off" placeholder="例如，实验室周报"></label>
+            <label>本机正文<textarea id="sourceContent" rows="6" maxlength="600000" required placeholder="可以分行记录&#10;相机延迟 ≤ 80 ms&#10;相机延迟 = 0.103 s&#10;待核实：传感器型号？"></textarea></label>
+            <div class="rowControls"><button class="primary">保存到资料库</button><button type="button" id="sourceCancel">取消</button></div>
+          </form>
+        </details>
+        <div class="lineHead"><h2 id="docCount">已留存的资料</h2></div>
+        <p class="caption">仅存放你明确加入的文字。最多 12 份，共 180 万字符。移除资料后会清除对应发现，已保存的独立任务不变。</p>
+        <div id="storedDocs"></div>
+      </div>
+      <div id="trialPane" hidden>
+        <div class="lineHead"><h2>配对观测</h2><button id="loadPair" class="ghost">试用合成数据</button></div>
+        <p class="caption">提供目标、对照和不同条件的观测。Johnny 先在探索组发现问题，再用留出组检查方案。仅供离线研究。</p>
+        <details class="editor" id="trialEditor"><summary>导入观测 JSON</summary>
+          <div class="writeForm">
+            <label for="pairData">按样例准备数据。每个组只能出现在一个分区，复核至少需要三个新的匹配组。</label>
+            <input type="file" id="pairFile" accept=".json,application/json" aria-label="选择配对观测文件">
+            <textarea id="pairData" rows="9" spellcheck="false" placeholder="粘贴 JSON，或试用合成数据"></textarea>
+            <div class="rowControls"><button id="tryPair" class="ghost">试算，不保存</button><button id="submitPair" class="primary">保存并持续复核</button></div>
+          </div>
+        </details>
+        <div id="pairPreview"></div>
+        <div class="lineHead"><h2>已保存的研究</h2><div id="studyPages" class="rowControls"></div></div>
+        <div id="studyList"></div><div id="studyReport"></div>
+      </div>
     </section>
     <section id="list" hidden>
       <h1>任务</h1>
@@ -79,6 +158,45 @@
     </section>
     <section id="memory" hidden>
       <h1>项目记忆</h1>
+      <div class="subnav" aria-label="记忆视图">
+        <button data-memory="factPane" aria-pressed="true">事实与经历</button>
+        <button data-memory="learningPane" aria-pressed="false">检索学习</button>
+        <button data-memory="preferencePane" aria-pressed="false">偏好与反馈</button>
+      </div>
+      <div id="factPane">
+        <form id="recallForm">
+          <div class="inlineInput"><label class="sr" for="recallQuery">检索记忆</label><input id="recallQuery" required maxlength="240" placeholder="查找事实、简称或有出处的历史答复" autocomplete="off"><button class="primary">回想</button></div>
+          <div class="rowControls"><label class="atTime">回到当时<input id="recallAt" type="datetime-local"></label><button id="memoryClear" type="button">回到现在</button></div>
+        </form>
+        <div id="remembered"></div>
+        <details id="factWriter" class="editor"><summary>登记项目事实</summary>
+          <form id="factForm" class="writeForm">
+            <label>主题<input id="factTitle" required maxlength="80" autocomplete="off" placeholder="例如，腕部相机型号"></label>
+            <label>当前事实<input id="factText" required maxlength="600" autocomplete="off" placeholder="用一句话记录已确认的值"></label>
+            <label>依据<input id="factOrigin" required maxlength="160" placeholder="实验日志或决议的具体位置"></label>
+            <label>别名（可选）<input id="factAliases" maxlength="280" placeholder="用逗号分隔，最多 6 个"></label>
+            <label>有效期至（可选）<input id="factExpiry" type="datetime-local"></label>
+            <label class="smallCheck"><input id="factShare" type="checkbox">仅在我主动调用 Codex 时，允许带入相关的这条事实和来源</label>
+            <div class="rowControls"><button class="primary" id="saveFact">保存事实</button><button type="button" id="cancelFact">取消</button></div>
+          </form>
+        </details>
+        <div class="lineHead"><h2 id="factCount">当前记录</h2><div id="factPages" class="rowControls"></div></div>
+        <p class="caption">默认只在本机使用。修订保留历史，过期后停止使用。旧答复只是线索，不会自动作为事实发送给模型。</p>
+        <div id="factList"></div>
+      </div>
+      <div id="learningPane" hidden>
+        <h2>教 Johnny 认出项目里的称呼</h2>
+        <p class="caption">从两种不同检索语境中提取候选简称。后续新检索能纠正原结果时才启用，出现不同选择就暂停。仅影响本项目的本机检索。</p>
+        <form class="writeForm" id="teachForm">
+          <label>实际检索语句<input required maxlength="120" id="teachQuery" placeholder="简称和语境用空格分开，例如「小鲸 标定」"></label>
+          <label>这次要找的事实<select id="teachTarget" required></select></label>
+          <div class="rowControls"><button class="primary" id="teachSave">记录这次选择</button></div>
+        </form>
+        <div class="lineHead"><h2>学到的项目用语</h2></div>
+        <div id="learnRules"></div>
+        <details class="editor"><summary id="sampleCount">查看和撤销选择</summary><div id="learnSamples"></div></details>
+      </div>
+      <div id="preferencePane" hidden>
       <p class="subtle">偏好仅用于本项目。同一主题优先采用任务匹配的专项偏好，再用项目默认值。每次最多带入八条有效记录。</p>
       <form id="remember">
         <label>适用范围<select id="memorySkill"><option value="">本项目所有任务</option></select></label>
@@ -88,6 +206,7 @@
       </form>
       <p class="subtle">同一范围的同名偏好会被替换。三个不同任务出现同类遗漏才启用检查。每项任务以你的评价为准，未评价时采用自评。</p>
       <div id="lessons"></div>
+      </div>
     </section>
     <section id="skills" hidden>
       <h1>技能库</h1>
@@ -98,9 +217,9 @@
     <section id="reading" hidden>
       <div class="sectionhead">
         <h1>论文研读</h1>
-        <div class="readActions"><button id="exampleReading">试读示例</button><button id="clearReading" hidden>清空</button></div>
+        <div class="readActions"><button id="exampleReading">试读示例</button><button id="keepPaper">加入资料库</button><button id="clearReading" hidden>清空</button></div>
       </div>
-      <p id="readPrivacy" class="subtle">定位原文、对照实验条件。全文只在本机处理，刷新页面后清除。</p>
+      <p id="readPrivacy" class="subtle">定位原文、对照实验条件。默认只在本页暂存。主动加入资料库后，所选文稿的文字会保存在本项目。</p>
       <div id="paperBar">
         <div id="paperTabs" aria-label="当前文稿"></div>
         <button id="addSource">＋ 添加文稿</button>

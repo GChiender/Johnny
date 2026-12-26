@@ -1,0 +1,197 @@
+{
+  "task": "task_20261226_johnny_judgment",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261226_johnny_judgment -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-26T03:32:38.797292Z",
+      "run_id": "2782a5788d7047d384a327b5964d2231",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 24,
+      "pass_rate": 0.2916666666666667,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 17,
+        "passed": 7,
+        "run": 24,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_batch.Batch.test_multiple_watch_queries_do_not_retokenize_one_answer",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_batch.Batch.test_multiple_watches_only_read_the_history_once",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Limits.test_global_training_rule_is_not_universal",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Limits.test_missing_all_training_conditions_requires_a_new_sample",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Limits.test_new_loss_visible_even_if_average_remains_positive",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Limits.test_new_test_value_cannot_raise_measured_gain",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Limits.test_prohibited_option_is_visible_as_a_stop_reason",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Limits.test_seen_values_but_never_combined",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Limits.test_train_only_is_never_implied_to_be_validated",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Limits.test_unseen_followup_alone_cannot_support_adoption",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.PaperChoices.test_body_section_can_explain_a_limitation_without_literal_keyword",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.PaperChoices.test_compares_real_results_to_a_specific_failure_not_introduction",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.PaperChoices.test_experiment_metric_outranks_a_training_duration",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.PaperChoices.test_failed_prior_work_is_not_a_limitation_of_the_present_method",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.PaperChoices.test_failure_modes_take_precedence_over_failure_of_a_baseline",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.PaperChoices.test_however_is_not_an_experiment_limitation",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.PaperChoices.test_training_count_alone_is_not_an_observed_result",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "423e1d4d2c5d097012953d2a803c8167b577d398a7e31b234b2b44bbb77c108c"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:34:27.251529Z",
+      "run_id": "9e5d5a61ca9441098caa784c42865a63",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 24,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 24,
+        "run": 24,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "79f8f9c58c4c7f60275870c64741257c91bfe0d98cb60e48efca3f3bb15c833b"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:51:18.710309Z",
+      "run_id": "4d784c3ed7d04578ad051b0550d48a63",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 24,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 24,
+        "run": 24,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "6f1a8ad431489a1b06c7bfb7ea540ba7dcaea8e0d7eb92cc7a6476c075db8de5"
+    }
+  ],
+  "node_runs": [
+    {
+      "phase": "red",
+      "recorded_at_utc": "2026-12-26T03:32:39.751194+00:00",
+      "command": "node --test --test-reporter=tap unit_tests/task_20261226_johnny_judgment/check_judgment.cjs",
+      "counts": {
+        "passed": 2,
+        "failed": 2,
+        "skipped": 0,
+        "errors": 0
+      },
+      "nonpassing": [
+        "没有反例且复核证据不足，标出还需几组",
+        "无条件候选也只能在有覆盖的条件里使用"
+      ],
+      "local_log_sha256": "21b673ba3b2ba038d4f6bd43f917438de67dff3f16a04e0e2661e1a33e3f99f6"
+    },
+    {
+      "phase": "green",
+      "recorded_at_utc": "2026-12-26T03:34:27.864953+00:00",
+      "command": "node --test --test-reporter=tap unit_tests/task_20261226_johnny_judgment/check_judgment.cjs",
+      "counts": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "nonpassing": [],
+      "local_log_sha256": "7b5d60d64cce94a96180b0acad20eacd911b8da1e22f57703e200f05a42ec549"
+    },
+    {
+      "phase": "green",
+      "recorded_at_utc": "2026-12-26T03:52:15.031752+00:00",
+      "command": "node --test --test-reporter=tap unit_tests/task_20261226_johnny_judgment/check_judgment.cjs",
+      "counts": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "nonpassing": [],
+      "local_log_sha256": "6fc7bb6bea296ebcae92cb08da945d92f738e234295613714e7a90d4c541ee40"
+    }
+  ]
+}

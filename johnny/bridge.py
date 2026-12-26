@@ -109,6 +109,9 @@ def context(w, task, *, local):
             if local and event.get("evidence"):
                 entry["evidence"] = [v[:500] + ("…" if len(v) > 500 else "") for v in event["evidence"][:3]]
             history.append(entry)
+    if local:
+        query = next((item["text"] for item in reversed(history) if item["kind"] == "reply"), job["goal"])
+        plan["facts"] = w.memory.projection(query)
     return w.catalog.compose(
         plan, notes=w.notes(job["skills"]) if local else [], history=history[-8:], local=local
     )

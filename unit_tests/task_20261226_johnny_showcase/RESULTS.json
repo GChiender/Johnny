@@ -1,0 +1,220 @@
+{
+  "task": "task_20261226_johnny_showcase",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261226_johnny_showcase -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-26T03:42:37.929983Z",
+      "run_id": "911feb79ca024a93887c5b1ba60dee24",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 11,
+      "pass_rate": 0.09090909090909091,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 10,
+        "passed": 1,
+        "run": 11,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_demo.Showcase.test_cli_ignores_real_locations_even_if_project_does_not_exist",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_cli_unreachable_project_and_stored_user_data_are_untouched",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_codex_flag_conflicts_explicitly",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_counterexample_runs_real_review_and_cannot_be_reused",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_demo_desk_never_enables_the_executor",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_full_demo_uses_ordinary_research_and_provides_both_sources",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_independent_demo_runs_do_not_share_any_changes",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_page_includes_a_visible_temporary_session_notice",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_real_learning_is_reversible",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_shutdown_cleans_up_even_if_startup_fails",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "b61ab1f4f150c792c458aa67de2820b2618939702f8c4f2e52c586c517f0c071"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:42:49.260084Z",
+      "run_id": "5b648e55ccfc4efa8e2f14315e65e5b7",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 11,
+      "pass_rate": 0.09090909090909091,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 10,
+        "passed": 1,
+        "run": 11,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_demo.Showcase.test_cli_ignores_real_locations_even_if_project_does_not_exist",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_cli_unreachable_project_and_stored_user_data_are_untouched",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_codex_flag_conflicts_explicitly",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_counterexample_runs_real_review_and_cannot_be_reused",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_demo_desk_never_enables_the_executor",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_full_demo_uses_ordinary_research_and_provides_both_sources",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_independent_demo_runs_do_not_share_any_changes",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_page_includes_a_visible_temporary_session_notice",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_real_learning_is_reversible",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_demo.Showcase.test_shutdown_cleans_up_even_if_startup_fails",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "cf56ca82889319ac7dd4745a37d7a23ac5ac49115083b954dad6d089cb415b07"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:43:28.435114Z",
+      "run_id": "ba63662d25f74f0e8b812d7b34d0ed04",
+      "phase": "green",
+      "expected_red": false,
+      "approved": false,
+      "executed": 11,
+      "pass_rate": 0.8181818181818182,
+      "exitcode": 1,
+      "gate_exitcode": 1,
+      "counts": {
+        "errors": 2,
+        "failed": 0,
+        "passed": 9,
+        "run": 11,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_demo.Showcase.test_cli_ignores_real_locations_even_if_project_does_not_exist",
+          "result": "error",
+          "assertion_failures": 0
+        },
+        {
+          "test": "test_demo.Showcase.test_cli_unreachable_project_and_stored_user_data_are_untouched",
+          "result": "error",
+          "assertion_failures": 0
+        }
+      ],
+      "local_report_sha256": "e472480df144aed01cbb0b65e12f78dca9bf6abb2506115a1f88624e1cc2ee1b"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:44:28.242765Z",
+      "run_id": "2d364003a8f5406db24a04b9194a3a26",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 11,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 11,
+        "run": 11,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "9fbc28cbb1c9f4029c88efac131a52c7bea4d89ca6582630d41fc9086324e15b"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:51:26.281910Z",
+      "run_id": "7f4c11ba67534d0c8be845e00026f38e",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 11,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 11,
+        "run": 11,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "de2909226979184dcb2f6e0a2d61084f508a66c7af22ccf343bf0b9e52f00224"
+    }
+  ]
+}

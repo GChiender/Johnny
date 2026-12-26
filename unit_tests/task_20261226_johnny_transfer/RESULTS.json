@@ -1,0 +1,178 @@
+{
+  "task": "task_20261226_johnny_transfer",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261226_johnny_transfer -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-26T03:39:02.710344Z",
+      "run_id": "f7ebee2753664b5ebae3157eeed516f6",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 25,
+      "pass_rate": 0.12,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 22,
+        "passed": 3,
+        "run": 25,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_compatibility.Compatibility.test_eight_distinct_skill_contracts_updated",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_compatibility.Compatibility.test_original_known_file_keeps_both_legacy_releases",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_compatibility.Compatibility.test_upgrade_keeps_exact_previous_content_and_is_idempotent",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_followup.Followup.test_brief_priorities_no_old_or_reacted_content",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_followup.Followup.test_deleted_source_refuses_even_an_open_preview",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_followup.Followup.test_experiment_draft_is_falsifiable_without_raw_rows",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_followup.Followup.test_followup_is_a_typed_unsubmitted_request",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_followup.Followup.test_local_brief_extension_is_explicit_and_read_only",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_followup.Followup.test_no_implicit_transfer_of_history",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_followup.Followup.test_paper_uses_the_reader_and_both_references",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_followup.Followup.test_project_task_is_draft_only_from_cli",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_followup.Followup.test_shared_fact_then_revocation",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_followup.Followup.test_unrelated_project_commands_in_source_remain_inert",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_followup.Followup.test_withholds_local_fact_and_inferred_difference",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_instructions.Transfer.test_assistant_finds_the_common_blocker",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_instructions.Transfer.test_automatic_learning_requires_an_unused_case",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_instructions.Transfer.test_comparison_and_unprompted_paper_limits",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_instructions.Transfer.test_daily_study_and_negative_intent",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_instructions.Transfer.test_eval_intent_does_not_promote_fake_data",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_instructions.Transfer.test_installed_standalone_kit_includes_decision_criteria",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_instructions.Transfer.test_no_preassigned_topic",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_instructions.Transfer.test_robot_intent_replay_and_ordinary_log",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "ef79f429a758088e4a0dfd827b76e9bd8388d08ba4c88dbc8d2f7714e879d07e"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:40:36.752355Z",
+      "run_id": "36d6c06e08d84020aa2caed71925b03b",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 25,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 25,
+        "run": 25,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "3b1720252ca810303036ce8cb758bb3fc7b44edd3f2aa3140d39992ac3ead371"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:51:22.381578Z",
+      "run_id": "a92a243ad56c418e908e5a0790eb998c",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 25,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 25,
+        "run": 25,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "1e3ae845c7087f429358f7e94b3edb2d43f8ce794fd59c6979b0aeb19f28d022"
+    }
+  ]
+}

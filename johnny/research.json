@@ -3,6 +3,8 @@
     "title": "论文精读",
     "keywords": [
       "精读",
+      "论文局限",
+      "paper limitations",
       "读论文",
       "论文精读",
       "这篇论文",
@@ -68,6 +70,9 @@
     "keywords": [
       "消融",
       "实验设计",
+      "配对观测",
+      "留出复核",
+      "paired observations",
       "设计实验",
       "对照实验",
       "研究假设",
@@ -125,6 +130,8 @@
     "title": "Agent 评测",
     "keywords": [
       "agent 评测",
+      "长期记忆评测",
+      "agent memory evaluation",
       "agent评测",
       "智能体评测",
       "agent 测试",
@@ -146,6 +153,8 @@
     "title": "机器人 Agent",
     "keywords": [
       "机器人 agent",
+      "机器人遥测",
+      "robot telemetry",
       "机器人agent",
       "巡检机器人",
       "服务机器人",

@@ -5,7 +5,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from . import bridge, lab, learning, reading, reader_io
+from . import bridge, discovery, lab, learning, local_cli, reading, reader_io, tour
 from .catalog import Catalog
 from .workspace import TRANSITIONS, Workspace
 
@@ -15,7 +15,29 @@ def arguments():
     p.add_argument("--project", type=Path, default=Path.cwd(), help="当前项目的根目录")
     p.add_argument("--state", type=Path, help="自定本地数据目录，请放在项目外")
     sub = p.add_subparsers(dest="op", required=True)
+    local_cli.configure(sub)
     sub.add_parser("check", help="校验并列出技能")
+    teach = sub.add_parser("teach", help="标注一次本机检索应选的事实，例如“小鲸 轮速”")
+    teach.add_argument("query")
+    teach.add_argument("version")
+    sub.add_parser("unlearn", help="撤回单条检索标注").add_argument("id")
+    sub.add_parser("evolution", help="查看本项目的简称、试验、反例和撤销编号")
+    fact = sub.add_parser("fact", help="登记一条可按时间回看的项目事实")
+    fact.add_argument("title")
+    fact.add_argument("text")
+    fact.add_argument("--source", required=True)
+    fact.add_argument("--alias", dest="aliases", action="append", help="同一对象的别名，可重复")
+    fact.add_argument("--expires", help="带时区的到期时刻")
+    fact.add_argument("--previous", help="修正已有事实时注明上一个版本")
+    fact.add_argument("--share", action="store_true", help="允许显式调用模型时带入当前版本")
+    recall = sub.add_parser("recall", help="在本机检索当前事实和有出处的历史答复")
+    recall.add_argument("query")
+    recall.add_argument("--at", help="回顾指定时刻当时已知的记录，需包含时区")
+    recall.add_argument("--limit", type=int, default=6)
+    shelf = sub.add_parser("shelf", help="列出项目事实和到期状态")
+    shelf.add_argument("--offset", type=int, default=0)
+    for op, help_text in (("versions", "查看事实修订记录"), ("erase-fact", "按当前版本移除该事实的所有版本")):
+        sub.add_parser(op, help=help_text).add_argument("version")
     search = sub.add_parser("find", help="只在本项目的任务、历史和依据中检索")
     search.add_argument("query")
     search.add_argument("--scope", choices=("all", "open", "attention", "closed"), default="all")
@@ -65,7 +87,8 @@ def arguments():
         if name == "reply":
             cmd.add_argument("text")
     sub.add_parser("list", help="列出项目任务")
-    sub.add_parser("brief", help="到期、待决、异常与接下来要做的事")
+    brief = sub.add_parser("brief", help="到期、待决、异常与接下来要做的事")
+    brief.add_argument("--research", action="store_true", help="附上至多三项最新未读发现")
     sub.add_parser("recover", help="标记超期未回执的任务，不重试")
     sub.add_parser("lessons", help="查看当前项目的改进记录")
     feedback = sub.add_parser("feedback", help="评价最新答复或撤回反馈，人工评价优先于自评")
@@ -81,12 +104,25 @@ def arguments():
     remember.add_argument("--skill", help="只在指定专项技能生效，默认整个项目")
     desk = sub.add_parser("serve", help="启动回环网页")
     desk.add_argument("--port", type=int, default=7731)
-    desk.add_argument("--codex", action="store_true", help="允许页面显式发起只读 Codex 请求")
+    mode = desk.add_mutually_exclusive_group()
+    mode.add_argument("--codex", action="store_true", help="允许页面显式发起只读 Codex 请求")
+    mode.add_argument("--demo", action="store_true", help="用临时合成项目体验研究和撤回，忽略项目与状态路径")
     return p
 
 
 def dispatch(a):
     op = a.op
+    if op == "tour":
+        return tour.run()
+    if op == "serve" and a.demo:
+        from .desk import serve
+        with tour.session() as demo:
+            print("正在体验合成项目。退出服务后清除临时记录，请勿放入真实敏感资料。", flush=True)
+            return serve(demo, a.port)
+    if op == "observation-sample":
+        return tour.example()
+    if op == "probe":
+        return discovery.probe(local_cli.load(a.file))
     if op == "read":
         if len(a.files) > 3:
             raise ValueError("一次最多读取三份文稿")
@@ -105,6 +141,25 @@ def dispatch(a):
     if op == "plan":
         return Catalog().plan(a.project, a.goal, extra=a.skill)
     w = Workspace(a.project, a.state)
+    if hasattr(a, "handler"):
+        return a.handler(w, a)
+    if op == "teach":
+        return w.adapt.teach(a.query, a.version)
+    if op == "unlearn":
+        return w.adapt.undo(a.id)
+    if op == "evolution":
+        return w.adapt.report()
+    if op == "fact":
+        return w.memory.put(a.title, a.text, a.source, aliases=a.aliases, expires=a.expires,
+                            previous=a.previous, share=a.share)
+    if op == "recall":
+        return w.memory.search(a.query, at=a.at, limit=a.limit)
+    if op == "shelf":
+        return w.memory.registry(a.offset)
+    if op == "versions":
+        return w.memory.history(a.version)
+    if op == "erase-fact":
+        return w.memory.erase(a.version)
     if op == "find":
         return w.find(a.query, a.scope, a.offset)
     if op == "journal":
@@ -128,7 +183,10 @@ def dispatch(a):
     if op == "list":
         return w.list()
     if op == "brief":
-        return w.brief()
+        daily = w.brief()
+        if a.research:
+            daily["research"] = w.pulse.digest()
+        return daily
     if op == "recover":
         return {"recovered": w.recover()}
     if op == "reply":

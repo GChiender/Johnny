@@ -1,6 +1,6 @@
 "use strict";
 
-// 文稿只在当前页面存活。每次编辑都使当前查询、所选片段及迟到的请求失效。
+// 仅在用户明确要求时保留当前文稿的副本。编辑使查询、片段和迟到的请求失效。
 (() => {
   const blank = () => ({title:"", text:""});
   const tag = i => "ABC"[i];
@@ -321,6 +321,15 @@
       finally { if(result) basket(); }
     };
   }
+  $("keepPaper").onclick = () => busy($("keepPaper"), async () => {
+    if (importing) return toast("正在解析，请稍后再保存。");
+    const source = {...sources[active]};
+    if (!source.title.trim() || !source.text.trim()) return toast("请先选取文稿，或填写标题和正文。");
+    if (!confirm("将「"+source.title+"」的文字存入当前项目的本机资料库，并用于主动检查？可随时移除。")) return;
+    await api("keep", source);
+    await refresh();
+    toast("已留存当前文稿，可在「主动研究」的资料库移除。");
+  });
   edit();
   chooseMode("read");
 })();

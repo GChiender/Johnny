@@ -1,0 +1,170 @@
+{
+  "task": "task_20261226_johnny_studio",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261226_johnny_studio -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-26T03:14:57.115978Z",
+      "run_id": "b37a92f9dcbe46cda92fd074ab8050ba",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 10,
+      "pass_rate": 0.0,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 10,
+        "passed": 0,
+        "run": 10,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_surface.Surface.test_adding_independent_validation_via_editor",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_surface.Surface.test_delimiters_in_nested_citations_stop_at_first_boundary",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_surface.Surface.test_duplicate_keys_rejected_by_server_even_if_browser_parser_accepts",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_surface.Surface.test_explicitly_reviewed_finding_receives_specific_header_for_quoted_material",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_surface.Surface.test_finding_excerpt_cannot_route_or_change_schedule",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_surface.Surface.test_raw_json_preview_never_saves_even_a_valid_sample",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_surface.Surface.test_resources_and_navigation_exist",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_surface.Surface.test_size_only_extended_for_known_routes",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_surface.Surface.test_strict_json_and_string_types_and_no_permission_fields",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_surface.Surface.test_validated_raw_json_saves_pending_observation",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "6394d98c2add2539239e78b88a49cfc40cfae13339124c1d9df875e86863205b"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:23:02.920187Z",
+      "run_id": "a184d2fe05d647e89b36564d4ff642ea",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 10,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 10,
+        "run": 10,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "a81313435dfbb461db2395b6e5ce73f70694bfc251fe4f98aa7c4761e858b5f3"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:51:06.911922Z",
+      "run_id": "7d301a7032544d56a8aa9e9c77efaf89",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 10,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 10,
+        "run": 10,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "3382c8da595546178fbedaf383e8197e94bc398ea592d53f9ca72c62600082cb"
+    }
+  ],
+  "node_runs": [
+    {
+      "phase": "red",
+      "recorded_at_utc": "2026-12-26T03:15:52.183899+00:00",
+      "command": "node --test --test-reporter=tap unit_tests/task_20261226_johnny_studio/check_studio.cjs",
+      "counts": {
+        "passed": 1,
+        "failed": 10,
+        "skipped": 0,
+        "errors": 0
+      },
+      "nonpassing": [
+        "只推荐未读的最高优先级发现，且不改写原数组",
+        "撤回有醒目说明",
+        "差额的符号不掩盖负值，零值和缺测可区分",
+        "条件方案展示全部约束以及不满足条件时的对照",
+        "全局方案和无候选区分",
+        "导出包括问题、状态、证据位置、原文及下一步",
+        "二跳关联和截断范围随导出保留",
+        "多个中英文别名和首尾空白",
+        "学习中的项目用语不会显示成已验证",
+        "暂停与障碍、待复核条数均可见"
+      ],
+      "local_log_sha256": "41266a4f005eebab56aafd0923c43d30ad7f7639682d9a8421a0ba8911a444c9"
+    },
+    {
+      "phase": "green",
+      "recorded_at_utc": "2026-12-26T03:16:08.147696+00:00",
+      "command": "node --test --test-reporter=tap unit_tests/task_20261226_johnny_studio/check_studio.cjs",
+      "counts": {
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "nonpassing": [],
+      "local_log_sha256": "bbf200167b8031ff3b0bd0ddf098b5aa0eb2dffa8e9eda47cac2b552557ddfa0"
+    },
+    {
+      "phase": "green",
+      "recorded_at_utc": "2026-12-26T03:52:14.272472+00:00",
+      "command": "node --test --test-reporter=tap unit_tests/task_20261226_johnny_studio/check_studio.cjs",
+      "counts": {
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0
+      },
+      "nonpassing": [],
+      "local_log_sha256": "a375915727df6ef572bb62e8d6bf4eeb89b95a36ca935e39bcad7e23207a298b"
+    }
+  ]
+}

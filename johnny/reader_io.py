@@ -93,7 +93,7 @@ def extract_pdf(raw):
         SLOT.release()
 
 
-def _allowed(path):
+def _allowed(path, *, extensions=(".pdf", ".md", ".txt")):
     stem = path.stem.casefold().replace("-", "_").replace(" ", "_")
     credentials = (
         "api_key",
@@ -112,7 +112,7 @@ def _allowed(path):
         "密码",
     )
     if (
-        path.suffix.casefold() not in {".pdf", ".md", ".txt"}
+        path.suffix.casefold() not in extensions
         or any(x.casefold() in PROTECTED for x in path.parts)
         or stem in credentials
         or stem.endswith(("_access_token", "_password", "_api_key", "_secret"))

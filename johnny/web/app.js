@@ -77,6 +77,7 @@ function view(name) {
   if (name === "home") $("goal").focus();
   if (name === "skills") $("query").focus();
   if (name === "lab" && !$("labinput").value && state) loadLab().catch(error);
+  window.JohnnyStudio?.enter(name);
   window.scrollTo(0,0);
 }
 function flag(job) {
@@ -259,9 +260,12 @@ async function refresh() {
     if (snapshot !== lastState) {
       const before = current && state?.jobs.find(j => j.id === current);
       const lessonsChanged = state && JSON.stringify(state.lessons)!==JSON.stringify(next.lessons);
+      const researchChanged = state && (state.pulse?.inputs !== next.pulse?.inputs ||
+        state.pulse?.wake !== next.pulse?.wake);
       state = next;
       lastState = snapshot;
       $("project").textContent = state.project;
+      $("demoBar").hidden = !state.demo;
       $("mode").textContent = state.codex ? "本机 · 可调用 Codex" : "本机整理模式";
       $("ask").hidden = !state.codex;
       $("formatHint").textContent = state.pdf ? "文本型 PDF ≤ 12 MiB、TXT 或 Markdown，最多 3 篇" :
@@ -273,6 +277,7 @@ async function refresh() {
       renderJobs();
       renderLessons();
       renderLibrary();
+      window.JohnnyStudio?.sync(state.pulse);
       if (!$("labtool").options.length && state.tools.length) {
         for (const tool of state.tools) {
           $("labtool").add(new Option(state.skills["johnny-"+tool].title, tool));
@@ -280,7 +285,7 @@ async function refresh() {
         $("labtool").value = "agent-eval";
         if (!$("lab").hidden) loadLab().catch(error);
       }
-      if (lessonsChanged && $("goal").value.trim()) preview(++previewVersion).catch(error);
+      if ((lessonsChanged || researchChanged) && $("goal").value.trim()) preview(++previewVersion).catch(error);
       const after = current && state.jobs.find(j => j.id === current);
       if (detail.open && (before?.version !== after?.version ||
           before?.feedback_version !== after?.feedback_version || lessonsChanged)) {
@@ -337,7 +342,8 @@ async function preview(version) {
     area.append(p);
   }
   if (state.codex && !result.focus && result.memory.length) area.append(memoryPreview(result.memory));
-  if (!goal.includes("【以下为论文原文") && result.skills.some(name => ["johnny-paper-reader","johnny-literature-map"].includes(name))) {
+  if (result.recall) window.JohnnyFacts?.preview(area,result.recall);
+  if (!/【以下为(论文原文|项目证据)/.test(goal) && result.skills.some(name => ["johnny-paper-reader","johnny-literature-map"].includes(name))) {
     area.append(button("找出论文里的原文依据",() => view("reading")));
   }
   if (result.when && !$("due").value) {
@@ -492,6 +498,7 @@ async function show(id) {
   $("rememberFor").onclick = () => {
     detail.close();
     view("memory");
+    window.JohnnyFacts?.activate("preferencePane");
     if (!$("topic").value && !$("preference").value) {
       $("memorySkill").value = job.skills.slice(1,-1).find(k => state.skills[k]) || "";
     }
@@ -657,6 +664,20 @@ function offerDraft(text,message) {
   view("home");
   toast(message);
 }
+$("demoResearch").onclick = () => window.JohnnyStudio.gotoPane("findingsPane");
+$("demoMemory").onclick = () => {
+  view("memory");
+  window.JohnnyFacts.activate("factPane");
+  $("recallForm").reset();
+  $("recallQuery").value = "小鲸 维护";
+  $("recallForm").requestSubmit($("recallForm").querySelector("button.primary"));
+};
+$("demoReview").onclick = () => busy($("demoReview"),async()=>{
+  if (!state?.demo) return;
+  window.JohnnyStudio.gotoPane("trialPane");
+  if (state.pulse.paused) toast("已暂停主动检查。需要自动复核时，请先恢复检查。");
+  await window.JohnnyTrials.open(state.demo.study);
+});
 $("draft").onclick = () => busy($("draft"), async () => {
   const version = labRevision;
   const result = await api("draft", {skill:$("labtool").value, input:$("labinput").value});

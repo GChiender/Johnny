@@ -31,9 +31,17 @@ jobs:
       - name: 校验所有技能
         run: python -B -X utf8 -m johnny check
       - name: 校验网页脚本
-        run: node --check johnny/web/app.js && node --check johnny/web/reading.js && node --check johnny/web/clock.js
+        run: >-
+          node --check johnny/web/app.js && node --check johnny/web/reading.js &&
+          node --check johnny/web/clock.js && node --check johnny/web/insights.js &&
+          node --check johnny/web/studio.js && node --check johnny/web/facts.js &&
+          node --check johnny/web/trials.js
       - name: 浏览器本地日历与夏令时
         run: node --test unit_tests/task_20261226_johnny_schedule/check_calendar.cjs
+      - name: 查证卡片与实验解释
+        run: >-
+          node --test unit_tests/task_20261226_johnny_studio/check_studio.cjs
+          unit_tests/task_20261226_johnny_judgment/check_judgment.cjs
       - name: 运行单元测试
         run: python -B -X utf8 -m unittest discover -s unit_tests -t .
       - name: 本地 HTTP、进程并发和模拟回执
@@ -44,6 +52,12 @@ jobs:
         run: python -B -X utf8 -m unit_tests.task_20261226_johnny_continuity.check_continuity
       - name: 评价、项目记忆和撤回
         run: python -B -X utf8 -m unit_tests.task_20261226_johnny_feedback.check_feedback
+      - name: 后续语境验证与撤销
+        run: python -B -X utf8 -m unit_tests.task_20261226_johnny_adapt.check_adapt
+      - name: 无浏览器运行、并发写入和退出回收
+        run: python -B -X utf8 -m unit_tests.task_20261226_johnny_pulse.check_service
+      - name: 临时研究项目
+        run: python -B -X utf8 -m johnny tour
       - name: 无额外依赖的本机研读
         run: python -B -X utf8 -m unit_tests.task_20261226_johnny_reading.check_reading
       - name: 安装可选 PDF 解析器

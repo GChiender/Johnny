@@ -1,0 +1,295 @@
+{
+  "task": "task_20261226_johnny_reflection",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261226_johnny_reflection -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-26T03:29:12.266472Z",
+      "run_id": "547c770f00cf4fe7818f43e9eab905c0",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 26,
+      "pass_rate": 0.38461538461538464,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 16,
+        "passed": 10,
+        "run": 26,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_lifecycle.Lifecycle.test_agreement_survives_restart_and_unrelated_changes_without_bumping",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_disputed_receipt_withdraws_the_pattern_and_clear_restores",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_evidence_is_not_a_timeless_answer",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_feedback_helpful_does_not_duplicate_or_reannounce",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_followup_removes_old_clarification_until_supported_again",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_new_evidence_changes_an_old_suggestion_without_a_new_task",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_paused_holds_all_inference_until_resume",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_research_document_adds_a_cited_lead",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_sensitive_reply_and_final_answer_are_never_echoed",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_prior.PriorExperience.test_different_english_domain_and_nfkc",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_prior.PriorExperience.test_distinct_questions_can_surface_in_parallel",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_prior.PriorExperience.test_new_goal_activates_a_direct_link_without_running_or_blocking",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_prior.PriorExperience.test_new_goal_already_contains_the_clarification",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_prior.PriorExperience.test_not_assigned_to_unrelated_ready_goal_even_with_quoted_excerpt",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_prior.PriorExperience.test_repeated_technical_identifier",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_prior.PriorExperience.test_self_selects_from_resolved_work_and_links_both_receipts",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "8bbdb92955c3b12527fc60d17716343bf6076436680b78b03090d519a429332b"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:29:40.901867Z",
+      "run_id": "e4343aabed81460286116c3889cbf6c7",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 34,
+      "pass_rate": 0.4117647058823529,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 20,
+        "passed": 14,
+        "run": 34,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_edges.Bounds.test_goal_ranking_has_a_cutoff_and_discloses_it",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_edges.Bounds.test_one_conversation_cannot_appear_twice",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_edges.Bounds.test_question_with_multiple_answer_paragraphs_keeps_its_exact_identity",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_edges.Bounds.test_serialized_receipts_from_earlier_version",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_agreement_survives_restart_and_unrelated_changes_without_bumping",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_disputed_receipt_withdraws_the_pattern_and_clear_restores",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_evidence_is_not_a_timeless_answer",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_feedback_helpful_does_not_duplicate_or_reannounce",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_followup_removes_old_clarification_until_supported_again",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_new_evidence_changes_an_old_suggestion_without_a_new_task",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_paused_holds_all_inference_until_resume",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_research_document_adds_a_cited_lead",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_sensitive_reply_and_final_answer_are_never_echoed",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_prior.PriorExperience.test_different_english_domain_and_nfkc",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_prior.PriorExperience.test_distinct_questions_can_surface_in_parallel",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_prior.PriorExperience.test_new_goal_activates_a_direct_link_without_running_or_blocking",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_prior.PriorExperience.test_new_goal_already_contains_the_clarification",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_prior.PriorExperience.test_not_assigned_to_unrelated_ready_goal_even_with_quoted_excerpt",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_prior.PriorExperience.test_repeated_technical_identifier",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_prior.PriorExperience.test_self_selects_from_resolved_work_and_links_both_receipts",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "ca699225573b0beff4294428f6a9e85c7602c85142987af0d68046c11d075508"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:30:25.731114Z",
+      "run_id": "d3af408171de489382c0a8cfd1a35bbd",
+      "phase": "green",
+      "expected_red": false,
+      "approved": false,
+      "executed": 34,
+      "pass_rate": 0.9705882352941176,
+      "exitcode": 1,
+      "gate_exitcode": 1,
+      "counts": {
+        "errors": 0,
+        "failed": 1,
+        "passed": 33,
+        "run": 34,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_edges.Bounds.test_goal_ranking_has_a_cutoff_and_discloses_it",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "708198575a5fbfc3f38b5c9da038ade18979f3afac8818cf2d76c85bab12864e"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:30:41.244454Z",
+      "run_id": "f078c2cbc7394ef2a40133a0bdd832b8",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 34,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 34,
+        "run": 34,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "9e67c6fe0fa8c8eb258f2f4a0c251deb6ad311a6b45ab266e3f7bed126e03d90"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:51:15.838884Z",
+      "run_id": "538889de4ae443e5ba2f3196d6b42d81",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 34,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 34,
+        "run": 34,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "257f3556ff2b24789e47100d24d7f8f4fbb812be170f3f40497ac1cc92583731"
+    }
+  ]
+}

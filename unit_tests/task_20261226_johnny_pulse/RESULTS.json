@@ -1,0 +1,481 @@
+{
+  "task": "task_20261226_johnny_pulse",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261226_johnny_pulse -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-26T03:05:47.283440Z",
+      "run_id": "fa79dc4f71d9488993fc083123156862",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 18,
+      "pass_rate": 0.0,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 18,
+        "passed": 0,
+        "run": 18,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_proactivity.Proactivity.test_deadline_reevaluation_works_without_new_mutation",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_does_not_retry_unknown_or_failed_jobs",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_duplicate_goals_flag_without_merging_records",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_explicit_interest_with_stop",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_factual_problem_outranks_weak_signals",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_feedback_drives_new_source_search",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_inactive_task_has_no_answer_card",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_job_without_own_reply_can_use_sourced_older_task",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_no_follow_from_own_feedback_if_already_retracted",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_no_overclaim_from_a_single_observation",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_observation_full_closed_loop_and_regression",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_open_inquiry_revisited_without_reassigning",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_passive_publication_without_question_discovers_a_caveat",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_pulse_never_delegates_or_runs_external_programs",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_quoted_task_payload_is_not_an_intent",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_unassigned_numeric_issue_is_computed_and_explained",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_waiting_task_gets_new_fact_without_sending_reply",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_zero_state_is_quiet_and_not_a_fabricated_to_do",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "7cbe012dd77175ca2183730a5aff880db79ba01adf8b72fdd00e3f38ac106a85"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:06:32.299829Z",
+      "run_id": "cbe64b3f412348fabc9d0a34fedf5804",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 38,
+      "pass_rate": 0.0,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 38,
+        "passed": 0,
+        "run": 38,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_lifecycle.Lifecycle.test_active_epoch_guard_breaks_pause_resume_race",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_changed_source_triggers_new_verification_even_after_mute",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_concurrent_scans_share_one_committed_revision",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_draft_protects_content_and_is_not_an_action",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_failed_scan_has_no_partial_result_and_is_recoverable",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_limited_batch_and_queue_drains_even_when_idle",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_muting_one_finding_is_reversible",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_no_idle_writes_or_duplicate_announcements",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_no_new_message_for_irrelevant_change",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_pause_between_initial_read_and_final_commit",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_pause_during_compute_does_not_advance_study",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_pause_persists_and_resume_does_not_launch_external_work",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_project_control_defaults_are_isolated",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_reactions_reorder_future_card_with_a_cap",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_revised_fact_immediately_invalidates_cache_and_draft",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_revision_changed_while_reasoning_discards_stale_result",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_state_only_returns_counters_and_revision",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_topic_capacity_and_injection_boundaries",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_unknown_fields_never_control_work",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_lifecycle.Lifecycle.test_versions_change_on_removed_and_reissued_documents",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_deadline_reevaluation_works_without_new_mutation",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_does_not_retry_unknown_or_failed_jobs",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_duplicate_goals_flag_without_merging_records",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_explicit_interest_with_stop",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_factual_problem_outranks_weak_signals",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_feedback_drives_new_source_search",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_inactive_task_has_no_answer_card",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_job_without_own_reply_can_use_sourced_older_task",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_no_follow_from_own_feedback_if_already_retracted",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_no_overclaim_from_a_single_observation",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_observation_full_closed_loop_and_regression",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_open_inquiry_revisited_without_reassigning",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_passive_publication_without_question_discovers_a_caveat",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_pulse_never_delegates_or_runs_external_programs",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_quoted_task_payload_is_not_an_intent",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_unassigned_numeric_issue_is_computed_and_explained",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_waiting_task_gets_new_fact_without_sending_reply",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_proactivity.Proactivity.test_zero_state_is_quiet_and_not_a_fabricated_to_do",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "34573589c42190c4fd1a9926061da654997e23e6539950dec9bf26a9ff71f211"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:08:34.415174Z",
+      "run_id": "91c5ab09deb140daa4f66da71ae1cc0a",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 38,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 38,
+        "run": 38,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "530c25441290a503c5780b10b38d3aa548eabd18bf80ab97915edc12ad4e205a"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:10:09.198342Z",
+      "run_id": "ba31f4f600264a70a11c6fd80bf52305",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 48,
+      "pass_rate": 0.8125,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 9,
+        "passed": 39,
+        "run": 48,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_cli.Console.test_cli_draft_unchanged_until_review",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_cli.Console.test_cli_follow_pause_step_and_stop",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_cli.Console.test_cli_offline_adoption_and_revocation",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_cli.Console.test_cli_offline_probe_without_storing",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_cli.Console.test_cli_research_with_explicit_document_update",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_cli.Console.test_example_is_available_as_read_only_http_and_cli_input",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_cli.Console.test_file_input_limits_and_protected_path",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_cli.Console.test_reject_broken_duplicate_or_nonfinite_json",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_cli.Console.test_tour_never_touches_active_project_or_subscription",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ],
+      "local_report_sha256": "e676946ad32bd7d5a785462a32d46a8d747cec9e847195314c1cb76caac8e0b1"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:11:08.262160Z",
+      "run_id": "f697a43009a24c228079d09669a90750",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 48,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 48,
+        "run": 48,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "55aaef31bd574e7bff8fa74ba32ee1c5e0bdfd20cc0a0696322b984df2f938dd"
+    },
+    {
+      "recorded_at_utc": "2026-12-26T03:51:06.169607Z",
+      "run_id": "20ebdef6c15448bc8b83110f0380a250",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 48,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 48,
+        "run": 48,
+        "skipped": 0
+      },
+      "nonpassing": [],
+      "local_report_sha256": "ebf8f92b000468f7e4ceb493facdaaec3ca60f3991f9eda69c1d8f870106a70b"
+    }
+  ],
+  "focused_runs": [
+    {
+      "phase": "red",
+      "timestamp_utc": "2026-12-26T03:09:03.9050845Z",
+      "command": "python -B -X utf8 -m unittest -v unit_tests.task_20261226_johnny_pulse.test_lifecycle.Lifecycle.test_failed_schema_change_is_rolled_back_as_one_transaction",
+      "counts": {
+        "passed": 0,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "local_log_sha256": "c0872cf2808cacc1be50d63a1a71b488c0f3451b057452aa47e529a368ec2ee5"
+    },
+    {
+      "phase": "green",
+      "timestamp_utc": "2026-12-26T03:09:19.3848768Z",
+      "command": "python -B -X utf8 -m unittest -v unit_tests.task_20261226_johnny_pulse.test_lifecycle.Lifecycle.test_failed_schema_change_is_rolled_back_as_one_transaction",
+      "counts": {
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "local_log_sha256": "d3fb592901c9daede0954604e776cd01927a9b711a73acdfe8e48eff26979266"
+    }
+  ]
+}
