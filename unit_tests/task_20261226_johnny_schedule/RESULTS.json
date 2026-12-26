@@ -314,5 +314,53 @@
       },
       "nonpassing": []
     }
+  ],
+  "native_calendar": [
+    {
+      "phase": "red",
+      "timestamp_utc": "2026-12-26T02:26:20.114131+00:00",
+      "cmd": "node --test --test-reporter=tap unit_tests/task_20261226_johnny_schedule/check_calendar.cjs",
+      "TZ": "UTC",
+      "version": "v24.11.0",
+      "counts": {
+        "tests": 8,
+        "pass": 5,
+        "fail": 3,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "exit": 1,
+      "nonpassing": [
+        "not ok 1 - 本地日期不会经 UTC 提前一天",
+        "not ok 7 - 打开页面后切换时区时，标签和草稿保持一致",
+        "not ok 8 - 非整点时区的午夜显示为当天零点"
+      ],
+      "files": {
+        "unit_tests/task_20261226_johnny_schedule/check_calendar.cjs": "14f04c2074de11ae88346dc72b3882f916318d979686cdb71ee35dd55229d75c",
+        "johnny/web/clock.js": "ae86499c8d7dccbd90deb8cdf593c1a73232a6594bd62902633d72f8b8780726"
+      }
+    },
+    {
+      "phase": "green",
+      "timestamp_utc": "2026-12-26T02:26:28.757062+00:00",
+      "cmd": "node --test --test-reporter=tap unit_tests/task_20261226_johnny_schedule/check_calendar.cjs",
+      "TZ": "UTC",
+      "version": "v24.11.0",
+      "counts": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "exit": 0,
+      "nonpassing": [],
+      "files": {
+        "unit_tests/task_20261226_johnny_schedule/check_calendar.cjs": "14f04c2074de11ae88346dc72b3882f916318d979686cdb71ee35dd55229d75c",
+        "johnny/web/clock.js": "9088e2cb3ee9c579de6b8446e6d0694f80bbb9a38af579f51fdcaa8d7867f144"
+      }
+    }
   ]
 }

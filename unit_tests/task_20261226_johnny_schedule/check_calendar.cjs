@@ -45,3 +45,28 @@ test("秋季回拨不悄悄把相对提醒移到第一轮", () => {
   assert.throws(() => parseLocal("2026-11-01T01:15"));
   assert.equal(localMinute(parseLocal("2026-11-01T03:15")),"2026-11-01T03:15");
 });
+test("打开页面后切换时区时，标签和草稿保持一致", () => {
+  const prev = process.env.TZ;
+  try {
+    const now = new Date("2026-06-01T12:00Z");
+    const due = new Date("2026-12-31T17:05Z");
+    process.env.TZ = "Asia/Shanghai";
+    assert.equal(label(due,now),"2027年1月1日 01:05");
+    process.env.TZ = "America/New_York";
+    assert.equal(label(due,now),"12月31日 12:05");
+    assert.equal(localMinute(due),"2026-12-31T12:05");
+  } finally {
+    process.env.TZ = prev;
+  }
+});
+test("非整点时区的午夜显示为当天零点", () => {
+  const prev = process.env.TZ;
+  try {
+    process.env.TZ = "Asia/Kathmandu";
+    const due = new Date("2026-07-05T18:15Z");
+    assert.equal(localMinute(due),"2026-07-06T00:00");
+    assert.equal(label(due,due),"7月6日 00:00");
+  } finally {
+    process.env.TZ = prev;
+  }
+});

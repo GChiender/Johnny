@@ -1,13 +1,16 @@
 "use strict";
 // datetime-local 不包含偏移。遇到跳时或重复钟点时，提示换一个明确时刻。
 const JohnnyClock = (() => {
-  const options = {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false};
-  const short = new Intl.DateTimeFormat("zh-CN",options);
-  const full = new Intl.DateTimeFormat("zh-CN",{year:"numeric",...options});
-  const label = (d, now = new Date()) => (d.getFullYear() === now.getFullYear() ? short : full).format(d);
   const pad = n => String(n).padStart(2,"0");
   const day = d => String(d.getFullYear()).padStart(4,"0") + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
-  const localMinute = d => day(d) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  const clock = d => pad(d.getHours()) + ":" + pad(d.getMinutes());
+  const localMinute = d => day(d) + "T" + clock(d);
+
+  function label(d, now = new Date()) {
+    // 与日期输入框同时读取本地时间。跨时区后不沿用页面加载时的时区。
+    const year = d.getFullYear() === now.getFullYear() ? "" : d.getFullYear() + "年";
+    return year + (d.getMonth()+1) + "月" + d.getDate() + "日 " + clock(d);
+  }
 
   function parseLocal(value) {
     const d = new Date(value);

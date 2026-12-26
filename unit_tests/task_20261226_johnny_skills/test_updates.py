@@ -21,13 +21,15 @@ class Updates(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.dest = self.root / "家" / "skills"
+        self.input_dest = self.root / "家" / "skills"
+        # Windows 的 TEMP 可能使用 8.3 别名。按安装器实际操作的路径核对备份和注入故障。
+        self.dest = self.input_dest.resolve()
         self.catalog = Catalog()
         self.first = "johnny-assistant"
         self.second = "johnny-paper-reader"
 
     def prior(self, *names):
-        self.catalog.install(self.dest)
+        self.catalog.install(self.input_dest)
         self.fingerprints = {}
         for name in names:
             p = self.dest / name / "SKILL.md"
@@ -38,7 +40,7 @@ class Updates(unittest.TestCase):
         out, err = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             try:
-                status = main(["install", "--dest", str(self.dest), *args])
+                status = main(["install", "--dest", str(self.input_dest), *args])
             except SystemExit as exc:
                 status = exc.code
         self.assertEqual(status, 0, err.getvalue()[:160])
@@ -48,7 +50,7 @@ class Updates(unittest.TestCase):
         fn = getattr(self.catalog, "manage", None)
         self.assertIsNotNone(fn, "需支持仅预览和有备份的升级")
         with patch("johnny.installer.known", return_value=self.fingerprints):
-            return fn(self.dest, upgrade=upgrade, preview=preview)
+            return fn(self.input_dest, upgrade=upgrade, preview=preview)
 
     def test_cli_preview_never_creates_a_directory(self):
         result = self.run_install("--preview")

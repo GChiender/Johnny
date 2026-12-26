@@ -166,5 +166,37 @@
       },
       "nonpassing": []
     }
+  ],
+  "windows_short_path": [
+    {
+      "phase": "red",
+      "timestamp_utc": "2026-12-26T02:26:45.030702+00:00",
+      "command": "python -B -X utf8 -m unittest -v unit_tests.task_20261226_johnny_skills.test_updates",
+      "env": "TEMP, TMP, TMPDIR refer to one temporary directory by its verified Windows 8.3 alias",
+      "counts": {
+        "passed": 10,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "nonpassing": [
+        "test_changed_during_copy_is_preserved",
+        "test_failure_during_second_publish_restores_both_originals",
+        "test_only_known_originals_backed_up"
+      ]
+    },
+    {
+      "phase": "green",
+      "timestamp_utc": "2026-12-26T02:26:59.226345+00:00",
+      "command": "python -B -X utf8 -m unittest -v unit_tests.task_20261226_johnny_skills.test_updates",
+      "env": "TEMP, TMP, TMPDIR refer to one temporary directory by its verified Windows 8.3 alias",
+      "counts": {
+        "passed": 13,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "nonpassing": []
+    }
   ]
 }
