@@ -105,8 +105,13 @@ def context(w, task, *, local):
             msg = event["text"]
             if len(msg) > 4000:
                 msg = msg[:2200] + "\n…历史节选…\n" + msg[-1500:]
-            history.append({"kind": event["kind"], "text": msg})
-    return w.catalog.compose(plan, notes=w.notes() if local else [], history=history[-8:], local=local)
+            entry = {"kind": event["kind"], "text": msg}
+            if local and event.get("evidence"):
+                entry["evidence"] = [v[:500] + ("…" if len(v) > 500 else "") for v in event["evidence"][:3]]
+            history.append(entry)
+    return w.catalog.compose(
+        plan, notes=w.notes(job["skills"]) if local else [], history=history[-8:], local=local
+    )
 
 
 def cockpit(w, task):

@@ -1,16 +1,59 @@
 # 验证与复现
 
-在仓库根目录执行。除网页脚本语法检查使用 Node.js 外，前四条命令只需 Python 3.11+，不需要宿主账号。
+在仓库根目录执行。Python 部分使用 3.11 或更高版本，网页脚本检查和本地日历测试使用 Node.js 20 或更高版本。无需宿主账号。
 
 ```sh
 python -B -X utf8 -m johnny check
 python -B -X utf8 -m unittest discover -s unit_tests -t .
 python -B -X utf8 -m unit_tests.task_20261212_johnny_desk.check_local
 python -B -X utf8 -m unit_tests.task_20261213_johnny_lab.check_install
+python -B -X utf8 -m unit_tests.task_20261226_johnny_reading.check_reading
+python -B -X utf8 -m unit_tests.task_20261226_johnny_continuity.check_continuity
+python -B -X utf8 -m unit_tests.task_20261226_johnny_feedback.check_feedback
 node --check johnny/web/app.js
+node --check johnny/web/reading.js
+node --check johnny/web/clock.js
+node --test unit_tests/task_20261226_johnny_schedule/check_calendar.cjs
 ```
 
-## 首次发布前的单元测试记录
+## v0.2.0 本机验证
+
+本次新增 **224 / 224** 项 Python 单测，通过率 **100%**。含首次发布的 215 项，完整回归 **439 / 439**，通过率 **100%**。两者均为失败 0、错误 0、跳过 0。浏览器日历逻辑由 Node 独立运行 **6 / 6** 项，通过率 **100%**，失败 0、错误 0、跳过 0。未测量代码行覆盖率。不同解释器的重复运行不累加。
+
+| 工作流 | 行为计划 | 首轮 RED 通过 / 执行 | 末轮 GREEN 通过 / 执行 | 失败 / 错误 / 跳过 | 所有轮次 |
+| --- | --- | --- | --- | --- | --- |
+| 论文研读和布局 | [计划](../unit_tests/task_20261226_johnny_reading/test_plan.json) | 1 / 22 | 82 / 82 | 0 / 0 / 0 | [记录](../unit_tests/task_20261226_johnny_reading/RESULTS.json) |
+| 任务接续与证据 | [计划](../unit_tests/task_20261226_johnny_continuity/test_plan.json) | 3 / 21 | 50 / 50 | 0 / 0 / 0 | [记录](../unit_tests/task_20261226_johnny_continuity/RESULTS.json) |
+| 日程提示 | [计划](../unit_tests/task_20261226_johnny_schedule/test_plan.json) | 2 / 34 | 36 / 36 | 0 / 0 / 0 | [记录](../unit_tests/task_20261226_johnny_schedule/RESULTS.json) |
+| 人工反馈 | [计划](../unit_tests/task_20261226_johnny_feedback/test_plan.json) | 0 / 24 | 32 / 32 | 0 / 0 / 0 | [记录](../unit_tests/task_20261226_johnny_feedback/RESULTS.json) |
+| 技能与升级 | [计划](../unit_tests/task_20261226_johnny_skills/test_plan.json) | 3 / 24 | 24 / 24 | 0 / 0 / 0 | [记录](../unit_tests/task_20261226_johnny_skills/RESULTS.json) |
+
+先用最小场景证明原行为不足，新增场景再做下一轮。历史包括未通过的 GREEN。接续曾从引用区取错标题，日程曾将星期名称和小时连读。日程首轮测试也把仍小于七天的 10001 分钟误列为非法，修为 10081 并增加 10080 的边界断言。每个目录的 `RESULTS.json` 保留运行标识、时间、计数和非通过用例。含本机路径的日志留在本地。
+
+### 两篇论文抽查
+
+使用已获准的 [Diffusion Policy v5](https://arxiv.org/abs/2303.04137v5) 和 [Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware v1](https://arxiv.org/abs/2304.13705v1)。先按[手册](guide.md#启用文本型-pdf)准备环境，将末尾两个参数替换为本机文件。脚本不下载论文，也不输出正文。
+
+```sh
+python -B -X utf8 -m unit_tests.task_20261226_johnny_reading.check_papers 2303.04137v5.pdf 2304.13705v1.pdf
+```
+
+| 文件 | 抽查问题与指定 PDF 页 |
+| --- | --- |
+| 2303.04137v5，19 页 | Push-T 成功率 9，推理延迟 4，随机种子 7，局限性 13 |
+| 2304.13705v1，18 页 | ACT 成功率 9，动作序列 5，随机种子 9，局限性 10 |
+
+Windows 本机使用 pypdf 7.4.2。8 个问题的候选均包含指定页。41 个候选片段的页码、起始行和原文可回查到解析后的文本。检查了两篇各勾选一条后的草稿。版面规则曾依据这两篇材料调整，属于开发回归。未测无关文献的召回率、正文与印刷版逐字一致性、回答正确率或通用推理能力。
+
+### 工作台和恢复
+
+- `check_reading` 在本机回环端口检查请求大小、来源、候选失效与起草不落库。不安装可选依赖时检查降级提示。安装后再次执行，启动真实解析进程，覆盖三页合成 PDF、空页、无文本、密码保护、超限和错误后的再次读取。
+- `check_continuity` 从去掉新增证据表和请求表的临时库接续旧任务。六进程同时改期，1 项提交，5 项因版本过期被拒。核对重开后的两轮依据、重复请求与数据库完整性。
+- `check_feedback` 让两个 HTTP 客户端同时评价同一答复。1 项生效，1 项因冲突被拒。第三份独立证据触发来源检查，撤回后回到待观察，下一次的任务上下文同步变化。这里的答复均为合成回执。
+- 本机 Chrome 检查桌面和 320 像素视口。验证两篇导入、选择、笔记下载、起草、改期、旧版本冲突、目标与回答联合搜索、逐轮记录下载、专项偏好、评价来源和撤回。真实论文只生成未提交草稿，测试项目的任务和偏好计数均为零。
+- 用上一版原始技能副本演练升级。5 项旧版已备份并逐字节核对，15 项无变化，再次安装写入 0 项。另用 Codex `skills/list` 分别检查临时安装和本机安装，均发现并启用 20 项。订阅登录状态单独检查，未发起模型生成。
+
+## v0.1.0 首次发布前的单元测试记录
 
 | 任务 | 行为计划 | 首轮 RED 通过 / 执行 | 末轮 GREEN 通过 / 执行 | 失败 / 错误 / 跳过 | 完整轮次 |
 | --- | --- | --- | --- | --- | --- |

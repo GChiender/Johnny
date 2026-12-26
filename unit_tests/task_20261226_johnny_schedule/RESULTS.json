@@ -1,0 +1,318 @@
+{
+  "task": "task_20261226_johnny_schedule",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261226_johnny_schedule -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-26T00:41:21.371417Z",
+      "run_id": "32eb780097444b8c80ebc44861eb8ce7",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 34,
+      "pass_rate": 0.058823529411764705,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 32,
+        "passed": 2,
+        "run": 34,
+        "skipped": 0,
+        "subtest_failures": 25
+      },
+      "nonpassing": [
+        {
+          "test": "test_calendar.Calendar.test_date_with_hyphens",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_calendar.Calendar.test_gregorian_leap_day",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_calendar.Calendar.test_nearest_unspecified_weekday",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_calendar.Calendar.test_next_week_number",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_calendar.Calendar.test_next_week_relative_to_monday",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_calendar.Calendar.test_no_year_is_next_occurrence",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_calendar.Calendar.test_this_sunday_with_xingqi",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_calendar.Calendar.test_timezone_overflow_rejected_before_write",
+          "result": "failed",
+          "assertion_failures": 2
+        },
+        {
+          "test": "test_calendar.Calendar.test_week_and_year_transitions",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_intent.Intent.test_crlf_paper_quotation_is_still_data",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_intent.Intent.test_explicit_foreign_zone",
+          "result": "failed",
+          "assertion_failures": 4
+        },
+        {
+          "test": "test_intent.Intent.test_multiple_time_expressions",
+          "result": "failed",
+          "assertion_failures": 3
+        },
+        {
+          "test": "test_intent.Intent.test_negation",
+          "result": "failed",
+          "assertion_failures": 4
+        },
+        {
+          "test": "test_intent.Intent.test_previews_do_not_assign_deadlines",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_intent.Intent.test_quote",
+          "result": "failed",
+          "assertion_failures": 2
+        },
+        {
+          "test": "test_intent.Intent.test_repeating",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_afternoon_colloquial_two",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_clock_24_hour_chinese",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_compound_duration",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_explicit_three_quarters",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_half_hour_short_prefix",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_half_tomorrow_morning",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_illegal_clock_fragments",
+          "result": "failed",
+          "assertion_failures": 4
+        },
+        {
+          "test": "test_phrases.Phrases.test_inconsistent_period",
+          "result": "failed",
+          "assertion_failures": 3
+        },
+        {
+          "test": "test_phrases.Phrases.test_minutes_without_final_unit",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_no_partial_or_approximate_durations",
+          "result": "failed",
+          "assertion_failures": 2
+        },
+        {
+          "test": "test_phrases.Phrases.test_noon_twelve",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_one_and_a_half",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_padded_minutes",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_prefix_reminder",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_quarter_in_an_hour",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_seven_days_limit",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-26T00:42:14.954936Z",
+      "run_id": "62e6ca4411bc4ea3aa267c8a268fca1f",
+      "phase": "green",
+      "expected_red": false,
+      "approved": false,
+      "executed": 34,
+      "pass_rate": 0.8529411764705882,
+      "exitcode": 1,
+      "gate_exitcode": 1,
+      "counts": {
+        "errors": 1,
+        "failed": 4,
+        "passed": 29,
+        "run": 34,
+        "skipped": 0,
+        "subtest_failures": 2
+      },
+      "nonpassing": [
+        {
+          "test": "test_calendar.Calendar.test_date_with_hyphens",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_calendar.Calendar.test_next_week_number",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_calendar.Calendar.test_week_and_year_transitions",
+          "result": "error",
+          "assertion_failures": 0
+        },
+        {
+          "test": "test_phrases.Phrases.test_illegal_clock_fragments",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_no_partial_or_approximate_durations",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-26T00:42:48.089044Z",
+      "run_id": "ca4cc79a8afa4e80bbba9869b0c5d8d5",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 36,
+      "pass_rate": 0.8611111111111112,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 5,
+        "passed": 31,
+        "run": 36,
+        "skipped": 0,
+        "subtest_failures": 1
+      },
+      "nonpassing": [
+        {
+          "test": "test_calendar.Calendar.test_date_with_hyphens",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_calendar.Calendar.test_next_week_number",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_calendar.Calendar.test_week_and_year_transitions",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_english_terms_ending_with_zone_letters",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_phrases.Phrases.test_illegal_clock_fragments",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-26T00:42:59.943632Z",
+      "run_id": "5e12ef38a67d4bd49b02ad0dd8b3cba4",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 36,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 36,
+        "run": 36,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-26T01:04:45.325548Z",
+      "run_id": "269140ad9bdf4b52ba65c82e78644a9f",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 36,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 36,
+        "run": 36,
+        "skipped": 0
+      },
+      "nonpassing": []
+    }
+  ]
+}

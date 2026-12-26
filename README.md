@@ -5,11 +5,11 @@
 
 面向机器人和 AI 研究者的个人助手。把“周五前读完这篇论文”变成一张能接着做的任务，把“值得复现吗”拆成原文证据、对照条件与一次可证伪的实验。
 
-**20 个可独立安装的技能 · 10 个离线科研工具 · Python 3.11+ 标准库 · 无模型 API Key**
+**20 个可独立安装的技能 · 10 个离线科研工具 · Python 3.11+ · PDF 支持可选 · 无模型 API Key**
 
-[快速上手](#快速上手) · [科研工具](#从论文到机器人) · [使用手册](docs/guide.md) · [参考来源](docs/sources.md) · [测试方法](docs/testing.md)
+[快速上手](#快速上手) · [研读论文](#研读论文) · [科研工具](#从论文到机器人) · [使用手册](docs/guide.md) · [参考来源](docs/sources.md) · [测试方法](docs/testing.md)
 
-![Johnny 的新任务页，演示项目中有两项研究任务](docs/desktop.png)
+![Johnny 的新任务页，演示项目中有三项研究任务](docs/desktop.png)
 
 ## 快速上手
 
@@ -22,9 +22,23 @@ python -m johnny serve
 
 用当前电脑的浏览器打开 [127.0.0.1:7731](http://127.0.0.1:7731/)。如果系统命令是 `python3`，请替换上面的 `python`。无需安装依赖。默认在本机整理任务、给出技能建议和计算科研数据。
 
-1. 输入“明天上午 9 点提醒我准备组会”，采纳时间建议后保存。到期会在开启的页面显示。
-2. 输入“今天先做什么？”或“接着做”。点开当前项目中最值得处理的一项，补充上下文。
-3. 在「实验室」选择「Agent 评测」，把样例的 `k` 从 2 改成 1，重新计算。点「用摘要起草任务」，可编辑内容后再决定是否保存或交给模型。
+1. 输入“下周三下午两点提醒我准备组会”，核对时间建议后点选并保存。到期会在开启的页面显示。
+2. 输入“继续上次的组会”或“今天先做什么？”。打开任务可以改期、补充要求、逐轮核对依据和下载记录。
+3. 在「实验室」选择「Agent 评测」，把样例的 `k` 从 2 改成 1，重新计算。用摘要起草任务，编辑后再决定是否保存或交给模型。
+
+## 研读论文
+
+打开「论文研读」→「试读示例」，对照两份合成的抓取实验。一个报告仿真成功率，另一个报告遮挡下的实机结果。先看试次数和适用条件，再决定能否比较。勾选两侧的原文，可下载 Markdown 笔记或起草一个有出处的后续任务。
+
+![两份合成实验按同一问题并排展示，标出仿真、实机和试次数差异](docs/reading.png)
+
+也可以粘贴正文、拖入 UTF-8 文稿或在命令行检索。网页最多同时阅读三篇。PDF 需在运行 Johnny 的环境中[安装可选依赖](docs/guide.md#启用文本型-pdf)。检索在本机完成。没有 OCR，页码按文件顺序，图表和公式请回原文复核。
+
+```sh
+python -m johnny read skills/johnny-paper-reader/references/push-t.md --question "成功率" --format md
+```
+
+## 交给模型之前
 
 ### 让 Codex 分析或起草
 
@@ -42,7 +56,7 @@ python -m johnny --project . serve --codex
 python -m johnny install
 ```
 
-安装到用户目录下的 `.agents/skills`。再次安装会跳过一致的副本，遇到不同内容先报错。也可用 `--dest` 指定目录，或直接复制一个完整的 [skills](skills) 子目录。重新打开支持 Agent Skills 的客户端，在新会话中试用以下请求。
+安装到用户目录下的 `.agents/skills`。再次安装会跳过一致的副本，遇到不同内容先报错。已有 v0.1.0 的用户可先执行 `python -m johnny install --upgrade --preview`，核对[升级与备份方式](docs/guide.md#移植与卸载)。也可用 `--dest` 指定目录，或直接复制一个完整的 [skills](skills) 子目录。重新打开支持 Agent Skills 的客户端，在新会话中试用以下请求。
 
 - `$johnny-paper-reader 精读 arXiv:2303.04137v5。哪一条脚注会改变我对复现成本的估计？`
 - `$johnny-agent-architect 设计一个组会助手。查论文可直接做，邮件只能起草。给出超时后的恢复规则。`
@@ -84,7 +98,9 @@ python -m johnny lab robot-agent skills/johnny-robot-agent/assets/example.json
 | 从需求到验证 | [johnny-plan](skills/johnny-plan/SKILL.md) · [johnny-build](skills/johnny-build/SKILL.md) · [johnny-debug](skills/johnny-debug/SKILL.md) · [johnny-verify](skills/johnny-verify/SKILL.md) |
 | 设计、调研与积累方法 | [johnny-ui-ux](skills/johnny-ui-ux/SKILL.md) · [johnny-research](skills/johnny-research/SKILL.md) · [johnny-skill-forge](skills/johnny-skill-forge/SKILL.md) |
 
-每个 Johnny 任务加载个人助手、自我改进和最多三个专项技能。明确偏好可以纠正或撤销。同一项遗漏要在三个不同的已完成任务中出现，才会启用固定的复核提示。模型权重和宿主规则保持原样。
+每个 Johnny 任务加载个人助手、自我改进和最多三个专项技能。可以把“先给页码”限定在论文精读。交给 Codex 前可展开查看本次参考的项目记忆。
+
+在答复下方选择反馈，你的评价优先于该任务的自评。同类遗漏在三个不同的已完成任务中出现后，Johnny 才启用预写的复核提示。可在[项目记忆](docs/guide.md#让反馈在项目里生效)查来源或撤回。模型权重和宿主规则保持原样。
 
 ## 范围与贡献
 

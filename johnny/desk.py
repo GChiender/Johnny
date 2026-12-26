@@ -8,23 +8,39 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import bridge, lab
+from . import bridge, lab, reading, reader_io
 
 WEB = Path(__file__).with_name("web")
 STATIC = {
     "/": ("index.html", "text/html"),
     "/app.js": ("app.js", "text/javascript"),
+    "/clock.js": ("clock.js", "text/javascript"),
+    "/reading.js": ("reading.js", "text/javascript"),
+    "/reading.css": ("reading.css", "text/css"),
     "/app.css": ("app.css", "text/css"),
     "/mark.svg": ("mark.svg", "image/svg+xml"),
 }
 FIELDS = {
+    "feedback": {"id", "receipt", "value", "previous"},
+    "signals": {"id"},
+    "find": {"query"},
+    "journal": {"id"},
+    "schedule": {"id", "due", "version"},
+    "reading": {"question", "mode", "sources"},
+    "reading-draft": {"question", "mode", "sources", "selected"},
     "ask": {"goal", "key"},
     "demo": {"skill"},
-    "sample": {"skill"}, "analyze": {"skill", "input"},
+    "sample": {"skill"},
+    "analyze": {"skill", "input"},
     "draft": {"skill", "input"},
-    "plan": {"goal"}, "add": {"goal", "key"}, "show": {"id"}, "run": {"id"},
-    "reply": {"id", "text"}, "change": {"id", "action"},
-    "remember": {"topic", "text"}, "forget": {"id"},
+    "plan": {"goal"},
+    "add": {"goal", "key"},
+    "show": {"id"},
+    "run": {"id"},
+    "reply": {"id", "text"},
+    "change": {"id", "action"},
+    "remember": {"topic", "text"},
+    "forget": {"id"},
 }
 
 
@@ -38,16 +54,46 @@ class Desk:
     def state(self):
         routes = {name: {"title": item["title"], "step": item["step"]}
                   for name, item in self.w.catalog.routes.items()}
-        jobs = [{k: j[k] for k in ("id", "goal", "skills", "status", "due", "updated", "question")}
-                for j in self.w.list()]
-        return {"project": self.w.project.name or "项目", "codex": self.codex, "skills": routes,
-                "tools": lab.TOOLS,
-                "jobs": jobs, "lessons": self.w.lessons()}
+        return {
+            "project": self.w.project.name or "项目",
+            "codex": self.codex,
+            "skills": routes,
+            "tools": lab.TOOLS,
+            "pdf": reader_io.pdf_available(),
+            "jobs": self.w.cards(),
+            "lessons": self.w.lessons(),
+        }
 
     def handle(self, action, data):
         if action not in FIELDS or not isinstance(data, dict):
             raise ValueError("不支持的操作")
         fields = FIELDS[action]
+        if action == "feedback":
+            if data.keys() != fields:
+                raise ValueError("反馈字段错误")
+            return {
+                "feedback": self.w.feedback(data["id"], data["value"], data["receipt"], data["previous"])
+            }
+        if action == "signals":
+            if not fields <= data.keys() or data.keys() - fields - {"offset"}:
+                raise ValueError("来源字段错误")
+            return self.w.signals(data["id"], data.get("offset", 0))
+        if action == "schedule":
+            if data.keys() != fields:
+                raise ValueError("请提供任务、时间和版本")
+            return self.w.schedule(data["id"], data["due"], data["version"])
+        if action == "find":
+            if not fields <= data.keys() or data.keys() - fields - {"scope", "offset"}:
+                raise ValueError("检索字段错误")
+            return self.w.find(**data)
+        if action == "remember" and data.keys() == fields | {"skill"}:
+            if not isinstance(data["skill"], str):
+                raise ValueError("技能名称须为文字")
+            return self.w.remember(**data)
+        if action in ("reading", "reading-draft"):
+            if data.keys() != fields:
+                raise ValueError("研读请求字段错误")
+            return (reading.study if action == "reading" else reading.draft)(**data)
         if (not fields <= data.keys() or data.keys() - fields - ({"due"} if action in ("add","ask") else set())
                 or not all(isinstance(data[key], str) for key in fields)):
             raise ValueError("请求字段错误")
@@ -62,6 +108,7 @@ class Desk:
             return {"goal": lab.draft(data["skill"], data["input"])}
         if action == "plan":
             plan = w.catalog.plan(w.project, data["goal"])
+            plan["memory"] = w.notes(plan["skills"])
             focus = w.focus(plan["goal"])
             if focus:
                 plan["focus"] = focus
@@ -92,7 +139,11 @@ class Desk:
             w.forget(task)
             return {"removed": True}
         if action == "show":
-            return w.get(task)
+            job = w.get(task)
+            job["memory"] = w.notes(job["skills"])
+            return job
+        if action == "journal":
+            return {"markdown": w.journal(task)}
         if action == "change":
             return w.change(task, data["action"])
         if action == "reply":
@@ -100,13 +151,25 @@ class Desk:
         raise ValueError("不支持的操作")
 
 
-def allowed(headers, port):
+def allowed(headers, port, path=""):
     host = f"127.0.0.1:{port}"
     size = headers.get("Content-Length", "")
-    return (headers.get("Host") == host and headers.get("Origin") == "http://" + host
-            and headers.get("Content-Type", "").split(";")[0].strip().lower() == "application/json"
-            and not headers.get("Transfer-Encoding")
-            and bool(re.fullmatch(r"[0-9]{1,5}", size)) and 0 < int(size) <= 32768)
+    mime = "application/pdf" if path == "/api/pdf" else "application/json"
+    limit = (
+        reader_io.MAX_PDF
+        if path == "/api/pdf"
+        else 3145728
+        if path in ("/api/reading", "/api/reading-draft")
+        else 32768
+    )
+    return (
+        headers.get("Host") == host
+        and headers.get("Origin") == "http://" + host
+        and headers.get("Content-Type", "").split(";")[0].strip().lower() == mime
+        and not headers.get("Transfer-Encoding")
+        and bool(re.fullmatch(r"[1-9][0-9]{0,7}", size))
+        and int(size) <= limit
+    )
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -147,14 +210,20 @@ class Handler(BaseHTTPRequestHandler):
         return self.send(200, (WEB / file).read_bytes(), mime)
 
     def do_POST(self):
-        if (not allowed(self.headers, self.server.server_port)
-                or any(len(self.headers.get_all(k, [])) != 1
-                       for k in ("Host", "Origin", "Content-Length", "Content-Type"))):
+        if not allowed(self.headers, self.server.server_port, self.path) or any(
+            len(self.headers.get_all(k, [])) != 1
+            for k in ("Host", "Origin", "Content-Length", "Content-Type")
+        ):
             return self.send(403, {"error": "请从本机页面发起有效请求"})
         if not self.path.startswith("/api/"):
             return self.send(404, {"error": "操作不存在"})
         try:
-            raw = self.rfile.read(int(self.headers["Content-Length"]))
+            expected = int(self.headers["Content-Length"])
+            raw = self.rfile.read(expected)
+            if len(raw) != expected:
+                return self.send(400, {"error": "未收到完整数据，请重试"})
+            if self.path == "/api/pdf":
+                return self.send(200, reader_io.extract_pdf(raw))
             req = json.loads(raw.decode("utf-8"))
             result = self.server.desk.handle(self.path[5:], req)
         except (UnicodeError, json.JSONDecodeError, RecursionError):

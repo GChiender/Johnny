@@ -38,3 +38,7 @@ npx skills find "robotics testing"
 论文检索与科研技能组织参考了 K-Dense 的相关工作。Kassis, T., Agarwal, V., He, Y., Patel, D., & Brueckner, A. M. (2026). *Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents.* [arXiv:2609.00065](https://doi.org/10.48550/arXiv.2609.00065).
 
 论文精读示例使用 Chi 等人的 [Diffusion Policy: Visuomotor Policy Learning via Action Diffusion，v5](https://arxiv.org/abs/2303.04137v5)，对照了文中方法、仿真指标、表注与实测判据。仓库只提供原创摘要和定位，没有分发论文文件。其他计算样例作为方法演示。
+
+v0.2 研读页还用 Zhao 等人的 [Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware，v1](https://arxiv.org/abs/2304.13705v1) 检查双栏、表格、章节识别和附录召回。复现步骤见[两篇论文抽查](testing.md#两篇论文抽查)。工作台的示例为另写的合成材料。
+
+可选 PDF 组件来自 [pypdf 的 PyPI 发行包](https://pypi.org/project/pypdf/)，用[锁定的版本与校验值](../requirements-pdf.txt)安装。处理文本型页面时保留文件页序。有关扫描件、公式、表格和阅读顺序的局限，参见 [pypdf 文本提取说明](https://pypdf.readthedocs.io/en/stable/user/extract-text.html)。

@@ -28,13 +28,28 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
-      - name: 校验所有技能和网页脚本
-        run: |
-          python -B -X utf8 -m johnny check
-          node --check johnny/web/app.js
+      - name: 校验所有技能
+        run: python -B -X utf8 -m johnny check
+      - name: 校验网页脚本
+        run: node --check johnny/web/app.js && node --check johnny/web/reading.js && node --check johnny/web/clock.js
+      - name: 浏览器本地日历与夏令时
+        run: node --test unit_tests/task_20261226_johnny_schedule/check_calendar.cjs
       - name: 运行单元测试
         run: python -B -X utf8 -m unittest discover -s unit_tests -t .
       - name: 本地 HTTP、进程并发和模拟回执
         run: python -B -X utf8 -m unit_tests.task_20261212_johnny_desk.check_local
       - name: 在干净目录安装并运行独立科研脚本
         run: python -B -X utf8 -m unit_tests.task_20261213_johnny_lab.check_install
+      - name: 旧版任务接续和并发改期
+        run: python -B -X utf8 -m unit_tests.task_20261226_johnny_continuity.check_continuity
+      - name: 评价、项目记忆和撤回
+        run: python -B -X utf8 -m unit_tests.task_20261226_johnny_feedback.check_feedback
+      - name: 无额外依赖的本机研读
+        run: python -B -X utf8 -m unit_tests.task_20261226_johnny_reading.check_reading
+      - name: 安装可选 PDF 解析器
+        run: >-
+          python -m pip install --require-hashes --only-binary :all: -r requirements-pdf.txt
+      - name: 校验隔离进程可用
+        run: python -B -X utf8 -c "from johnny.reader_io import pdf_available; assert pdf_available()"
+      - name: 真实 PDF 进程与异常恢复
+        run: python -B -X utf8 -m unit_tests.task_20261226_johnny_reading.check_reading

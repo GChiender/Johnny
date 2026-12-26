@@ -1,0 +1,693 @@
+{
+  "task": "task_20261226_johnny_reading",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261226_johnny_reading -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-26T00:17:18.893267Z",
+      "run_id": "a561458883254dd29a9a8a131ecb4a23",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 22,
+      "pass_rate": 0.045454545454545456,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 21,
+        "passed": 1,
+        "run": 22,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_reading.Evidence.test_chinese_question_finds_english_result_on_page_two",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_deduplicate_repeated_page_headers",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_english_to_chinese_with_missing_results_on_second_paper",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_long_run_of_text_keeps_late_answers",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_missing_experimental_settings_are_visible",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_multi_source_keeps_numbers_and_locations_separate",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_order_stable_and_query_does_not_write",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_overview_separates_method_result_limit",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_question_does_not_match_substring_of_unrelated_english_word",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_question_with_no_support_is_a_visible_gap",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_returns_page_relative_line_and_citable_substring",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_robot_time_and_frame_queries",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_terms_only_in_references_are_not_evidence",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_unicode_normalization_does_not_rewrite_source",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Handoff.test_document_edit_and_query_change_invalidate_old_selection",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Handoff.test_markup_in_source_does_not_create_active_markdown",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Handoff.test_material_has_no_authority_or_skill_selection",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Handoff.test_no_selection_or_duplicate_or_forged_key",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Handoff.test_robot_question_keeps_simulation_boundary",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Handoff.test_selected_only_markdown_and_followup",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Handoff.test_two_sources_with_same_title_cannot_be_conflated",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-26T00:17:55.757855Z",
+      "run_id": "0830a78c19374c2393a3536f75a2895f",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 36,
+      "pass_rate": 0.1388888888888889,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 31,
+        "passed": 5,
+        "run": 36,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_limits.Import.test_cli_handles_utf8_bom_and_returns_structured_locations",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Import.test_cli_rejects_invalid_encoding_without_dump",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Import.test_cli_selects_markdown_and_handles_missing_files",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Import.test_pdf_header_and_size_checked_before_worker",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Import.test_reject_secret_path_before_read",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Import.test_scans_or_encrypted_docs_are_not_a_success",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Import.test_timeout_and_worker_errors_hide_untrusted_output",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Import.test_worker_has_an_input_limit_and_preserves_blank_pages",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Limits.test_at_most_six_excerpts_and_no_raw_overflow",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Limits.test_compare_requires_two_selected_papers",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_chinese_question_finds_english_result_on_page_two",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_deduplicate_repeated_page_headers",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_english_to_chinese_with_missing_results_on_second_paper",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_long_run_of_text_keeps_late_answers",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_missing_experimental_settings_are_visible",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_multi_source_keeps_numbers_and_locations_separate",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_order_stable_and_query_does_not_write",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_overview_separates_method_result_limit",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_question_does_not_match_substring_of_unrelated_english_word",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_question_with_no_support_is_a_visible_gap",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_returns_page_relative_line_and_citable_substring",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_robot_time_and_frame_queries",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_terms_only_in_references_are_not_evidence",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_unicode_normalization_does_not_rewrite_source",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Handoff.test_document_edit_and_query_change_invalidate_old_selection",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Handoff.test_markup_in_source_does_not_create_active_markdown",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Handoff.test_material_has_no_authority_or_skill_selection",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Handoff.test_no_selection_or_duplicate_or_forged_key",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Handoff.test_robot_question_keeps_simulation_boundary",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Handoff.test_selected_only_markdown_and_followup",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Handoff.test_two_sources_with_same_title_cannot_be_conflated",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-26T00:19:57.648908Z",
+      "run_id": "2898af717c334622ad78722165e7cc6c",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 36,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 36,
+        "run": 36,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-26T00:20:26.460672Z",
+      "run_id": "674bf325c9ce4548977ee90b787f5dcb",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 45,
+      "pass_rate": 0.8888888888888888,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 5,
+        "passed": 40,
+        "run": 45,
+        "skipped": 0,
+        "subtest_failures": 3
+      },
+      "nonpassing": [
+        {
+          "test": "test_limits.Import.test_research_filenames_do_not_trigger_secret_filter",
+          "result": "failed",
+          "assertion_failures": 3
+        },
+        {
+          "test": "test_limits.Limits.test_active_desk_reports_optional_pdf_support",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Limits.test_local_reader_limits_do_not_apply_to_submitting_tasks",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_limits.Limits.test_pdf_stream_can_only_reach_one_route",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_reading.Evidence.test_chinese_question_with_glue_finds_rare_method",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-26T00:20:45.133702Z",
+      "run_id": "d591af84f04c4cb8ace85c54b3fed539",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 45,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 45,
+        "run": 45,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-26T00:25:28.234406Z",
+      "run_id": "e91ef4465739444c861856ec3461b280",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 57,
+      "pass_rate": 0.8070175438596491,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 11,
+        "passed": 46,
+        "run": 57,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_comparison.Compare.test_avoid_false_count_matches_and_invalid_percentages",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_comparison.Compare.test_documented_units_and_english_settings",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_comparison.Compare.test_equal_counts_do_not_authorize_comparison",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_comparison.Compare.test_export_uses_only_selected_comparison",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_comparison.Compare.test_no_change_of_line_breaks_in_extracted_quotes",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_comparison.Compare.test_no_unbounded_numeric_hints",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_comparison.Compare.test_numeric_ranges_and_non_integral_trials_do_not_fabricate_count",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_comparison.Compare.test_occlusion_experiment_is_not_itself_a_limitation",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_comparison.Compare.test_reports_mixed_environments_and_trial_counts",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_comparison.Compare.test_success_expressed_without_word_rate",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_comparison.Compare.test_surrogate_or_control_never_survives_trimming",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-26T00:26:03.170854Z",
+      "run_id": "6cc615fc98f04dd9b9df3bcf25b7cca1",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 57,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 57,
+        "run": 57,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-26T00:49:21.900052Z",
+      "run_id": "984889c9e53d4c7384f7eec7a336f5c1",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 75,
+      "pass_rate": 0.7733333333333333,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 17,
+        "passed": 58,
+        "run": 75,
+        "skipped": 0,
+        "subtest_failures": 4
+      },
+      "nonpassing": [
+        {
+          "test": "test_layout.Layout.test_affiliations_are_not_headers",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_author_initial_is_not_an_appendix",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_broken_formula_glyph_does_not_invalidate_an_entire_pdf",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_chart_ticks_and_hash_annotations_are_preserved",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_explicit_hyphenated_robot_task_survives_line_break",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_hyphenated_line_wrap_matches_without_rewriting_the_quote",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_letter_subsections_after_references_restore_appendix",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_long_document_keeps_the_strongest_match_in_original_page",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_negated_trial_environment_is_not_an_affirmative_cue",
+          "result": "failed",
+          "assertion_failures": 3
+        },
+        {
+          "test": "test_layout.Layout.test_number_of_trials_wins_over_generic_mention",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_only_unreadable_characters_cannot_be_claimed_as_text",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_ordinary_sentences_starting_in_numbers_do_not_steal_a_heading",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_realworld_and_real_world_conditions",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_spaced_title_after_roman_numeral_marks_limitations",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_value_rows_are_not_headings",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_warning_follows_selected_damaged_text",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_weak_term_overlap_is_not_a_complete_match",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-26T00:50:17.943925Z",
+      "run_id": "2215509ef3c24a85b1247e14f5a0c3d3",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 75,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 75,
+        "run": 75,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-26T00:51:16.728550Z",
+      "run_id": "e49dc1380b6f42cdb25d7f68913ba6a2",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 82,
+      "pass_rate": 0.9390243902439024,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 5,
+        "passed": 77,
+        "run": 82,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_layout.Layout.test_appendix_cross_reference_does_not_create_a_heading",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_appendix_numeric_prose_can_also_close_reference_section",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_inline_appendix_statistics_are_not_swallowed_as_headings",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_markdown_heading_with_a_year_is_valid",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_layout.Layout.test_narrow_explicit_limitations_question_prioritizes_the_section",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-26T00:51:32.407384Z",
+      "run_id": "cd90306a23f44ec38c5349448f4a1961",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 82,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 82,
+        "run": 82,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-26T01:04:41.395807Z",
+      "run_id": "3c343b4493634cbf9488a47f41f40ab9",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 82,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 82,
+        "run": 82,
+        "skipped": 0
+      },
+      "nonpassing": []
+    }
+  ]
+}

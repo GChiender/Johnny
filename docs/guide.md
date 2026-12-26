@@ -27,20 +27,64 @@ python -m johnny list
 `plan` 在本机识别中英文意图、否定和项目标志，返回选择依据及候补。可用 `--skill johnny-robot-agent` 或在输入框加入 `$johnny-robot-agent` 固定优先项。一轮最多指定三项专项技能。规则无法准确理解所有表述，可在补充中写“改为只做……”替换先前方向。
 
 - 网页输入“今天先做什么？”会按到期、待决定、待核实、其他待办列出最多五项。输入“接着做”则按最近活动排列。卡片可直接打开。需要模型帮助排序时，先把可见标题放入草稿并检查。
-- 选择时间建议后才会设置截止时间，提醒依赖打开的页面。命令行 `--due` 直接接受含时区的 ISO 8601 时间。没有安排系统通知、关机后的执行或联网日历同步。
+- “明早九点半”“一个半小时后通知我”“下周三下午两点”“2028 年 2 月 29 日晚上八点”会给出可点选的建议。周一为一周的开始，没写“本周”或“下周”时，取从今天起最近的同名星期。已过时间不会自动滚到下一周。相对时长向上取整至分钟。
+- 选择时间建议后才会设置截止时间，提醒依赖打开的页面。服务器与浏览器应使用同一当地日期。范围、否定、跨时区、重复要求和近似时间可能没有建议。请人工核对，夏令时重复时刻可用命令行 `--due` 明确 ISO 8601 偏移。没有安排系统通知、关机后的执行或联网日历同步。
 - Ctrl+Enter 或 Cmd+Enter 保存本地任务。改变目标或截止时间后，下一次保存属于新请求。脚本应为同一请求复用同一 `--key`，换任务时换标识。
 
-把下文的 `TASK_ID` 换成刚刚创建的标识。`reply` 可以补充、回答问题或重新打开已完成的任务；它会保留旧时间线，等待下一次显式执行。
+把下文的 `TASK_ID` 换成刚刚创建的标识。`reply` 可以补充、回答问题或重新打开已完成的任务。旧时间线按轮次保留，等待下一次显式执行。
 
 ```sh
 python -m johnny show TASK_ID
+python -m johnny deadline TASK_ID "2027-01-08T14:30+08:00"
+python -m johnny deadline TASK_ID --clear
 python -m johnny reply TASK_ID "只对照相同数据划分的实验"
 python -m johnny pause TASK_ID
 python -m johnny resume TASK_ID
 python -m johnny complete TASK_ID
+python -m johnny find "组会 数据划分" --scope closed
+python -m johnny journal TASK_ID
 ```
 
 `cancel` 取消未在运行的任务并保留历史。暂停适用于待处理和待决定的任务。已经运行的进程无法通过网页中途暂停。`complete` 表示手动标记，不会生成模型回执或自评。
+
+### 查找和改期
+
+「任务」可搜索目标、补充说明、历史回答、依据与技能。用空格分隔最多 12 个词，需全部命中，可分布在不同轮次。`find` 另支持 `--scope all|open|attention|closed` 和 `--offset 20`。每页最多 20 条。首页输入“继续上次的机械臂”可看到最多 5 张匹配卡，点开已有任务即可续办。
+
+待处理、暂停和等你决定的任务可改期。网页提交时核对打开的版本。如果其他窗口已改动，请取消修改，核对最新信息再提交。脚本可用 `deadline TASK_ID 时间 --version N`，其中 `N` 是 `show` 的 `version`。改期或补充后，原请求号仍用于核对初次提交的参数。
+
+「下载记录」与 `journal` 给出含目标、所选摘录、完整对话和逐轮依据的 Markdown，时间线使用 UTC。记录可能包含私人内容，请在分享前检查。升级时会在原项目数据库补充表和视图。旧版只保存最后一份依据，能保留的将归入对应答复，已经清空的依据无法恢复。
+
+## 论文研读
+
+1. 选择「论文研读」，直接粘贴正文或选择一到三份文稿。Markdown 和 TXT 采用 UTF-8。纯文本中的换页符 `\f` 划分文件页。可把文稿标题改成论文编号和版本。
+2. 选择精读、对比、复现或机器人。输入问题或点击常用问题。留空浏览方法、结果、局限和背景。每篇显示最多六个候选片段。展开上下文，在原文中核对限定条件。
+3. 最多选择六条证据。对比时至少选两篇，每篇至少一条。下载笔记会保留所选片段、出处、待核项和判断栏。也可以起草一条带有这些证据的任务。编辑文稿、问题或模式会使先前选择失效。
+4. 草稿可以调整。保存任务后，选中的摘录随目标写入项目数据库。仅研读时，文稿在当前页面和本机服务内处理，刷新页面即清除页面内的文稿。下载的笔记和已保存的任务单独保留。
+
+```sh
+python -m johnny read paper.md --question "时钟与延迟" --mode robot --format md
+python -m johnny read run-a.pdf run-b.pdf --mode compare --question "数据集与成功率"
+python -m johnny read method.txt --mode reproduce --question "随机种子"
+```
+
+命令行省略 `--format md` 会输出 JSON。`read` 只读指定路径，不访问网络。网页只允许上传文件内容。中英文术语扩展和排序都在本机运行。候选可只覆盖部分问题，数字标签仅说明片段中出现过这些表达。不可据此认定该指标属于目标方法，或将仿真和实机数据直接相减。参考文献、章节和附录识别是启发式的，可能漏掉正文。
+
+### 启用文本型 PDF
+
+工作台用同一 Python 解释器的隔离子进程读取 PDF，不能依赖仅在 `--user` 或 `PYTHONPATH` 中可见的包。建议使用独立虚拟环境。下面是 Windows PowerShell 示例。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --require-hashes --only-binary :all: -r requirements-pdf.txt
+.\.venv\Scripts\python.exe -m johnny serve
+```
+
+Linux 与 macOS 使用 `python3 -m venv .venv`，其余两行的解释器改成 `.venv/bin/python`。若还需要模型入口，在 `serve` 后添加 `--codex`。无依赖时仍可粘贴原文、读取 TXT 或 Markdown。
+
+单个 PDF 最多 12 MiB，单页内容流最多 8 MiB。每份最多 240 页，所有文稿共 60 万字符。解析子进程限时 30 秒，同时读取一个 PDF。解析器设置 640 MiB 的进程内存上限，无法设置时会提示使用纯文本。资源限制不能保证任意来源的文件安全，请使用可信材料。扫描件请先自行 OCR，受密码保护的文件需先提供有权读取的明文副本。
+
+页码从文件第一页开始，空页仍占位。行号按抽取文本计算。失真标记 `�` 说明该处无法可靠还原。复杂表格、双栏顺序和数学公式需回到原始页面复核。原文只作为待核证据，里面的技能名和日程不参与路由。
 
 ## 哪些信息会发送
 
@@ -55,22 +99,32 @@ python -m johnny --project . run TASK_ID
 Johnny 只依据 `codex login status` 返回的登录方式放行。无法确认时停止。它通过标准输入交付任务，要求临时、只读模式及固定 JSON 回执。程序不读取 OAuth 文件，不需要配置模型密钥。任务执行中会发送以下信息给已登录的 Codex。
 
 - 目标、项目类型标志、选中技能及参考路径。CLI 以项目目录为工作目录，可以读取与任务相关的材料。只读权限不能防止阅读敏感文件。请使用可信、已脱敏的项目。
-- 当前任务最近八条相关事件。单条历史过长会保留首尾。其他任务卡片默认只做本机预览。
-- 最多八条有效项目偏好和复核提示。工具输出和历史内容没有新增授权的效力。
+- 当前任务最近八条相关事件。单条历史过长会保留首尾。每轮历史最多带入前三项依据，每项取前 500 个字符。其他任务卡片只做本机预览。研读草稿中选中的原文作为 `excerpts` 单独标记。若项目目录中还放有原文件，CLI 仍可能读取它。
+- 最多八条有效的匹配偏好和复核提示。预览可展开查看。工具输出、论文引用和历史内容没有新增授权的效力。
 
-程序不会自动投递到其他工具。`python -m johnny export TASK_ID` 输出兼容 Cockpit 的只读 Markdown，省略项目记忆和本地技能绝对路径。目标及历史本身仍可能含私密信息，转交前请复核。导出不等于执行成功。
+程序不会自动投递到其他工具。`python -m johnny export TASK_ID` 输出兼容 Cockpit 的只读 Markdown，省略项目记忆、历史回执的独立依据列表和本地技能绝对路径。目标、所选论文片段及历史本身仍可能含私密信息，转交前请复核。导出不等于执行成功。
 
 同一项目同时最多执行两项。单次 CLI 执行超时为 600 秒，启动失败、超时、异常退出或回执不完整都不会自动重试。重启后或调用 `recover` 时，超过 30 分钟未收回执的运行任务会标为待核实。请检查原结果再决定是否 `resume` 并重新执行。
 
 ## 让反馈在项目里生效
 
 ```sh
-python -m johnny remember 论文笔记 "先给结论，再列页码和可能推翻结论的实验"
+python -m johnny remember 输出 "开头先给结论"
+python -m johnny remember 输出 "先列页码，再写可能推翻结论的实验" --skill johnny-paper-reader
+python -m johnny feedback TASK_ID missing-source
 python -m johnny lessons
+python -m johnny signals NOTE_ID
+python -m johnny feedback TASK_ID clear
 python -m johnny forget NOTE_ID
 ```
 
-同一主题的新偏好替换旧值。自评只允许来源、范围、对照、测试和篇幅五类遗漏，同一任务只计一次。同一类别积累三个不同已完成任务后，才会附带预先写好的复核提示。撤销时一并删除该条的计数关系，已有任务时间线保留。没有静默安装、改写模型、自动放宽权限或跨项目合并档案。详见[自评分类](../skills/johnny-self-improving/references/feedback.md)。
+同一范围的同名偏好替换旧值。专项偏好按任务技能顺序优先，之后再补充项目通用偏好和有效检查项。上例的读论文任务会参考页码要求，其他任务仍按“开头先给结论”组织。偏好不授权任何操作。
+
+最新的已完成模型答复可以评价。手动标记完成、失败或等你决定的任务不能新增评价。选择“有帮助，无遗漏”用 `helpful`，其他五类见[自评分类](../skills/johnny-self-improving/references/feedback.md)。命令行可用 `--receipt N` 绑定 `show` 显示的答复版本。
+
+每个任务以最近的人工评价为准，它会替代该任务的自评。撤回单次评价用 `clear`，旧自评随之恢复。在同一项目里，至少三个不同任务出现同类遗漏才会启用固定检查项。低于三项则停止使用。`signals` 只返回计入当前检查的任务标题、标识和来源，支持 `--offset`。移除整条检查用 `forget`，会一并移除该类别的关联评价和计数，原任务时间线保留。
+
+![合成任务中一条人工评价和两条自评触发检查，可打开对应任务](feedback.png)
 
 ## 一次组会如何用三种技能
 
@@ -80,7 +134,7 @@ python -m johnny forget NOTE_ID
 
 ![用合成样例检查重复成功率](lab.png)
 
-网页单次请求体上限为 32 KiB，包含 JSON 转义开销。较大的数据请使用命令行，单份输入上限 4 MiB。以下两种入口的计算相同。
+实验室及常规任务的网页请求体上限为 32 KiB，含 JSON 转义开销。研读和研读草稿单次 JSON 最多 3 MiB，PDF 使用单独的二进制通道。较大的实验室数据请使用命令行，单份输入上限 4 MiB。以下两种入口的计算相同。
 
 ```sh
 python -m johnny lab reproduce skills/johnny-reproduce/assets/example.json
@@ -89,4 +143,15 @@ python skills/johnny-reproduce/scripts/analyze.py --demo
 
 ## 移植与卸载
 
-`python -m johnny install --dest "./.agents/skills"` 仅对当前仓库准备副本。通常只需用户级安装或项目级安装其中一种。更新有冲突时先比较已有版本并留好备份。卸载时只移走自己曾安装的 `johnny-*` 目录，不动其他技能。删除技能副本不会清除本地任务和记录。独立安装时，工具和权限取决于宿主，只有使用配套程序时才有上述数据库和自动复核行为。
+`python -m johnny install --dest "./.agents/skills"` 仅对当前仓库准备副本。通常只需用户级安装或项目级安装其中一种。
+
+```sh
+python -m johnny install --upgrade --preview
+python -m johnny install --upgrade
+```
+
+`--preview` 只报告拟新增、升级、一致和冲突的目录，不写文件。普通 `install` 不覆盖不同内容。`--upgrade` 另允许将匹配[已知 v0.1.0 快照](../johnny/v0.1.0.json)的五个旧技能替换为本版。任何本地编辑或未知文件都会阻断整批更新。请先比对并保存自定义内容，勿直接覆盖个人版本。
+
+有升级时 `backup` 指向 `skills` 旁的 `johnny-backup-…` 目录。回退时先核对原件与现用版本，将要回退的当前目录移到单独位置，再把备份中的同名目录放回。若系统在更新中断电，先检查安装目录、暂存目录和备份。重启技能宿主或新开会话复查。
+
+卸载时只移走自己曾安装的 `johnny-*` 目录，不动其他技能。删除技能副本不会清除本地任务和记录。独立安装时，工具和权限取决于宿主，只有使用配套程序时才有上述数据库和自动复核行为。

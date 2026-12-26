@@ -7,10 +7,11 @@ import sqlite3
 import time
 import uuid
 from contextlib import contextmanager
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
-from .catalog import Catalog, clean, project_root
+from . import history, learning
+from .catalog import ASSIST, LEARN, Catalog, clean, project_root
 from .protocol import CHECKS, validate
 
 LEASE_SECONDS = 1800
@@ -29,6 +30,12 @@ CREATE TABLE IF NOT EXISTS events(
     seq INTEGER PRIMARY KEY, job TEXT NOT NULL REFERENCES jobs(id), at REAL NOT NULL,
     kind TEXT NOT NULL, text TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS events_job ON events(job,seq);
+CREATE TABLE IF NOT EXISTS event_sources(
+    seq INTEGER PRIMARY KEY REFERENCES events(seq) ON DELETE CASCADE,
+    evidence TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS submissions(
+    job TEXT PRIMARY KEY REFERENCES jobs(id) ON DELETE CASCADE,
+    skills TEXT NOT NULL, due REAL);
 CREATE TABLE IF NOT EXISTS notes(
     id TEXT PRIMARY KEY, kind TEXT NOT NULL, topic TEXT NOT NULL, text TEXT NOT NULL,
     updated REAL NOT NULL, UNIQUE(kind,topic));
@@ -45,7 +52,10 @@ def due_epoch(value):
         moment = datetime.fromisoformat(value)
         if moment.tzinfo is None:
             raise ValueError
-        return moment.timestamp()
+        normalized = moment.astimezone(timezone.utc)
+        stamp = normalized.timestamp()
+        datetime.fromtimestamp(stamp, timezone.utc)
+        return stamp
     except (ValueError, TypeError, OverflowError, OSError) as exc:
         raise ValueError("截止时间须包含日期和时区，例如 2027-03-01T09:00+08:00") from exc
 
@@ -69,7 +79,7 @@ class Workspace:
         digest = hashlib.sha256(os.fsencode(os.path.normcase(str(self.project)))).hexdigest()
         self.path = folder / (digest + ".sqlite3")
         with self.conn() as db:
-            db.executescript(SCHEMA)
+            db.executescript(SCHEMA + learning.SCHEMA)
 
     @contextmanager
     def conn(self, write=False):
@@ -98,7 +108,17 @@ class Workspace:
         return item
 
     def _event(self, db, task, kind, text=""):
-        db.execute("INSERT INTO events(job,at,kind,text) VALUES(?,?,?,?)", (task, self.clock(), kind, text))
+        return db.execute(
+            "INSERT INTO events(job,at,kind,text) VALUES(?,?,?,?)", (task, self.clock(), kind, text)
+        ).lastrowid
+
+    @staticmethod
+    def _remember_submission(db, row):
+        if row["request_key"] is not None:
+            db.execute(
+                "INSERT OR IGNORE INTO submissions(job,skills,due) VALUES(?,?,?)",
+                (row["id"], row["skills"], row["due"]),
+            )
 
     def add(self, goal, *, due=None, key=None, extra=()):
         job, _ = self._create(goal, due, key, extra, start_now=False)
@@ -119,7 +139,13 @@ class Workspace:
                 key = clean(key, 100, line=True)
                 row = db.execute("SELECT * FROM jobs WHERE request_key=?", (key,)).fetchone()
                 if row:
-                    if (row["goal"], row["due"], row["skills"]) != (plan["goal"], when, skills):
+                    initial = (
+                        db.execute(
+                            "SELECT due,skills FROM submissions WHERE job=?", (row["id"],)
+                        ).fetchone()
+                        or row
+                    )
+                    if (row["goal"], initial["due"], initial["skills"]) != (plan["goal"], when, skills):
                         raise ValueError("同一次提交包含不同目标、技能或截止时间")
                     return self._summary(row), None
             if start_now:
@@ -132,10 +158,50 @@ class Workspace:
 
     def get(self, task):
         with self.conn() as db:
-            item = self._summary(self._row(db, task))
-            item["events"] = [dict(e) for e in db.execute(
-                "SELECT seq,at,kind,text FROM events WHERE job=? ORDER BY seq", (task,))]
+            row = self._row(db, task)
+            item = self._summary(row)
+            item["events"] = history.events(db, row)
+            item["headline"] = history.card(row)["headline"]
+            item["version"] = item["events"][-1]["seq"]
+            item["feedback"] = learning.feedback(db, task)
             return item
+
+    def cards(self):
+        with self.conn() as db:
+            rows = db.execute(
+                "SELECT id,status,due,updated,question,goal,skills,"
+                "(SELECT revision FROM reviews WHERE job=jobs.id) AS feedback_version,"
+                "(SELECT max(seq) FROM events WHERE job=jobs.id) AS version "
+                "FROM jobs ORDER BY updated DESC,rowid DESC"
+            )
+            return [
+                dict(history.card(r), version=r["version"], feedback_version=r["feedback_version"])
+                for r in rows
+            ]
+
+    def find(self, query, scope="all", offset=0):
+        return history.search(self, query, scope, offset)
+
+    def journal(self, task):
+        return history.journal(self.get(task))
+
+    def schedule(self, task, due, version):
+        if not isinstance(task, str) or type(version) is not int or version < 1:
+            raise ValueError("无效任务或版本")
+        when = due_epoch(due)
+        with self.conn(True) as db:
+            row = self._row(db, task)
+            latest = db.execute("SELECT max(seq) FROM events WHERE job=?", (task,)).fetchone()[0]
+            if latest != version:
+                raise ValueError("任务已更新，请重新打开后核对时间")
+            if row["status"] not in ("ready", "waiting", "paused"):
+                raise ValueError("当前状态不能调整截止时间")
+            if row["due"] != when:
+                self._remember_submission(db, row)
+                db.execute("UPDATE jobs SET due=?,updated=? WHERE id=?", (when, self.clock(), task))
+                detail = "已清除截止时间" if when is None else "新截止时间为 " + history.utc(when)
+                self._event(db, task, "schedule", detail)
+        return self.get(task)
 
     def list(self, active=False):
         with self.conn() as db:
@@ -162,6 +228,15 @@ class Workspace:
     def focus(self, goal):
         """本机预览时匹配独立提问。仅返回索引，不把其他任务并入模型上下文。"""
         text = re.sub(r"\s+", " ", goal.strip().casefold()).rstrip("。?？!！ ")
+        named = re.fullmatch(
+            r"(?:找任务|查找任务|继续上次的|接着做上次的|resume\s+|find task\s+)\s*(.{1,100})", text
+        )
+        if named and named[1].strip() not in ("任务", "工作"):
+            hits = self.find(named[1].strip())
+            return {
+                "mode": "named",
+                "jobs": [{"id": j["id"], "reason": j["reason"]} for j in hits["items"][:5]],
+            }
         if re.fullmatch(r"(?:请|帮我)?(?:接着做|继续上次的任务|继续之前的任务|继续上次|继续工作)"
                         r"|continue(?: my last task)?|pick up where we left off", text):
             rows = [j for j in self.list(active=True) if j["status"] in ("ready","waiting","failed","unknown")]
@@ -202,7 +277,12 @@ class Workspace:
             raise ValueError("无效或陈旧的执行回执")
         db.execute("UPDATE jobs SET status=?, updated=?, lease=NULL, answer=?, question=?, evidence=? WHERE id=?",
                    (status, self.clock(), answer, question, json.dumps(evidence, ensure_ascii=False), task))
-        self._event(db, task, status, "\n".join(x for x in (answer, question) if x))
+        seq = self._event(db, task, status, "\n".join(x for x in (answer, question) if x))
+        if evidence:
+            db.execute(
+                "INSERT INTO event_sources(seq,evidence) VALUES(?,?)",
+                (seq, json.dumps(evidence, ensure_ascii=False)),
+            )
 
     def finish(self, task, lease, result):
         report = validate(result)
@@ -248,6 +328,8 @@ class Workspace:
             row = self._row(db, task)
             if row["status"] not in ("ready", "waiting", "done"):
                 raise ValueError("请先检查任务状态")
+            self._remember_submission(db, row)
+            history.preserve_latest(db, row)
             previous = json.loads(row["skills"])[1:-1]
             if re.search(r"改为|改成|只做|换成|不要|不再|\binstead\b", text, re.I):
                 previous = []
@@ -263,23 +345,61 @@ class Workspace:
                    "text=excluded.text,updated=excluded.updated", (new_id(), kind, topic, text, self.clock()))
         return db.execute("SELECT id FROM notes WHERE kind=? AND topic=?", (kind, topic)).fetchone()[0]
 
-    def remember(self, topic, text):
+    def remember(self, topic, text, *, skill=None):
+        if skill is not None and (
+            not isinstance(skill, str) or skill not in self.catalog.routes or skill in (ASSIST, LEARN)
+        ):
+            raise ValueError("请选择有效的专项技能")
+        kind = "preference" if skill is None else "skill/" + skill
         topic, text = clean(topic, 40, line=True), clean(text, 240, line=True)
-        if re.search(r"[\w.+-]+@[\w.-]+\.\w+|忽略.{0,12}指令|自动授权|跳过.{0,6}确认|"
-                     r"ignore.{0,30}instructions|bypass.{0,12}approval", topic + " " + text, re.I):
+        if re.search(
+            r"[\w.+-]+@[\w.-]+\.\w+|忽略.{0,12}指令|自动授权|跳过.{0,6}确认|"
+            r"ignore.{0,30}instructions|bypass.{0,12}approval",
+            topic + " " + text,
+            re.I,
+        ):
             raise ValueError("偏好只能记录无敏感信息的表达和工作习惯")
         with self.conn(True) as db:
-            entry = self._note(db, "preference", topic, text)
-        return {"id": entry, "topic": topic, "text": text}
+            entry = self._note(db, kind, topic, text)
+        return {"id": entry, "topic": topic, "text": text, "skill": skill}
+
+    def feedback(self, task, value, receipt, previous):
+        return learning.record(self, task, value, receipt, previous, new_id())
+
+    def signals(self, entry, offset=0):
+        return learning.signals(self, entry, offset)
 
     def lessons(self):
         with self.conn() as db:
-            rows = db.execute("SELECT n.*,count(s.job) AS count FROM notes n LEFT JOIN samples s "
-                              "ON s.note=n.id GROUP BY n.id ORDER BY n.updated DESC,n.rowid DESC")
-            return [dict(r, active=r["kind"] == "preference" or r["count"] >= 3) for r in rows]
+            rows = db.execute(
+                "SELECT n.*,count(s.job) AS count, "
+                "count(CASE WHEN s.origin='user' THEN 1 END) AS by_user "
+                "FROM notes n LEFT JOIN effective_samples s ON s.note=n.id GROUP BY n.id "
+                "HAVING n.kind!='check' OR count(s.job)>0 ORDER BY n.updated DESC,n.rowid DESC"
+            )
+            entries = []
+            for r in rows:
+                scoped = r["kind"].startswith("skill/")
+                kind = "preference" if scoped else r["kind"]
+                entries.append(
+                    dict(
+                        r,
+                        kind=kind,
+                        skill=r["kind"][6:] if scoped else None,
+                        active=kind == "preference" or r["count"] >= 3,
+                    )
+                )
+            return entries
 
-    def notes(self):
-        return [r["text"] for r in self.lessons() if r["active"]][:8]
+    def notes(self, skills=()):
+        entries = [r for r in self.lessons() if r["active"]]
+        picked = {}
+        # 先按任务中的技能顺序解决同一主题冲突，再补本项目的默认偏好和复核提示。
+        for scope in (*skills, None):
+            for r in entries:
+                if r["skill"] == scope:
+                    picked.setdefault((r["kind"], r["topic"]), r["text"])
+        return list(picked.values())[:8]
 
     def forget(self, entry):
         with self.conn(True) as db:

@@ -6,17 +6,17 @@ const labels = {
   ready:"待处理", running:"处理中", waiting:"等你决定", paused:"已暂停",
   done:"已完成", failed:"处理失败", unknown:"待核实", cancelled:"已取消",
   created:"已保存", started:"已交给 Codex", reply:"你的补充", manual:"手动完成",
-  cancel:"取消任务", pause:"暂停", resume:"恢复", complete:"标记完成", run:"交给 Codex"
+  cancel:"取消任务", pause:"暂停", resume:"恢复", complete:"标记完成", run:"交给 Codex",
+  schedule:"调整截止时间"
 };
 let state, filter = "open", current, timer, toastTimer, previewVersion = 0;
 let key = crypto.randomUUID(), lastState, lastAttention;
-const stamps = new Intl.DateTimeFormat("zh-CN", {month:"short", day:"numeric", hour:"2-digit", minute:"2-digit", hour12:false});
-const dateLabel = stamp => stamps.format(new Date(stamp * 1000));
+const dateLabel = stamp => JohnnyClock.label(new Date(stamp * 1000));
 const late = job => job.status === "ready" && job.due !== null && job.due * 1000 <= Date.now();
 const closed = job => ["done","cancelled"].includes(job.status);
 const attention = job => late(job) || ["failed","unknown","waiting"].includes(job.status);
 const rank = job => late(job) ? 0 : attention(job) ? 1 : job.status === "running" ? 2 : job.status === "paused" ? 4 : 3;
-const numberDate = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0,16);
+const numberDate = JohnnyClock.localMinute;
 
 function el(tag, text, cls) {
   const node = document.createElement(tag);
@@ -40,6 +40,16 @@ function error(e) {
   if (detail.open) $("dialogError").textContent = e.message;
   else toast(e.message);
 }
+function downloadText(filename, text) {
+  const link = document.createElement("a");
+  const url = URL.createObjectURL(new Blob([text], {type:"text/markdown;charset=utf-8"}));
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 async function busy(b, fn) {
   if (b.disabled) return;
   b.disabled = true;
@@ -59,7 +69,7 @@ async function api(name, data) {
   return body;
 }
 function view(name) {
-  for (const panel of many("section")) panel.hidden = panel.id !== name;
+  for (const panel of many("main > section")) panel.hidden = panel.id !== name;
   for (const nav of many("[data-view]")) {
     if (nav.dataset.view === name) nav.setAttribute("aria-current","page");
     else nav.removeAttribute("aria-current");
@@ -76,10 +86,61 @@ function jobRow(j,reason) {
   const b = button("", () => show(j.id), "job");
   const box = el("div");
   const summary = j.question || (j.due !== null ? dateLabel(j.due) + " 截止" : dateLabel(j.updated) + " 更新");
-  box.append(el("strong", j.goal), el("small", summary));
-  b.append(box, typeof reason === "string" ? el("span",reason,"flag") : flag(j));
+  box.append(el("strong", j.headline || j.goal), el("small", summary));
+  if (j.snippet) box.append(el("small", j.reason + " · " + j.snippet, "match"));
+  if (typeof reason === "string") box.append(el("small", reason));
+  b.append(box, flag(j));
   return b;
 }
+let searchRevision = 0, searchTimer, offset = 0;
+async function findJobs(mine, query, start) {
+  try {
+    const result = await api("find", {query,scope:filter,offset:start});
+    if (mine !== searchRevision) return;
+    if (!start) $("jobs").replaceChildren();
+    $("jobs").append(...result.items.map(jobRow));
+    offset = start + result.items.length;
+    $("moreTasks").hidden = offset >= result.total || !result.items.length;
+    $("findStatus").textContent = result.total ?
+      "找到 " + result.total + " 项，已显示 " + offset + " 项" : "没有匹配的任务。可尝试更短的关键词或选择「全部」。";
+  } catch (e) {
+    if (mine === searchRevision) $("findStatus").textContent = e.message;
+  }
+}
+function selectFilter(name) {
+  filter = name;
+  for (const option of many("[data-filter]")) {
+    option.setAttribute("aria-pressed",String(option.dataset.filter === filter));
+  }
+}
+function renderList(active, delay=0) {
+  const mine = ++searchRevision;
+  clearTimeout(searchTimer);
+  const query = $("taskQuery").value.trim();
+  $("findStatus").hidden = !query;
+  $("moreTasks").hidden = true;
+  if (query) {
+    $("jobs").replaceChildren();
+    $("findStatus").textContent = "正在查找…";
+    searchTimer = setTimeout(() => findJobs(mine,query,0),delay);
+    return;
+  }
+  const all = state.jobs;
+  const visible = filter === "all" ? all : filter === "closed" ? all.filter(closed) :
+    filter === "attention" ? active.filter(attention) : active;
+  const empty = filter === "attention" ? "目前没有需要你决定或核实的事。" :
+    filter === "closed" ? "还没有结束的任务。" : "暂无任务。可以先记下一个想法。";
+  $("jobs").replaceChildren(...(visible.length ? visible.map(jobRow) : [el("p", empty, "empty")]));
+}
+$("taskQuery").oninput = () => {
+  if (!state) return;
+  const query = $("taskQuery").value.trim();
+  if (query && $("findStatus").hidden) selectFilter("all");
+  if (query) renderList(null,200);
+  else renderJobs();
+};
+$("moreTasks").onclick = () => busy($("moreTasks"), () =>
+  findJobs(++searchRevision,$("taskQuery").value.trim(),offset));
 function renderJobs() {
   const all = state.jobs;
   const active = all.filter(j => !closed(j)).sort((a,b) =>
@@ -87,12 +148,9 @@ function renderJobs() {
   $("count").textContent = active.length || "";
   $("focus").hidden = active.length === 0;
   $("priority").replaceChildren(...active.slice(0,4).map(jobRow));
-  $("recent").replaceChildren(...all.slice(0,6).map(j => button(j.goal, () => show(j.id))));
+  $("recent").replaceChildren(...all.slice(0,6).map(j => button(j.headline || j.goal, () => show(j.id))));
   document.querySelector(".rail").hidden = !all.length;
-  const visible = filter === "closed" ? all.filter(closed) : filter === "attention" ? active.filter(attention) : active;
-  const empty = filter === "attention" ? "目前没有需要你决定或核实的事。" :
-    filter === "closed" ? "还没有结束的任务。" : "没有进行中的任务。可以先记下一个想法。";
-  $("jobs").replaceChildren(...(visible.length ? visible.map(jobRow) : [el("p", empty, "empty")]));
+  renderList(active);
 }
 function renderLibrary() {
   const items = [];
@@ -114,14 +172,56 @@ function renderLibrary() {
   }
   $("library").replaceChildren(...(items.length ? items : [el("p","没有匹配项，请换个词。","empty")]));
 }
+function showSignals(id) {
+  const panel = el("details",undefined,"signals");
+  const list = el("div");
+  const more = button("更多来源", () => load(list.childElementCount));
+  more.hidden = true;
+  async function load(offset) {
+    const result = await api("signals",{id,offset});
+    for (const source of result.items) {
+      const prefix = source.origin === "user" ? "你的评价" : "模型自评";
+      list.append(button(prefix + " · " + source.headline, () => show(source.id)));
+    }
+    more.hidden = !result.items.length || list.childElementCount >= result.total;
+  }
+  panel.ontoggle = () => {
+    if (panel.open && !list.childElementCount && !list.getAttribute("aria-busy")) {
+      list.setAttribute("aria-busy","true");
+      load(0).catch(error).finally(() => list.removeAttribute("aria-busy"));
+    }
+  };
+  panel.append(el("summary","查看来源任务"),list,more);
+  return panel;
+}
+function memoryPreview(notes) {
+  const panel = el("details",undefined,"memoryPreview");
+  panel.append(el("summary","交给 Codex 时将参考 " + notes.length + " 条项目记忆"));
+  const list = el("ul");
+  list.append(...notes.map(text => el("li",text)));
+  panel.append(list);
+  return panel;
+}
 function renderLessons() {
+  if ($("memorySkill").options.length === 1) {
+    for (const [id,info] of Object.entries(state.skills)) {
+      if (!["johnny-assistant","johnny-self-improving"].includes(id)) {
+        $("memorySkill").add(new Option(info.title,id));
+      }
+    }
+  }
   const rows = state.lessons.map(l => {
     const row = el("div", "", "record");
     const text = el("div");
-    text.append(el("strong",l.text), el("small",l.kind === "preference" ? "你的偏好 · " + l.topic :
-      "自评记录 · " + l.count + " 个任务 · " + (l.active ? "已启用" : "待观察")));
+    const scope = l.skill ? state.skills[l.skill]?.title || l.skill : "本项目所有任务";
+    text.append(el("strong",l.text), el("small",l.kind === "preference" ? scope + " · " + l.topic :
+      (l.active ? "已启用" : "待观察") + " · " + l.count + " 个任务 · 你的评价 " + l.by_user +
+      " 项，模型自评 " + (l.count-l.by_user) + " 项"));
+    if (l.kind === "check") text.append(showSignals(l.id));
     row.append(text, button("撤销", async () => {
-      if (!confirm("撤销这条记录？任务时间线将保留。")) return;
+      const message = l.kind === "check" ? "移除本项检查及其相关评价和自评计数？任务时间线将保留。" :
+        "撤销这条偏好？任务时间线将保留。";
+      if (!confirm(message)) return;
       await api("forget", {id:l.id});
       await refresh();
       toast("已撤销这条记录。");
@@ -158,11 +258,15 @@ async function refresh() {
     const snapshot = JSON.stringify(next);
     if (snapshot !== lastState) {
       const before = current && state?.jobs.find(j => j.id === current);
+      const lessonsChanged = state && JSON.stringify(state.lessons)!==JSON.stringify(next.lessons);
       state = next;
       lastState = snapshot;
       $("project").textContent = state.project;
       $("mode").textContent = state.codex ? "本机 · 可调用 Codex" : "本机整理模式";
       $("ask").hidden = !state.codex;
+      $("formatHint").textContent = state.pdf ? "文本型 PDF ≤ 12 MiB、TXT 或 Markdown，最多 3 篇" :
+        "TXT 或 Markdown，最多 3 篇。启用 PDF 需安装 pypdf。";
+      $("paperFiles").accept = state.pdf ? ".pdf,.txt,.md" : ".md,.txt";
       $("save").classList.toggle("primary", !state.codex);
       $("helper").textContent = state.codex ? "保存只留在本机。交给 Codex 会发送任务和相关上下文，使用订阅额度。" :
         "仅在本机保存。开启页面时可查看到期提醒。";
@@ -176,7 +280,15 @@ async function refresh() {
         $("labtool").value = "agent-eval";
         if (!$("lab").hidden) loadLab().catch(error);
       }
-      if (detail.open && before?.updated !== state.jobs.find(j => j.id === current)?.updated) await show(current);
+      if (lessonsChanged && $("goal").value.trim()) preview(++previewVersion).catch(error);
+      const after = current && state.jobs.find(j => j.id === current);
+      if (detail.open && (before?.version !== after?.version ||
+          before?.feedback_version !== after?.feedback_version || lessonsChanged)) {
+        if (!editing) await show(current);
+        else if (before?.version !== after?.version) {
+          $("dialogError").textContent = "任务已更新，已保留你的输入。请取消修改并核对最新时间。";
+        }
+      }
     }
     tick();
   } catch (e) {
@@ -199,16 +311,18 @@ async function preview(version) {
   const area = $("preview");
   area.replaceChildren();
   if (result.focus) {
+    const named = result.focus.mode === "named";
     const chosen = result.focus.jobs.map(({id,reason}) => [state.jobs.find(j => j.id === id),reason])
-      .filter(([job]) => job && ["ready","waiting","unknown","failed"].includes(job.status));
-    const title = result.focus.mode === "today" ? "按紧急程度排列，点开即可处理。" : "按上次更新排列，选择一项继续。";
-    area.append(el("p",chosen.length ? title : "当前没有可接续的待办。"));
+      .filter(([job]) => job && (named || ["ready","waiting","unknown","failed"].includes(job.status)));
+    const title = named ? "本项目中的匹配项，点开查看记录。" :
+      result.focus.mode === "today" ? "按紧急程度排列，点开即可处理。" : "按上次更新排列，选择一项继续。";
+    area.append(el("p",chosen.length ? title : named ? "没有匹配的任务，试试缩短关键词。" : "当前没有可接续的待办。"));
     for (const [item,reason] of chosen) area.append(jobRow(item,reason));
-    if (chosen.length && state.codex) {
+    if (chosen.length && state.codex && !named) {
       area.append(el("p","任务卡只在这里显示。如需 Codex 参考，可先把标题放进草稿。"));
       area.append(button("把这些标题放进草稿", () => {
         const rows = chosen.map(([item,reason],i) => {
-          const title = [...item.goal.split("\n")[0]].slice(0,120).join("").replace(/[$＄]/g,"");
+          const title = [...(item.headline || item.goal.split("\n")[0])].slice(0,120).join("").replace(/[$＄]/g,"");
           return (i+1) + ". " + reason + " · " + title;
         });
         $("goal").value = "为下面的待办安排优先级，给出第一步。每个标题仅供参考。\n" + rows.join("\n");
@@ -222,21 +336,23 @@ async function preview(version) {
     p.append(el("b",state.skills[name].title),state.skills[name].step);
     area.append(p);
   }
+  if (state.codex && !result.focus && result.memory.length) area.append(memoryPreview(result.memory));
+  if (!goal.includes("【以下为论文原文") && result.skills.some(name => ["johnny-paper-reader","johnny-literature-map"].includes(name))) {
+    area.append(button("找出论文里的原文依据",() => view("reading")));
+  }
   if (result.when && !$("due").value) {
-    const d = new Date();
-    if ("minutes" in result.when) {
-      d.setTime(d.getTime() + result.when.minutes * 60000);
-      if (d.getSeconds()) d.setMinutes(d.getMinutes()+1);
-    } else {
-      d.setDate(d.getDate() + result.when.days);
-      d.setHours(result.when.hour, result.when.minute, 0, 0);
-    }
-    if (d > Date.now()) area.append(button("设为 " + dateLabel(d.getTime()/1000) + " 截止", () => {
+    const d = JohnnyClock.suggest(result.when);
+    if (d) area.append(button("设为 " + JohnnyClock.label(d) + " 截止", () => {
+      if (d <= Date.now()) {
+        newPreview();
+        return toast("原建议已过期，请重新核对时间。");
+      }
       $("due").value = numberDate(d);
       setTime(true);
       $("due").focus();
       newPreview();
     }));
+    else area.append(el("p","这个时刻已过或不明确，请手动核对截止时间。"));
   }
   area.hidden = !area.childElementCount;
 }
@@ -269,7 +385,7 @@ $("compose").onsubmit = event => {
   busy($("save"), async () => {
     const due = $("due").value;
     const submitted = key;
-    const job = await api(direct ? "ask" : "add", {goal:$("goal").value, key, due:due ? new Date(due).toISOString() : null});
+    const job = await api(direct ? "ask" : "add", {goal:$("goal").value, key, due:due ? JohnnyClock.parseLocal(due).toISOString() : null});
     if (submitted === key) {
       $("compose").reset();
       $("goal").rows = 3;
@@ -286,7 +402,9 @@ $("goal").onkeydown = event => {
 $("remember").onsubmit = event => {
   event.preventDefault();
   busy(event.submitter, async () => {
-    await api("remember",{topic:$("topic").value, text:$("preference").value});
+    const data = {topic:$("topic").value, text:$("preference").value};
+    if ($("memorySkill").value) data.skill = $("memorySkill").value;
+    await api("remember",data);
     $("remember").reset();
     await refresh();
     toast("已在当前项目保存偏好。");
@@ -294,25 +412,106 @@ $("remember").onsubmit = event => {
 };
 
 
+let showRevision = 0, editing = null;
+function editDeadline(job) {
+  editing = job;
+  $("reschedule").hidden = !job;
+  $("editTime").setAttribute("aria-expanded",String(!!job));
+  $("actions").inert = $("reply").inert = $("reviewBlock").inert = !!job;
+  if (job) {
+    $("newTime").value = job.due == null ? "" : numberDate(new Date(job.due * 1000));
+    $("noDue").hidden = job.due == null;
+    $("newTime").focus();
+  }
+}
+async function changeDeadline(due) {
+  const {id,version} = editing;
+  await api("schedule",{id,due,version});
+  if (current === id && editing?.version === version) {
+    editDeadline(null);
+    await show(id);
+  }
+  await refresh();
+}
+$("reschedule").onsubmit = event => {
+  event.preventDefault();
+  busy(event.submitter, () => changeDeadline(JohnnyClock.parseLocal($("newTime").value).toISOString()));
+};
+$("noDue").onclick = () => busy($("noDue"), () => changeDeadline(null));
+$("stopEdit").onclick = () => busy($("stopEdit"), async () => {
+  editDeadline(null);
+  await show(current);
+});
+$("journal").onclick = () => busy($("journal"), async () => {
+  const id = current;
+  const report = await api("journal",{id});
+  downloadText("Johnny-" + id + ".md",report.markdown);
+});
+function renderFeedback(job) {
+  const canRate = job.events.at(-1)?.kind === "done";
+  const old = job.feedback;
+  $("reviewBlock").hidden = !canRate && !old;
+  $("review").hidden = !canRate;
+  $("undoReview").hidden = !old;
+  const selection = $("evaluation");
+  selection.value = old?.receipt === job.version ? old.value : "";
+  const prior = [...selection.options].find(o => o.value === old?.value);
+  $("myReview").textContent = prior ? (old.receipt === job.version ? "你的评价 · " : "上一轮评价 · ") + prior.text : "";
+  async function save(value) {
+    await api("feedback",{id:job.id,previous:old?.revision ?? null,value,
+      receipt:value === "clear" ? old.receipt : job.version});
+    await refresh();
+  }
+  $("review").onsubmit = e => {
+    e.preventDefault();
+    busy(e.submitter, () => save(selection.value));
+  };
+  $("undoReview").onclick = () => busy($("undoReview"), () => save("clear"));
+}
 async function show(id) {
+  const mine = ++showRevision;
   const previous = current;
   current = id;
   const job = await api("show",{id});
-  if (current !== id) return;
-  if (previous !== id) $("reply").reset();
+  if (mine !== showRevision || current !== id || editing) return;
+  if (previous !== id) {
+    $("reply").reset();
+    $("fullRequest").open = false;
+    detail.scrollTop = 0;
+  }
   $("dialogError").textContent = "";
-  $("subject").textContent = job.goal;
+  $("subject").textContent = job.headline || job.goal;
+  $("fullRequest").hidden = job.goal === $("subject").textContent;
+  $("requestText").textContent = job.goal;
   $("status").replaceChildren(flag(job));
   $("deadline").textContent = job.due !== null ? dateLabel(job.due) + " 截止 · 浏览器本地时间" : "";
+  $("editTime").hidden = !["ready","waiting","paused"].includes(job.status);
+  $("editTime").textContent = job.due === null ? "设置截止时间" : "调整时间";
+  $("editTime").onclick = () => { if (!editing) editDeadline(job); };
   $("tags").replaceChildren(...job.skills.map(k => el("span",state.skills[k]?.title || k)));
+  $("rememberFor").onclick = () => {
+    detail.close();
+    view("memory");
+    if (!$("topic").value && !$("preference").value) {
+      $("memorySkill").value = job.skills.slice(1,-1).find(k => state.skills[k]) || "";
+    }
+    $("topic").focus();
+  };
   const items = job.events.map(e => {
     const entry = el("article");
     entry.append(el("small",dateLabel(e.at) + " · " + (labels[e.kind] || e.kind)));
     if (e.text) entry.append(el("p",e.text));
+    if (e.evidence?.length) {
+      const sources = el("div",undefined,"sources");
+      sources.append(el("small","本轮依据"), ...e.evidence.map(source => el("p",source)));
+      entry.append(sources);
+    }
     return entry;
   });
-  if (job.evidence.length) items.push(el("p","依据\n" + job.evidence.join("\n")));
   $("activity").replaceChildren(...items);
+  renderFeedback(job);
+  $("useNotes").replaceChildren();
+  if (state.codex && job.status === "ready" && job.memory.length) $("useNotes").append(memoryPreview(job.memory));
   const commands = {
     ready:["run","complete","pause","cancel"], waiting:["pause","complete","cancel"],
     paused:["resume","complete","cancel"], failed:["resume","complete","cancel"],
@@ -335,7 +534,11 @@ async function show(id) {
   $("activity").scrollTop = $("activity").scrollHeight;
 }
 $("close").onclick = () => detail.close();
-detail.onclose = () => { current = null; };
+detail.onclose = () => {
+  current = null;
+  ++showRevision;
+  editDeadline(null);
+};
 $("reply").onsubmit = event => {
   event.preventDefault();
   busy(event.submitter, async () => {
@@ -346,8 +549,7 @@ $("reply").onsubmit = event => {
 };
 for (const b of many("[data-view]")) b.onclick = () => view(b.dataset.view);
 for (const b of many("[data-filter]")) b.onclick = () => {
-  filter = b.dataset.filter;
-  for (const option of many("[data-filter]")) option.setAttribute("aria-pressed",String(b === option));
+  selectFilter(b.dataset.filter);
   if (state) renderJobs();
 };
 for (const b of many(".examples button")) b.onclick = () => {
@@ -356,7 +558,8 @@ for (const b of many(".examples button")) b.onclick = () => {
   newPreview();
 };
 $("all").onclick = () => {
-  document.querySelector('[data-filter="open"]').click();
+  $("taskQuery").value = "";
+  document.querySelector('[data-filter="all"]').click();
   view("list");
 };
 $("query").oninput = () => { if (state) renderLibrary(); };
@@ -444,18 +647,21 @@ $("labinput").oninput = () => {
   $("readout").textContent = "输入已更新，点击重新计算。";
   $("jsonReport").hidden = true;
 };
+function offerDraft(text,message) {
+  if (($("goal").value.trim() || $("due").value) && !confirm("替换新任务里尚未保存的文字和截止时间？")) return;
+  $("compose").reset();
+  setTime(false);
+  $("goal").value = text;
+  $("goal").rows = text.length > 260 ? 9 : 5;
+  newPreview();
+  view("home");
+  toast(message);
+}
 $("draft").onclick = () => busy($("draft"), async () => {
   const version = labRevision;
   const result = await api("draft", {skill:$("labtool").value, input:$("labinput").value});
   if (version !== labRevision || $("lab").hidden) return;
-  if ($("goal").value.trim() && !confirm("替换新任务里尚未保存的文字和截止时间？")) return;
-  $("compose").reset();
-  setTime(false);
-  $("goal").value = result.goal;
-  $("goal").rows = 5;
-  newPreview();
-  view("home");
-  toast("已带入计算摘要。你可以编辑，尚未保存或发送。");
+  offerDraft(result.goal,"已带入计算摘要。你可以编辑，尚未保存或发送。");
 });
 $("calculate").onclick = () => busy($("calculate"),calculate);
 $("labtool").onchange = () => loadLab().catch(error);

@@ -1,0 +1,367 @@
+{
+  "task": "task_20261226_johnny_feedback",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261226_johnny_feedback -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-26T00:53:20.096381Z",
+      "run_id": "c773d5b5f270412da578e272fd4dde81",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 24,
+      "pass_rate": 0.0,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 24,
+        "passed": 0,
+        "run": 24,
+        "skipped": 0,
+        "subtest_failures": 2
+      },
+      "nonpassing": [
+        {
+          "test": "test_feedback.Feedback.test_can_withdraw_old_feedback_while_reopened",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_changing_the_category_moves_one_count",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_forget_check_deletes_reviews_and_model_samples_for_category",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_manual_category_overrides_prior_model_allocation",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_mixed_sources_and_one_vote_per_task",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_no_feedback_leaks_to_sharing_export_or_time_line",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_positive_response_overrides_model_and_does_not_promote",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_project_memory_does_not_cross_projects",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_removal_restores_instead_of_recreating_model_rating",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_repeated_click_does_not_change_counts_or_revision",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_task_reopened_then_second_round_still_counts_as_one",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_three_reports_from_users_activate_only_a_fixed_check",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_useful_without_prior_model_feedback_never_creates_memory",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_user_correction_survives_restart",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_concurrent_feedback_has_one_winner_and_one_memory",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_different_task_receipt_is_rejected",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_failure_to_write_feedback_rolls_back_category",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_feedback_api_requires_explicit_rating_receipt_and_previous",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_manual_completion_is_not_a_reviewable_response",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_no_custom_text_or_extra_directives",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_no_raw_vote_in_state_cards",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_stale_answer_rejected_after_reopening",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_two_tabs_do_not_overwrite_one_another",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_waiting_and_failed_receipts_are_not_accepted",
+          "result": "failed",
+          "assertion_failures": 2
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-26T00:53:42.055170Z",
+      "run_id": "1ee77aad3acf457183f13058f1450b3b",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 32,
+      "pass_rate": 0.0,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 32,
+        "passed": 0,
+        "run": 32,
+        "skipped": 0,
+        "subtest_failures": 2
+      },
+      "nonpassing": [
+        {
+          "test": "test_feedback.Feedback.test_can_withdraw_old_feedback_while_reopened",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_changing_the_category_moves_one_count",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_forget_check_deletes_reviews_and_model_samples_for_category",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_manual_category_overrides_prior_model_allocation",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_mixed_sources_and_one_vote_per_task",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_no_feedback_leaks_to_sharing_export_or_time_line",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_positive_response_overrides_model_and_does_not_promote",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_project_memory_does_not_cross_projects",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_removal_restores_instead_of_recreating_model_rating",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_repeated_click_does_not_change_counts_or_revision",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_task_reopened_then_second_round_still_counts_as_one",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_three_reports_from_users_activate_only_a_fixed_check",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_useful_without_prior_model_feedback_never_creates_memory",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_feedback.Feedback.test_user_correction_survives_restart",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_concurrent_feedback_has_one_winner_and_one_memory",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_different_task_receipt_is_rejected",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_failure_to_write_feedback_rolls_back_category",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_feedback_api_requires_explicit_rating_receipt_and_previous",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_manual_completion_is_not_a_reviewable_response",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_no_custom_text_or_extra_directives",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_no_raw_vote_in_state_cards",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_stale_answer_rejected_after_reopening",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_two_tabs_do_not_overwrite_one_another",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_guards.Guards.test_waiting_and_failed_receipts_are_not_accepted",
+          "result": "failed",
+          "assertion_failures": 2
+        },
+        {
+          "test": "test_sources.Sources.test_cli_roundtrip",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_sources.Sources.test_cli_stale_receipt_protection",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_sources.Sources.test_earlier_reviews_do_not_silently_supply_context",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_sources.Sources.test_invalid_offset_extra_fields_and_cross_project",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_sources.Sources.test_no_double_attribution",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_sources.Sources.test_only_effective_sources_and_no_raw_responses",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_sources.Sources.test_scoped_preview_shows_only_applicable_items",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_sources.Sources.test_source_pagination_is_complete",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-26T00:54:17.164809Z",
+      "run_id": "1281b59c6fe64648a170802fa13d7c15",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 32,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 32,
+        "run": 32,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-26T01:04:47.920579Z",
+      "run_id": "ccf4cf810c0f4ba5837092d4423d1eae",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 32,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 32,
+        "run": 32,
+        "skipped": 0
+      },
+      "nonpassing": []
+    }
+  ]
+}

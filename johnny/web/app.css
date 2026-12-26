@@ -83,26 +83,56 @@ textarea {resize:vertical;width:100%;padding:0;border:0;font-size:17px;outline:n
 .failed,.error,#dialogError {color:var(--red)}
 .waiting,.unknown,.late,#offline {color:var(--warn)}
 .paused,.cancelled {color:var(--muted)}
-#remember {display:flex;align-items:end;gap:12px;margin-bottom:36px}
-#remember label {font-size:14px;flex:1}
-#remember label:nth-child(2) {flex:2}
-#remember input {margin-top:6px;display:block;width:100%;font-size:15px}
+#remember {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:16px;margin-bottom:18px}
+#remember label {font-size:14px;min-width:0}
+#remember label:nth-child(2) {grid-column:2/-1}
+#remember label:nth-child(3) {grid-column:1/3}
+#memorySkill {min-height:44px;background:white;color:inherit;font:inherit;border:1px solid #c9d2e1;border-radius:10px;padding:8px 12px}
+#remember input,#memorySkill {margin-top:6px;display:block;width:100%;font-size:15px}
 #remember button {min-height:44px}
-.record button {color:var(--red)}
+.record > button {color:var(--red)}
+.signals summary,.memoryPreview summary {cursor:pointer;color:var(--blue);font-size:14px}
+.signals button {text-align:left;justify-content:flex-start;color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+.signals {margin-top:5px}
+.memoryPreview {margin-top:8px}
+.memoryPreview ul {padding:10px 10px 10px 30px;margin:7px 0 0;background:var(--pale);border-radius:10px;font-size:14px;overflow-wrap:anywhere}
 .record small,.skill small {font-size:13px}
-#query {width:100%;margin-bottom:20px}
+#query,#taskQuery {width:100%;margin-bottom:20px}
+#findStatus {font-size:14px;color:var(--muted);margin:-10px 0 12px}
+#moreTasks {display:block;color:var(--blue);margin:13px auto}
+.match {border-left:2px solid #aebafc;padding-left:11px;color:#425376;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .skill span {color:var(--blue);font-size:13px;flex:none}
 .skill code {font-family:Consolas,monospace;font-size:13px;color:#4c5f8d}
 dialog {border:none;border-radius:24px;width:min(600px,95%);color:var(--ink);max-height:88dvh;padding:24px 31px;overflow-wrap:anywhere;box-shadow:0 20px 60px #1a2c551f}
 dialog::backdrop {background:#18234252;backdrop-filter:blur(4px)}
 #subject {font-size:22px;white-space:pre-wrap;max-height:22vh;overflow:auto;margin:12px 0}
-#tags {margin:15px 0}
+.dialoghead,.when,.tagline,#reschedule,#reschedule div {display:flex;align-items:center;flex-wrap:wrap;gap:0 10px}
+#status {margin-right:auto}
+.dialoghead button,.when button,.tagline button,#reschedule button:not(.primary) {color:var(--blue);font-size:14px;padding:6px}
+#close svg {color:var(--ink)}
+#requestText {white-space:pre-wrap;max-height:35vh;overflow:auto;font-size:14px;background:var(--pale);border-radius:10px;padding:12px;margin:8px 0}
+#fullRequest summary {cursor:pointer;color:var(--blue);font-size:14px}
+#tags {margin:8px 0}
+#reschedule {padding:13px 15px;background:var(--pale);border-radius:12px;font-size:14px;gap:8px 12px;margin:0 0 8px}
+#reschedule input {max-width:100%}
+#reschedule div {gap:4px}
+#reschedule .primary {padding-inline:12px}
 #activity {border-block:1px solid var(--line);margin:20px 0;padding-block:16px;max-height:38vh;overflow-y:auto}
 #activity article {position:relative;padding-left:16px}
 #activity article::before {content:"";width:6px;height:6px;background:#8392e6;border-radius:50%;position:absolute;top:9px;left:1px}
 #activity p {white-space:pre-wrap;margin:4px 0 12px;font-size:15px}
 #activity small {font-size:13px}
+#activity .sources {margin:6px 0 16px;background:#f4f7fc;padding:9px 14px;border-radius:8px}
+#activity .sources p {margin:4px 0;font-size:14px}
 #actions button:not(.primary),#reply button {background:var(--pale)}
+#reviewBlock,#review {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+#reviewBlock {margin:12px 0}
+#reviewBlock small {flex-basis:100%;font-size:13px}
+#myReview {flex-basis:100%;color:var(--teal)}
+#myReview:empty {display:none}
+#review button {background:var(--pale);color:var(--blue)}
+#undoReview {color:var(--muted)}
+#evaluation {min-width:0;max-width:100%;border:1px solid #c9d2e1;background:white;border-radius:10px;padding:9px 12px;min-height:42px;color:inherit;font:inherit}
 #reply {margin-top:20px;font-size:14px}
 #reply div {display:flex;gap:10px;margin-top:6px}
 #reply input {flex:1}
@@ -140,7 +170,19 @@ dialog::backdrop {background:#18234252;backdrop-filter:blur(4px)}
   .job,.record,.skill {gap:9px}
   .skill span {max-width:52px;text-align:right}
   .filters {gap:2px}
+  .filters button {padding-inline:9px;font-size:14px}
+  #remember {grid-template-columns:100%;gap:12px}
+  #remember label:nth-child(n) {grid-column:1}
+  #reschedule {padding:10px}
+  #review {width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto}
+  #evaluation,#review button {padding-inline:7px;font-size:13px}
+  #reschedule button,#reschedule button:not(.primary) {padding:4px 6px;font-size:13px}
   dialog {padding:18px}
+  .dialoghead {position:sticky;top:-18px;background:white;z-index:1;padding:5px 0}
+  #activity {max-height:none;overflow:visible}
+  #tags {gap:5px}
+  #tags span {font-size:12px;padding:3px 6px}
+  .tagline {gap:0 5px}
   input,textarea {font-size:16px}
 }
 @media(max-width:360px){

@@ -1,0 +1,170 @@
+{
+  "task": "task_20261226_johnny_skills",
+  "command": "python -B -X utf8 -m unittest discover -s unit_tests/task_20261226_johnny_skills -t .",
+  "coverage_measured": false,
+  "history": [
+    {
+      "recorded_at_utc": "2026-12-26T00:58:30.380689Z",
+      "run_id": "231cdc635c1f4da4be8a70bc9852cddc",
+      "phase": "red",
+      "expected_red": true,
+      "approved": false,
+      "executed": 24,
+      "pass_rate": 0.125,
+      "exitcode": 1,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 21,
+        "passed": 3,
+        "run": 24,
+        "skipped": 0
+      },
+      "nonpassing": [
+        {
+          "test": "test_selection.Selection.test_architect_handles_stale_rollbacks",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_selection.Selection.test_assistant_keeps_corrections_per_round",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_selection.Selection.test_design_for_lost_receipts",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_selection.Selection.test_learning_instruction_honors_correction_and_retraction",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_selection.Selection.test_partial_paper_without_a_pdf_reader",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_selection.Selection.test_pdf_equations_when_reproduction_declined",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_selection.Selection.test_perception_replay_terms",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_selection.Selection.test_robot_prompt_distinguishes_clock_domain_and_episode",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_updates.Updates.test_added_file_in_previous_skill_is_not_overwritten",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_updates.Updates.test_changed_during_copy_is_preserved",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_updates.Updates.test_cli_preview_never_creates_a_directory",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_updates.Updates.test_conflict_report_lists_unexpected_files_without_reading_contents",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_updates.Updates.test_default_cannot_replace_a_known_version",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_updates.Updates.test_failure_during_second_publish_restores_both_originals",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_updates.Updates.test_mixed_repair_and_upgrade",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_updates.Updates.test_non_directory_collision_does_not_install_other_folders",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_updates.Updates.test_one_changed_reference_blocks_all",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_updates.Updates.test_only_known_originals_backed_up",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_updates.Updates.test_preview_compares_all_without_touching_any",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_updates.Updates.test_repeat_install_is_idempotent",
+          "result": "failed",
+          "assertion_failures": 1
+        },
+        {
+          "test": "test_updates.Updates.test_unrelated_personal_skill_is_untouched",
+          "result": "failed",
+          "assertion_failures": 1
+        }
+      ]
+    },
+    {
+      "recorded_at_utc": "2026-12-26T01:00:32.444803Z",
+      "run_id": "b744349316234f61b22adbb4fd7bd097",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 24,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 24,
+        "run": 24,
+        "skipped": 0
+      },
+      "nonpassing": []
+    },
+    {
+      "recorded_at_utc": "2026-12-26T01:04:52.531538Z",
+      "run_id": "296e1b919e8e4ac7bcf82e317c04ea3f",
+      "phase": "green",
+      "expected_red": false,
+      "approved": true,
+      "executed": 24,
+      "pass_rate": 1.0,
+      "exitcode": 0,
+      "gate_exitcode": 0,
+      "counts": {
+        "errors": 0,
+        "failed": 0,
+        "passed": 24,
+        "run": 24,
+        "skipped": 0
+      },
+      "nonpassing": []
+    }
+  ]
+}
